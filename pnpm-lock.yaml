@@ -218,7 +218,7 @@ importers:
         specifier: ^5.14.0
         version: 5.14.0(tailwindcss@4.3.5)
       '@ferrlabs/ui-ng':
-        specifier: ^1.68.0
+        specifier: ^1.68.1
         version: 1.68.1(b2409b9f8b9286b83785b88b6c05a1ac)
       '@fontsource/archivo':
         specifier: ^5.3.0
@@ -282,7 +282,7 @@ importers:
         specifier: ^5.14.0
         version: 5.14.0(tailwindcss@4.3.5)
       '@ferrlabs/ui-ng':
-        specifier: ^1.68.0
+        specifier: ^1.68.1
         version: 1.68.1(b2409b9f8b9286b83785b88b6c05a1ac)
       '@fontsource/archivo':
         specifier: ^5.3.0

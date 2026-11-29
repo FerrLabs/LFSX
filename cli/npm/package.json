@@ -29,7 +29,7 @@
     "@ferrlabs/lfsx-linux-x64": "1.26.60",
     "@ferrlabs/lfsx-linux-arm64": "1.26.60",
     "@ferrlabs/lfsx-darwin-x64": "1.26.60",
-    "@ferrlabs/lfsx-darwin-arm64": "1.26.60",
+    "@ferrlabs/lfsx-darwin-arm64": "1.26.61",
     "@ferrlabs/lfsx-win32-x64": "1.26.60"
   }
 }
