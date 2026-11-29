@@ -567,6 +567,6 @@ jobs:
     if: always()
     needs: [site, rust, bucket, bucket-garage, e2e, helm]
     permissions: {}
-    uses: FerrLabs/.github/.github/workflows/reusable-all-passed.yml@8d4ca87ab13ec04ca3b77a806fcf619803dd94c2 # main
+    uses: FerrLabs/.github/.github/workflows/reusable-all-passed.yml@e8c13e73fe8ac6c55f5361ef3f60cdd6f07391fa # main
     with:
       needs: ${{ toJSON(needs) }}
