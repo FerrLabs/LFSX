@@ -4,6 +4,12 @@ All notable changes to `site` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [2026.11.21] - 2026-11-29
+
+### Bug Fixes
+
+- fix(deps): update angular build and analog to v3 (#806)
+
 ## [2026.11.20] - 2026-11-29
 
 ### Bug Fixes
