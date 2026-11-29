@@ -11,7 +11,7 @@ import {
 } from '@analogjs/router';
 import { provideI18n } from '@analogjs/router/i18n';
 import { injectLocale } from '@analogjs/router/tokens';
-import { LOCALES } from './i18n/locales';
+import { DEFAULT_LOCALE, LOCALES } from './i18n/locales';
 import { provideTelemetryErrorHandler } from '@ferrlabs/telemetry/angular';
 
 const pageFiles = import.meta.glob('./pages/**/*.page.ts') as Files;
@@ -27,6 +27,8 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(withFetch(), withInterceptors([requestContextInterceptor])),
     provideContent(withMarkdownRenderer()),
     provideI18n({
+      defaultLocale: DEFAULT_LOCALE,
+      locales: [...LOCALES],
       loader: async (locale) => (await import(`../i18n/${locale}.json`)).default,
     }),
     { provide: LOCALE_ID, useFactory: () => injectLocale() ?? 'en' },

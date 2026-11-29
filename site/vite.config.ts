@@ -3,7 +3,9 @@ import { readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import analog from '@analogjs/platform';
+import angular from '@analogjs/vite-plugin-angular';
 import tailwindcss from '@tailwindcss/vite';
+import { nitro } from 'nitro/vite';
 import { LOCALES, DEFAULT_LOCALE } from './src/app/i18n/locales';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -58,6 +60,8 @@ export default defineConfig({
         routes: prerenderRoutes,
       },
     }),
+    angular(),
+    nitro(),
     tailwindcss(),
   ],
 });

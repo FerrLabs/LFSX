@@ -43,9 +43,12 @@
   },
   "devDependencies": {
     "@analogjs/platform": "^3.0.0",
+    "@analogjs/vite-plugin-angular": "^3.0.0",
     "@angular/build": "^22.0.0",
     "@angular/compiler-cli": "^22.0.0",
     "@tailwindcss/vite": "^4.3.0",
+    "nitro": "^3.0.261103-rc",
+    "ofetch": "^1.5.1",
     "tailwindcss": "^4.3.0",
     "typescript": "~6.0.0",
     "vite": "^8.0.0"
