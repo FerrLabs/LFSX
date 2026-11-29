@@ -5,15 +5,18 @@ import { provideContent, withMarkdownRenderer } from '@analogjs/content';
 import {
   provideFileRouter,
   requestContextInterceptor,
-  routes,
+  createRoutes,
+  type Files,
   withExtraRoutes,
 } from '@analogjs/router';
 import { provideI18n } from '@analogjs/router/i18n';
 import { injectLocale } from '@analogjs/router/tokens';
-import { LOCALES } from './i18n/locales';
+import { DEFAULT_LOCALE, LOCALES } from './i18n/locales';
 import { provideTelemetryErrorHandler } from '@ferrlabs/telemetry/angular';
 
-const localizedRoutes = LOCALES.map((locale) => ({ path: locale, children: routes }));
+const pageFiles = import.meta.glob('./pages/**/*.page.ts') as Files;
+
+const localizedRoutes = LOCALES.map((locale) => ({ path: locale, children: createRoutes(pageFiles) }));
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -24,6 +27,8 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(withFetch(), withInterceptors([requestContextInterceptor])),
     provideContent(withMarkdownRenderer()),
     provideI18n({
+      defaultLocale: DEFAULT_LOCALE,
+      locales: [...LOCALES],
       loader: async (locale) => (await import(`../i18n/${locale}.json`)).default,
     }),
     { provide: LOCALE_ID, useFactory: () => injectLocale() ?? 'en' },
