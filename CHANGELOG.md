@@ -4,6 +4,12 @@ All notable changes to `lfsx-server` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [1.26.66] - 2026-11-29
+
+### Bug Fixes
+
+- fix(deps): update ferrlabs npm packages (#821)
+
 ## [1.26.65] - 2026-11-29
 
 ### Bug Fixes
