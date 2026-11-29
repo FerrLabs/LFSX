@@ -561,3 +561,12 @@ jobs:
         run: |
           helm template lfsx chart --set config.publicUrl=https://lfs.example.com --set-json 'config.logLevel="info,lfsx::audit=debug"' > loglevel.yaml
           grep -q 'lfsx::audit=debug' loglevel.yaml || { echo "::error::a RUST_LOG directive did not reach the pod"; exit 1; }
+
+  all-passed:
+    name: All passed
+    if: always()
+    needs: [site, rust, bucket, bucket-garage, e2e, helm]
+    permissions: {}
+    uses: FerrLabs/.github/.github/workflows/reusable-all-passed.yml@8d4ca87ab13ec04ca3b77a806fcf619803dd94c2 # main
+    with:
+      needs: ${{ toJSON(needs) }}
