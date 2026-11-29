@@ -5,7 +5,8 @@ import { provideContent, withMarkdownRenderer } from '@analogjs/content';
 import {
   provideFileRouter,
   requestContextInterceptor,
-  routes,
+  createRoutes,
+  type Files,
   withExtraRoutes,
 } from '@analogjs/router';
 import { provideI18n } from '@analogjs/router/i18n';
@@ -13,7 +14,9 @@ import { injectLocale } from '@analogjs/router/tokens';
 import { LOCALES } from './i18n/locales';
 import { provideTelemetryErrorHandler } from '@ferrlabs/telemetry/angular';
 
-const localizedRoutes = LOCALES.map((locale) => ({ path: locale, children: routes }));
+const pageFiles = import.meta.glob('./pages/**/*.page.ts') as Files;
+
+const localizedRoutes = LOCALES.map((locale) => ({ path: locale, children: createRoutes(pageFiles) }));
 
 export const appConfig: ApplicationConfig = {
   providers: [
