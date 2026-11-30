@@ -565,7 +565,7 @@ jobs:
   all-passed:
     name: All passed
     if: always()
-    needs: [site, rust, bucket, bucket-garage, e2e, helm]
+    needs: [site, dashboard, rust, kani, bucket, bucket-garage, bucket-azure, bucket-gcs, e2e, helm]
     permissions: {}
     uses: FerrLabs/.github/.github/workflows/reusable-all-passed.yml@aeb569252e5613a59d8eea4ce679a725c9eca36f # main
     with:
