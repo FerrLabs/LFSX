@@ -14,7 +14,7 @@ COPY app ./app
 ARG LFSX_TELEMETRY_URL=""
 RUN pnpm --filter @lfsx/app build --define LFSX_TELEMETRY_URL="'${LFSX_TELEMETRY_URL}'"
 
-FROM --platform=$BUILDPLATFORM docker.io/library/rust:1.100-bookworm@sha256:75d26c23c24cc6ea1cdabf0714a6bff8fd7bf3248716043fd7ae86dac7f41b94 AS builder
+FROM --platform=$BUILDPLATFORM docker.io/library/rust:1.100-bookworm@sha256:49b7b30d7c9511319995d1d5f6ad7a1859588064d6d8cb67dac487c548d71d86 AS builder
 
 ARG TARGETARCH
 
