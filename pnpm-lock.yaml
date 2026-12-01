@@ -218,8 +218,8 @@ importers:
         specifier: ^5.16.0
         version: 5.16.0(tailwindcss@4.3.5)
       '@ferrlabs/ui-ng':
-        specifier: ^1.72.0
-        version: 1.72.0(f80bd1fce83a8f53fb7d8c2c5d6d89dc)
+        specifier: ^1.73.1
+        version: 1.73.1(f80bd1fce83a8f53fb7d8c2c5d6d89dc)
       '@fontsource/archivo':
         specifier: ^5.3.0
         version: 5.3.0
@@ -282,8 +282,8 @@ importers:
         specifier: ^5.16.0
         version: 5.16.0(tailwindcss@4.3.5)
       '@ferrlabs/ui-ng':
-        specifier: ^1.72.0
-        version: 1.72.0(f80bd1fce83a8f53fb7d8c2c5d6d89dc)
+        specifier: ^1.73.1
+        version: 1.73.1(f80bd1fce83a8f53fb7d8c2c5d6d89dc)
       '@fontsource/archivo':
         specifier: ^5.3.0
         version: 5.3.0
@@ -866,15 +866,15 @@ packages:
     peerDependencies:
       tailwindcss: ^4.0.0
 
-  '@ferrlabs/ui-ng@1.72.0':
-    resolution: {integrity: sha512-oG8nbKjJFS0nspSeiSV9vBMkkfc2v0pJxgKDYmesNicNpJylHuSFXIkOV9Zv+OpmN+62SjcYPAIaP8u8r4egPQ==}
+  '@ferrlabs/ui-ng@1.73.1':
+    resolution: {integrity: sha512-mdqu8Ji/DqXu/fT50d5a+Yt3h7PJPNOEVV9WO2Hu85lbQTEaPYdHFohS0njh6puAzvvIMJZUQz43W2tvHiEfeQ==}
     peerDependencies:
       '@angular/cdk': ^22.0.0
       '@angular/common': ^22.0.0
       '@angular/core': ^22.0.0
       '@angular/forms': ^22.0.0
       '@angular/platform-browser': ^22.0.0
-      '@ferrlabs/ui-foundation': ^5.15.0
+      '@ferrlabs/ui-foundation': ^5.16.0
       marked: ^18.0.0
       marked-highlight: ^2.2.0
       prismjs: ^1.29.0
@@ -3993,7 +3993,7 @@ snapshots:
       '@fontsource/geist-sans': 5.3.0
       tailwindcss: 4.3.5
 
-  '@ferrlabs/ui-ng@1.72.0(f80bd1fce83a8f53fb7d8c2c5d6d89dc)':
+  '@ferrlabs/ui-ng@1.73.1(f80bd1fce83a8f53fb7d8c2c5d6d89dc)':
     dependencies:
       '@angular/cdk': 22.1.7(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(@angular/forms@22.3.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(@angular/platform-browser@22.3.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)))(rxjs@7.8.2))(@angular/platform-browser@22.3.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)))(rxjs@7.8.2)
       '@angular/common': 22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2)
