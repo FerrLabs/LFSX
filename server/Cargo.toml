@@ -1,6 +1,6 @@
 [package]
 name = "lfsx-server"
-version = "1.26.83"
+version = "1.26.84"
 description = "A fast, lightweight, secure Git LFS server"
 license.workspace = true
 edition.workspace = true
