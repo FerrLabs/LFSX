@@ -6,9 +6,9 @@
 .block {
   display: flex;
   align-items: stretch;
-  background: var(--code-bg, var(--color-neutral-900, #2d2b2b));
+  background: var(--code-bg, var(--color-neutral-900));
   border: 1px solid var(--code-border, transparent);
-  color: var(--color-neutral-100, #f8f4f4);
+  color: var(--color-neutral-100);
 }
 
 .block__code {
@@ -18,7 +18,7 @@
   padding: 1.25rem 1.375rem;
   overflow-x: auto;
   font-family: var(--font-mono);
-  font-size: 0.84375rem;
+  font-size: 0.875rem;
   line-height: 1.8;
   white-space: pre;
 }
@@ -43,7 +43,7 @@
   min-height: 2.75rem;
   padding: 0 1.125rem;
   border: 0;
-  border-left: 1px solid color-mix(in srgb, var(--color-neutral-100, #f8f4f4) 22%, transparent);
+  border-left: 1px solid color-mix(in srgb, var(--color-neutral-100) 22%, transparent);
   background: transparent;
   color: inherit;
   font: inherit;
@@ -57,10 +57,10 @@
 }
 
 .block__copy:hover {
-  background: color-mix(in srgb, var(--color-neutral-100, #f8f4f4) 12%, transparent);
+  background: color-mix(in srgb, var(--color-neutral-100) 12%, transparent);
 }
 
 .block__copy:focus-visible {
-  outline: 2px solid var(--color-neutral-100, #f8f4f4);
+  outline: 2px solid var(--color-neutral-100);
   outline-offset: -4px;
 }
