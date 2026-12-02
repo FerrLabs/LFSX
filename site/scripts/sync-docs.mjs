@@ -5,33 +5,11 @@
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { description, title } from './docs-transform.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const from = join(here, '../../docs');
 const to = join(here, '../src/content/docs-en');
-
-function title(markdown) {
-  const heading = markdown.match(/^#\s+(.+)$/m);
-  if (!heading) throw new Error('a doc page needs an H1 to take its title from');
-  return heading[1].trim();
-}
-
-// The first real paragraph, flattened: it becomes the meta description, and a
-// sentence lifted from the page beats one written once and left behind.
-function description(markdown) {
-  const body = markdown.replace(/^#\s+.+$/m, '');
-  for (const block of body.split(/\n\s*\n/)) {
-    const text = block.trim();
-    if (!text || text.startsWith('#') || text.startsWith('|') || text.startsWith('```')) continue;
-    return text
-      .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
-      .replace(/[*`]/g, '')
-      .replace(/\s+/g, ' ')
-      .slice(0, 300)
-      .trim();
-  }
-  return '';
-}
 
 function quote(value) {
   return `'${value.replace(/'/g, "''")}'`;

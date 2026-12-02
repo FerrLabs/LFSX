@@ -18,13 +18,13 @@ export class StorageCardsComponent {
     {
       key: 'tga',
       format: '.tga',
-      figure: $localize`:@@landing.storage.bar.tga.figure:10.4× smaller`,
+      figure: $localize`:@@landing.storage.bar.tga.figure:90% smaller`,
       label: $localize`:@@landing.storage.bar.tga.label:A .tga keeps about a tenth of its size`,
     },
     {
       key: 'fbx',
       format: '.fbx',
-      figure: $localize`:@@landing.storage.bar.fbx.figure:2.9 to 6.7× smaller`,
+      figure: $localize`:@@landing.storage.bar.fbx.figure:66 to 85% smaller`,
       label: $localize`:@@landing.storage.bar.fbx.label:An .fbx keeps between 15 and 34 percent of its size`,
     },
     {
