@@ -5,7 +5,15 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { description } from '../scripts/docs-transform.mjs';
 
-const docsDir = join(dirname(fileURLToPath(import.meta.url)), '../../docs');
+const here = dirname(fileURLToPath(import.meta.url));
+const docsDir = join(here, '../../docs');
+
+test('the docs page renders the title the sync strips from the markdown', () => {
+  const sync = readFileSync(join(here, '../scripts/sync-docs.mjs'), 'utf8');
+  const page = readFileSync(join(here, '../src/app/docs/docs-page.component.ts'), 'utf8');
+  assert.match(sync, /title: \$\{quote\(title\(source\)\)\}/);
+  assert.match(page, /<h1>\{\{ title\(\) \}\}<\/h1>/);
+});
 
 test('the description is the intro paragraph, cut at a sentence boundary', () => {
   const first = 'Objects are written and never removed on their own.';

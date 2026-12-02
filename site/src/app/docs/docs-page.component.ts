@@ -23,6 +23,9 @@ import { DOCS_NAV } from './docs-nav';
       localizedContent="false"
     >
       <flr-docs-layout [nav]="DOCS_NAV" [lang]="docsLang" [slug]="slug()">
+        @if (title()) {
+          <h1>{{ title() }}</h1>
+        }
         <ng-content />
       </flr-docs-layout>
     </flr-site-frame>
