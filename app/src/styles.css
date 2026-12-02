@@ -12,11 +12,9 @@
   --font-display: 'Archivo', system-ui, sans-serif;
   --font-mono: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --accent: #1d6b52;
   --color-accent: #1d6b52;
-  --accent-soft: #e3f1eb;
-  --chart: #1d6b52;
-  --bad: #b42318;
+  --color-success-fg: #1d6b52;
+  --color-danger-text: #b42318;
 
   --color-paper: #f5f7f6;
   --color-paper-2: #ffffff;
@@ -26,7 +24,7 @@
 
   --color-ink: #17201c;
   --color-ink-2: #4a5852;
-  --color-ink-3: #6f7c76;
+  --color-ink-3: #5f6c66;
 
   --color-rule: rgba(23, 32, 28, 0.1);
   --color-rule-strong: rgba(23, 32, 28, 0.2);
@@ -43,11 +41,9 @@
 html[data-theme='dark'] {
   color-scheme: dark;
 
-  --accent: #5cc79f;
   --color-accent: #26805f;
-  --accent-soft: rgba(92, 199, 159, 0.14);
-  --chart: #5cc79f;
-  --bad: #f97066;
+  --color-success-fg: #5cc79f;
+  --color-danger-text: #f97066;
 
   --color-paper: #0e1311;
   --color-paper-2: #161d1a;
@@ -81,4 +77,10 @@ body {
   background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flr-skeleton {
+    animation: none !important;
+  }
 }

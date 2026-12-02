@@ -92,11 +92,11 @@ h1 {
 }
 
 .value[data-tone='good'] {
-  color: var(--accent);
+  color: var(--color-success-fg);
 }
 
 .value[data-tone='bad'] {
-  color: var(--bad);
+  color: var(--color-danger-text);
 }
 
 .loading {
