@@ -3,7 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { description } from '../scripts/docs-transform.mjs';
+import { description, prose } from '../scripts/docs-transform.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const docsDir = join(here, '../../docs');
@@ -63,5 +63,53 @@ test('every doc page gets a complete sentence as its description', () => {
     const summary = description(readFileSync(join(docsDir, name), 'utf8'));
     assert.match(summary, /^\S.*[.?!]$/, `${name}: ${summary}`);
     assert.ok(summary.length <= 300, `${name} is ${summary.length} characters`);
+  }
+});
+
+test('a GitHub alert becomes an aside with its body left as markdown', () => {
+  const page = 'Before.\n\n> [!IMPORTANT]\n> `git lfs install` must be run **before cloning**.\n> Second line.\n\nAfter.\n';
+  assert.equal(
+    prose(page),
+    [
+      'Before.',
+      '',
+      '<aside class="ferr-aside ferr-aside--info">',
+      '<p class="ferr-aside__title">Important</p>',
+      '<div class="ferr-aside__body">',
+      '',
+      '`git lfs install` must be run **before cloning**.\nSecond line.',
+      '',
+      '</div>',
+      '</aside>',
+      '',
+      'After.',
+      '',
+    ].join('\n'),
+  );
+});
+
+test('a caution alert is a warning aside and a plain quote stays a quote', () => {
+  assert.match(prose('> [!CAUTION]\n> Do not.\n'), /ferr-aside--warning">\n<p class="ferr-aside__title">Caution</);
+  assert.equal(prose('> Just a quote.\n'), '> Just a quote.\n');
+});
+
+test('a table is wrapped in a scroll container with blank lines around the markdown', () => {
+  const table = '| A | B |\n|---|---|\n| 1 | 2 |';
+  assert.equal(
+    prose(`Intro.\n\n${table}\n\nOutro.\n`),
+    `Intro.\n\n<div class="docs-table" tabindex="0">\n\n${table}\n\n</div>\n\nOutro.\n`,
+  );
+  assert.equal(prose(table), `<div class="docs-table" tabindex="0">\n\n${table}\n\n</div>\n`);
+});
+
+test('alert and table syntax inside a code fence is left alone', () => {
+  const fenced = '```md\n> [!NOTE]\n> quoted\n\n| A |\n|---|\n```';
+  assert.equal(prose(`${fenced}\n`), `${fenced}\n`);
+});
+
+test('no doc page keeps a raw alert marker outside a code fence', () => {
+  for (const name of readdirSync(docsDir).filter((file) => file.endsWith('.md'))) {
+    const rendered = prose(readFileSync(join(docsDir, name), 'utf8')).replace(/^```[\s\S]*?^```$/gm, '');
+    assert.doesNotMatch(rendered, /\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]/, name);
   }
 });
