@@ -23,10 +23,8 @@ flr-segmented {
 .matrix__head {
   padding: 0.75rem 1rem 0.75rem 0;
   text-align: left;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   font-weight: 400;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--color-neutral-400, #bab6b6);
   border-bottom: 1px solid var(--color-neutral-700, #605d5d);
 }

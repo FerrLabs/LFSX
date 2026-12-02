@@ -12,19 +12,6 @@
   padding-inline: clamp(1.25rem, 4vw, 2.5rem);
 }
 
-.eyebrow {
-  margin: 0 0 0.75rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--accent, #1d6b52);
-}
-
-.eyebrow--light {
-  color: var(--color-accent-300, #a3cfbf);
-}
-
 .button {
   display: inline-flex;
   align-items: center;
@@ -144,14 +131,6 @@
   min-width: 0;
 }
 
-.hero__meta {
-  margin: 0;
-  font-size: 0.75rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-accent-200, #cbe4da);
-}
-
 .hero__title {
   margin: 0;
   font-family: var(--font-display);
@@ -192,10 +171,8 @@
 
 .flow__title {
   margin: 0;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 400;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--color-ink-2, #605d5d);
 }
 
@@ -368,10 +345,8 @@
   width: 50%;
   padding: 0 1.5rem 0.75rem 0;
   text-align: left;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 400;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--color-ink-2, #605d5d);
   border-bottom: 2px solid var(--color-ink, #201e1d);
 }
