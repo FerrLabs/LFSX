@@ -1,6 +1,10 @@
+<a class="frame__skip" [href]="skipHref" (click)="skipToMain($event, main)" i18n="@@nav.skip"
+  >Skip to content</a
+>
+
 <flr-site-header />
 
-<main class="frame__main">
+<main #main class="frame__main" id="main" tabindex="-1">
   <ng-content />
 </main>
 

@@ -37,6 +37,8 @@ export class SiteFrameComponent {
   private readonly locale = inject(LOCALE_ID);
   private readonly router = inject(Router);
 
+  protected readonly skipHref = `${this.router.url.split('#')[0]}#main`;
+
   constructor() {
     effect(() => {
       this.titleService.setTitle(this.title());
@@ -58,6 +60,12 @@ export class SiteFrameComponent {
         this.setLink('canonical', null, ORIGIN + bare);
       }
     });
+  }
+
+  protected skipToMain(event: Event, main: HTMLElement): void {
+    event.preventDefault();
+    main.focus();
+    main.scrollIntoView();
   }
 
   private setLink(rel: string, hreflang: string | null, href: string): void {

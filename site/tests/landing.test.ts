@@ -3,6 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { docsLinkCurrent } from '../src/app/chrome/docs-link-current.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const appDir = join(root, 'src/app');
@@ -90,4 +91,20 @@ test('the browser theme colour is the accent the stylesheet defines', () => {
   const meta = text(join(root, 'index.html')).match(/name="theme-color" content="(#[0-9a-f]{6})"/i);
   assert.ok(accent && meta);
   assert.equal(meta[1], accent[1]);
+});
+
+test('the skip link is the first element of the frame and targets the main landmark', () => {
+  const frame = text(join(appDir, 'chrome/site-frame.component.html'));
+  assert.match(frame.trimStart(), /^<a class="frame__skip"/);
+  assert.match(frame, /<main[^>]*\bid="main"[^>]*\btabindex="-1"/);
+  assert.match(text(join(appDir, 'chrome/site-frame.component.ts')), /skipHref = `[^`]*#main`/);
+});
+
+test('the docs link is current on its own page and marks the section elsewhere in the docs', () => {
+  const target = '/docs/quickstart';
+  assert.equal(docsLinkCurrent('/docs/quickstart', target), 'page');
+  assert.equal(docsLinkCurrent('/docs/quickstart/', target), 'page');
+  assert.equal(docsLinkCurrent('/docs/configuration/', target), 'true');
+  assert.equal(docsLinkCurrent('/', target), null);
+  assert.equal(docsLinkCurrent('/docsearch', target), null);
 });
