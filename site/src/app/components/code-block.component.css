@@ -29,6 +29,13 @@
   line-height: 1.5;
 }
 
+@media (max-width: 40rem) {
+  .block--compact .block__code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
+
 .block__copy {
   flex: 0 0 auto;
   align-self: flex-start;

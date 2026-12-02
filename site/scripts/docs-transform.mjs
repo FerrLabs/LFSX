@@ -62,3 +62,46 @@ export function description(markdown) {
     .map((block) => plain(block.split('\n')[0].replace(/^#+\s+/, '')));
   return outline(title(markdown), sections);
 }
+
+const ALERTS = {
+  NOTE: { variant: 'note', label: 'Note' },
+  TIP: { variant: 'tip', label: 'Tip' },
+  IMPORTANT: { variant: 'info', label: 'Important' },
+  WARNING: { variant: 'warning', label: 'Warning' },
+  CAUTION: { variant: 'warning', label: 'Caution' },
+};
+
+function alerts(markdown) {
+  return markdown.replace(
+    /^> \[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\n((?:^>.*(?:\n|$))+)/gm,
+    (_, kind, quoted) => {
+      const { variant, label } = ALERTS[kind];
+      const body = quoted.replace(/^> ?/gm, '').trim();
+      return [
+        `<aside class="ferr-aside ferr-aside--${variant}">`,
+        `<p class="ferr-aside__title">${label}</p>`,
+        '<div class="ferr-aside__body">',
+        '',
+        body,
+        '',
+        '</div>',
+        '</aside>',
+        '',
+      ].join('\n');
+    },
+  );
+}
+
+function scrollableTables(markdown) {
+  return markdown.replace(
+    /(?:^\|.*(?:\n|$))+/gm,
+    (table) => `<div class="docs-table" tabindex="0">\n\n${table.trimEnd()}\n\n</div>\n`,
+  );
+}
+
+export function prose(markdown) {
+  return markdown
+    .split(/(^```[\s\S]*?^```$)/m)
+    .map((part) => (part.startsWith('```') ? part : scrollableTables(alerts(part))))
+    .join('');
+}

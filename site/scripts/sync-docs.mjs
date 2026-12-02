@@ -5,7 +5,7 @@
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { description, title } from './docs-transform.mjs';
+import { description, prose, title } from './docs-transform.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const from = join(here, '../../docs');
@@ -22,7 +22,7 @@ const pages = readdirSync(from).filter((name) => name.endsWith('.md'));
 for (const name of pages) {
   const source = readFileSync(join(from, name), 'utf8');
 
-  const body = source
+  const body = prose(source)
     // `reclaiming-space.md` reads as a sibling file on GitHub and as a route here.
     .replace(/\]\(([a-z0-9-]+)\.md\)/g, '](/docs/$1)')
     // Anything pointing back out of `docs/` is a file in the repository, and the
