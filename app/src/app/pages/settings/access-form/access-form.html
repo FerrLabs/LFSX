@@ -34,13 +34,6 @@
     </flr-field>
   }
 
-  @if (problem(); as problem) {
-    <flr-banner variant="danger" title="Not saved">{{ problem }}</flr-banner>
-  }
-  @if (saved()) {
-    <flr-banner variant="success" title="Saved">The server now uses these settings.</flr-banner>
-  }
-
   @if (current(); as current) {
     @if (!current.editable) {
       <flr-banner variant="info" title="Nothing to change">
@@ -56,11 +49,16 @@
           (ngModelChange)="limited.set($event)"
         />
         @if (limited()) {
-          <flr-field label="Allowed repositories" hint="One per line: org/repo, org/prefix-* or org/*.">
+          <flr-field
+            label="Allowed repositories"
+            hint="One per line: org/repo, org/prefix-* or org/*."
+            [error]="allowedError()"
+          >
             <flr-textarea
               name="allowed"
               [rows]="4"
               placeholder="acme/*"
+              [invalid]="allowedError() !== null"
               [ngModel]="allowed()"
               (ngModelChange)="allowed.set($event)"
             />
@@ -70,11 +68,13 @@
         <flr-field
           label="Restricted repositories"
           hint="Their objects take write access to read, so a public repository can keep its assets to the people who could push them."
+          [error]="restrictedError()"
         >
           <flr-textarea
             name="restricted"
             [rows]="3"
             placeholder="acme/licensed-art"
+            [invalid]="restrictedError() !== null"
             [ngModel]="restricted()"
             (ngModelChange)="restricted.set($event)"
           />
@@ -88,21 +88,31 @@
           (ngModelChange)="anonymous.set($event)"
         />
 
+        @if (problem(); as problem) {
+          <flr-banner variant="danger" title="Not saved">{{ problem }}</flr-banner>
+        }
+
         <div class="actions">
           <flr-button type="submit" [loading]="saving()" [disabled]="!dirty()">Save changes</flr-button>
-          @if (dirty()) {
-            <flr-button variant="ghost" (pressed)="discard()">Discard</flr-button>
-          }
+          <flr-button variant="ghost" [disabled]="!dirty() || saving()" (pressed)="discard()">Discard</flr-button>
           @if (current.source === 'dashboard') {
-            <flr-button variant="ghost" class="reset" (pressed)="confirming.set(true)">
+            <flr-button variant="ghost" class="reset" [disabled]="saving()" (pressed)="confirming.set(true)">
               Reset to the environment
             </flr-button>
           }
         </div>
       </form>
     }
-  } @else if (!problem()) {
-    <flr-loading-state label="Reading the access settings" />
+  } @else if (loadProblem(); as loadProblem) {
+    <flr-error-state title="No access settings" [message]="loadProblem" (retry)="fetch()" />
+  } @else {
+    <div class="loading" role="status" aria-label="Loading the access settings">
+      <flr-skeleton shape="text" width="16rem" height="1.25rem" />
+      <flr-skeleton width="100%" height="7rem" />
+      <flr-skeleton width="100%" height="5.5rem" />
+      <flr-skeleton shape="text" width="12rem" height="1.25rem" />
+      <flr-skeleton width="8rem" height="2.5rem" />
+    </div>
   }
 </flr-card>
 

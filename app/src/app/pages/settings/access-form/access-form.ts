@@ -6,28 +6,29 @@ import {
   BannerComponent,
   ButtonComponent,
   CardComponent,
+  ErrorStateComponent,
   FieldComponent,
-  LoadingStateComponent,
   ModalComponent,
   SelectComponent,
+  SkeletonComponent,
   SwitchComponent,
   TextareaComponent,
+  ToastService,
 } from '@ferrlabs/ui-ng';
 
 import { Subject, catchError, map, of, switchMap } from 'rxjs';
 
 import { Access, AccessChange, Api } from '../../../api';
 import { Feed } from '../../../feed';
+import { lines, unreadableIn } from './access-lines';
 
 const SAVE_FAILED = 'The server did not save the change. Try again.';
+const LOAD_FAILED = 'The access settings could not be loaded.';
 
 type Fetched = { readonly access: Access } | { readonly error: unknown };
 
-function lines(text: string): string[] {
-  return text
-    .split(/[\n,]/)
-    .map((line) => line.trim())
-    .filter((line) => line.length > 0);
+function refusal(refused: readonly string[]): string | null {
+  return refused.length > 0 ? `Not org/repo, org/prefix-* or org/*: ${refused.join(', ')}` : null;
 }
 
 @Component({
@@ -37,10 +38,11 @@ function lines(text: string): string[] {
     BannerComponent,
     ButtonComponent,
     CardComponent,
+    ErrorStateComponent,
     FieldComponent,
-    LoadingStateComponent,
     ModalComponent,
     SelectComponent,
+    SkeletonComponent,
     SwitchComponent,
     TextareaComponent,
   ],
@@ -50,6 +52,7 @@ function lines(text: string): string[] {
 export class AccessForm implements OnInit {
   private readonly api = inject(Api);
   private readonly feed = inject(Feed);
+  private readonly toasts = inject(ToastService);
 
   readonly forges = input<readonly string[]>([]);
 
@@ -64,8 +67,16 @@ export class AccessForm implements OnInit {
 
   protected readonly saving = signal(false);
   protected readonly confirming = signal(false);
+  protected readonly loadProblem = signal<string | null>(null);
   protected readonly problem = signal<string | null>(null);
-  protected readonly saved = signal(false);
+  private readonly unreadable = signal<readonly string[]>([]);
+
+  protected readonly allowedError = computed(() =>
+    refusal(unreadableIn(this.allowed(), this.unreadable())),
+  );
+  protected readonly restrictedError = computed(() =>
+    refusal(unreadableIn(this.restricted(), this.unreadable())),
+  );
 
   protected readonly change = computed<AccessChange>(() => ({
     anonymous_read: this.anonymous(),
@@ -102,7 +113,7 @@ export class AccessForm implements OnInit {
         if ('access' in fetched) {
           this.load(fetched.access);
         } else {
-          this.fail(fetched.error, 'The access settings could not be loaded. Try again.');
+          this.loadProblem.set(this.explain(fetched.error, LOAD_FAILED));
         }
       });
   }
@@ -113,16 +124,19 @@ export class AccessForm implements OnInit {
 
   protected choose(forge: string): void {
     this.forge.set(forge === '' ? null : forge);
+    this.fetch();
+  }
+
+  protected fetch(): void {
     this.current.set(null);
-    this.problem.set(null);
-    this.saved.set(false);
+    this.loadProblem.set(null);
+    this.clearProblems();
     this.selected.next(this.forge());
   }
 
   protected save(): void {
     this.saving.set(true);
-    this.problem.set(null);
-    this.saved.set(false);
+    this.clearProblems();
     const forge = this.forge();
     this.api.saveAccess(this.change(), forge).subscribe({
       next: (access) => {
@@ -130,15 +144,20 @@ export class AccessForm implements OnInit {
           return;
         }
         this.load(access);
-        this.saved.set(true);
+        this.toasts.show({
+          variant: 'success',
+          title: 'Saved',
+          message: 'The server now uses these settings.',
+        });
       },
-      error: (error: unknown) => this.fail(error, SAVE_FAILED),
+      error: (error: unknown) => this.fail(error),
     });
   }
 
   protected discard(): void {
     const current = this.current();
     if (current) {
+      this.clearProblems();
       this.load(current);
     }
   }
@@ -146,7 +165,7 @@ export class AccessForm implements OnInit {
   protected reset(): void {
     this.confirming.set(false);
     this.saving.set(true);
-    this.problem.set(null);
+    this.clearProblems();
     const forge = this.forge();
     this.api.resetAccess(forge).subscribe({
       next: (access) => {
@@ -154,9 +173,13 @@ export class AccessForm implements OnInit {
           return;
         }
         this.load(access);
-        this.saved.set(true);
+        this.toasts.show({
+          variant: 'success',
+          title: 'Reset',
+          message: 'The server is back on its environment variables.',
+        });
       },
-      error: (error: unknown) => this.fail(error, SAVE_FAILED),
+      error: (error: unknown) => this.fail(error),
     });
   }
 
@@ -169,18 +192,28 @@ export class AccessForm implements OnInit {
     this.saving.set(false);
   }
 
-  private fail(error: unknown, fallback: string): void {
+  private clearProblems(): void {
+    this.problem.set(null);
+    this.unreadable.set([]);
+  }
+
+  private fail(error: unknown): void {
     this.saving.set(false);
     if (error instanceof HttpErrorResponse && error.status === 422) {
-      const unreadable = (error.error?.unreadable ?? []) as string[];
-      this.problem.set(`Not org/repo, org/prefix-* or org/*: ${unreadable.join(', ')}`);
+      this.unreadable.set((error.error?.unreadable ?? []) as string[]);
+      if (!this.allowedError() && !this.restrictedError()) {
+        this.problem.set(SAVE_FAILED);
+      }
       return;
     }
+    this.problem.set(this.explain(error, SAVE_FAILED));
+  }
+
+  private explain(error: unknown, fallback: string): string {
     if (error instanceof HttpErrorResponse && (error.status === 401 || error.status === 403)) {
       this.feed.start();
-      this.problem.set('Your session no longer has admin rights. Sign in again.');
-      return;
+      return 'Your session no longer has admin rights. Sign in again.';
     }
-    this.problem.set(fallback);
+    return fallback;
   }
 }

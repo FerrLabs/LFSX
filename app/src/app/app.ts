@@ -3,7 +3,12 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { icons } from '@ferrlabs/ui-foundation/icons';
-import { ShellComponent, ShellNavGroup, SidebarItemComponent } from '@ferrlabs/ui-ng';
+import {
+  ShellComponent,
+  ShellNavGroup,
+  SidebarItemComponent,
+  ToastContainerComponent,
+} from '@ferrlabs/ui-ng';
 import { filter, map } from 'rxjs';
 
 import { Logo } from './logo/logo';
@@ -22,7 +27,7 @@ function wasCollapsed(): boolean {
 
 @Component({
   selector: 'lfsx-root',
-  imports: [RouterOutlet, Logo, ShellComponent, SidebarItemComponent],
+  imports: [RouterOutlet, Logo, ShellComponent, SidebarItemComponent, ToastContainerComponent],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
