@@ -5,8 +5,10 @@
   padding: 0 14px;
 }
 
-.brand lfsx-logo {
-  transition: transform 0.22s ease;
+@media (prefers-reduced-motion: no-preference) {
+  .brand lfsx-logo {
+    transition: transform 0.22s ease;
+  }
 }
 
 .brand.collapsed lfsx-logo {

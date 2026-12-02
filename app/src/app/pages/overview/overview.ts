@@ -10,7 +10,6 @@ import {
 import { SizeBucket } from '../../api';
 import { Feed } from '../../feed';
 import { bytes, count, duration } from '../../format';
-import { Theme } from '../../theme';
 
 interface Tile {
   readonly label: string;
@@ -45,8 +44,6 @@ function bucketLabel(bucket: SizeBucket, previous: SizeBucket | undefined): stri
 })
 export class Overview implements OnInit, OnDestroy {
   protected readonly feed = inject(Feed);
-  private readonly theme = inject(Theme);
-  protected readonly chartColor = computed(() => (this.theme.mode() === 'dark' ? '#5cc79f' : '#1d6b52'));
   protected readonly formatCount = (value: number) => count(value);
   protected readonly tiles = [0, 1, 2, 3];
 
