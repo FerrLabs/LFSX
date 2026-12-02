@@ -7,15 +7,19 @@
 }
 
 .panel {
+  width: 100%;
+  max-width: 28rem;
+  background: var(--color-card);
+  border-top: 4px solid var(--color-accent);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.stack {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-  width: 100%;
-  max-width: 28rem;
-  padding: 2.5rem 2rem;
-  background: var(--color-surface);
-  border-top: 4px solid var(--color-accent);
-  box-sizing: border-box;
 }
 
 .head {
@@ -27,6 +31,7 @@
 h1 {
   margin: 0;
   font-size: 1.75rem;
+  font-weight: var(--font-display-weight);
   line-height: 1.2;
 }
 

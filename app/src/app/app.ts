@@ -1,6 +1,7 @@
 import { Location } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { DomSanitizer } from '@angular/platform-browser';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { icons } from '@ferrlabs/ui-foundation/icons';
 import {
@@ -35,6 +36,7 @@ export class App {
   private readonly router = inject(Router);
   private readonly location = inject(Location);
   private readonly session = inject(Session);
+  private readonly sanitizer = inject(DomSanitizer);
   protected readonly theme = inject(Theme);
 
   protected readonly collapsed = signal(wasCollapsed());
@@ -68,6 +70,10 @@ export class App {
       ],
     },
   ];
+
+  protected readonly sun = this.sanitizer.bypassSecurityTrustHtml(icons.sun);
+  protected readonly moon = this.sanitizer.bypassSecurityTrustHtml(icons.moon);
+  protected readonly leave = this.sanitizer.bypassSecurityTrustHtml(icons.signOut);
 
   protected collapse(collapsed: boolean): void {
     this.collapsed.set(collapsed);

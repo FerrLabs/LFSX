@@ -4,7 +4,9 @@ import {
   BarChartComponent,
   CardComponent,
   ErrorStateComponent,
+  PageHeaderComponent,
   SkeletonComponent,
+  StatComponent,
 } from '@ferrlabs/ui-ng';
 
 import { SizeBucket } from '../../api';
@@ -17,6 +19,7 @@ interface Tile {
   readonly tone: 'plain' | 'good' | 'bad';
 }
 
+const PENDING = '\u00a0';
 const SHORT = ['', 'K', 'M', 'G', 'T'];
 
 function short(value: number): string {
@@ -38,7 +41,15 @@ function bucketLabel(bucket: SizeBucket, previous: SizeBucket | undefined): stri
 
 @Component({
   selector: 'lfsx-overview',
-  imports: [BannerComponent, BarChartComponent, CardComponent, ErrorStateComponent, SkeletonComponent],
+  imports: [
+    BannerComponent,
+    BarChartComponent,
+    CardComponent,
+    ErrorStateComponent,
+    PageHeaderComponent,
+    SkeletonComponent,
+    StatComponent,
+  ],
   templateUrl: './overview.html',
   styleUrl: './overview.css',
 })
@@ -95,6 +106,8 @@ export class Overview implements OnInit, OnDestroy {
       openToTheForge: settings.auth !== 'disabled' && settings.allowed === null,
     };
   });
+
+  protected readonly running = computed(() => this.view()?.running ?? PENDING);
 
   ngOnInit(): void {
     this.feed.start();
