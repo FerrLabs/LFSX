@@ -1,12 +1,9 @@
+import { Location } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
-import {
-  RailToggleComponent,
-  SidebarComponent,
-  SidebarItemComponent,
-  SidebarSectionComponent,
-} from '@ferrlabs/ui-ng';
+import { icons } from '@ferrlabs/ui-foundation/icons';
+import { ShellComponent, ShellNavGroup, SidebarItemComponent } from '@ferrlabs/ui-ng';
 import { filter, map } from 'rxjs';
 
 import { Logo } from './logo/logo';
@@ -25,19 +22,13 @@ function wasCollapsed(): boolean {
 
 @Component({
   selector: 'lfsx-root',
-  imports: [
-    RouterOutlet,
-    Logo,
-    RailToggleComponent,
-    SidebarComponent,
-    SidebarItemComponent,
-    SidebarSectionComponent,
-  ],
+  imports: [RouterOutlet, Logo, ShellComponent, SidebarItemComponent],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
 export class App {
   private readonly router = inject(Router);
+  private readonly location = inject(Location);
   private readonly session = inject(Session);
   protected readonly theme = inject(Theme);
 
@@ -52,6 +43,26 @@ export class App {
   );
 
   protected readonly current = computed(() => this.url().split(/[/?#]/)[1] ?? '');
+  protected readonly currentPath = computed(() => this.location.prepareExternalUrl(this.url()));
+
+  protected readonly sections: readonly ShellNavGroup[] = [
+    {
+      items: [
+        {
+          id: 'overview',
+          label: 'Overview',
+          icon: icons.overview,
+          href: this.location.prepareExternalUrl('/overview'),
+        },
+        {
+          id: 'settings',
+          label: 'Settings',
+          icon: icons.settings,
+          href: this.location.prepareExternalUrl('/settings'),
+        },
+      ],
+    },
+  ];
 
   protected collapse(collapsed: boolean): void {
     this.collapsed.set(collapsed);
@@ -62,8 +73,8 @@ export class App {
     }
   }
 
-  protected go(path: string): void {
-    void this.router.navigate([path]);
+  protected go(href: string): void {
+    void this.router.navigateByUrl(this.location.normalize(href));
   }
 
   protected signOut(): void {

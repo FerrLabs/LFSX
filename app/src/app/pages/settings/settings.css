@@ -38,6 +38,23 @@ td {
   overflow-wrap: anywhere;
 }
 
+@media (max-width: 40rem) {
+  th,
+  td {
+    display: block;
+    width: auto;
+  }
+
+  th {
+    padding-bottom: 0.25rem;
+    border-bottom: 0;
+  }
+
+  td {
+    padding-top: 0;
+  }
+}
+
 h1 {
   margin: 0;
   font-size: 1.5rem;
