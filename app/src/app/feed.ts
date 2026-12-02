@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Injectable, inject, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { Subscription, catchError, of, switchMap, timer } from 'rxjs';
 
@@ -11,6 +11,7 @@ export type FeedState =
   | { readonly kind: 'failed'; readonly message: string };
 
 const EVERY = 10_000;
+const RETRYING = `Retrying every ${EVERY / 1000} seconds.`;
 
 @Injectable({ providedIn: 'root' })
 export class Feed {
@@ -19,6 +20,10 @@ export class Feed {
   private subscription: Subscription | null = null;
 
   readonly state = signal<FeedState>({ kind: 'loading' });
+  readonly failure = computed(() => {
+    const state = this.state();
+    return state.kind === 'failed' ? `${state.message} ${RETRYING}` : null;
+  });
 
   start(): void {
     if (this.subscription) {
@@ -40,6 +45,14 @@ export class Feed {
           this.state.set({ kind: 'ready', overview, at: new Date() });
         }
       });
+  }
+
+  refresh(): void {
+    if (this.state().kind === 'failed') {
+      this.state.set({ kind: 'loading' });
+    }
+    this.stop();
+    this.start();
   }
 
   stop(): void {

@@ -30,9 +30,16 @@
       }
     </tbody>
   </table>
-} @else if (feed.state().kind === 'failed') {
-  <flr-error-state title="No settings" message="The server could not be read." [canRetry]="false" />
+} @else if (feed.failure(); as failure) {
+  <flr-error-state title="No settings" [message]="failure" retryLabel="Retry now" (retry)="feed.refresh()" />
 } @else {
-  <flr-loading-state label="Asking the server" />
+  <div class="loading" role="status" aria-label="Loading the server settings">
+    @for (row of placeholders; track row) {
+      <div class="placeholder">
+        <flr-skeleton shape="text" width="10rem" height="1rem" />
+        <flr-skeleton shape="text" width="14rem" height="0.75rem" />
+      </div>
+    }
+  </div>
 }
 </section>

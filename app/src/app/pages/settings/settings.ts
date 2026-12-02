@@ -2,7 +2,7 @@ import { Component, OnDestroy, OnInit, computed, inject } from '@angular/core';
 import { AccessForm } from './access-form/access-form';
 import {
   ErrorStateComponent,
-  LoadingStateComponent,
+  SkeletonComponent,
   TagComponent,
 } from '@ferrlabs/ui-ng';
 
@@ -68,12 +68,13 @@ function rows(settings: Configured): readonly Row[] {
 
 @Component({
   selector: 'lfsx-settings',
-  imports: [AccessForm, ErrorStateComponent, LoadingStateComponent, TagComponent],
+  imports: [AccessForm, ErrorStateComponent, SkeletonComponent, TagComponent],
   templateUrl: './settings.html',
   styleUrl: './settings.css',
 })
 export class Settings implements OnInit, OnDestroy {
   protected readonly feed = inject(Feed);
+  protected readonly placeholders = [0, 1, 2, 3, 4, 5];
 
   protected readonly forgeNames = computed(() => {
     const state = this.feed.state();

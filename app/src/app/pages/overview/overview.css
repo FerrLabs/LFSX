@@ -8,6 +8,7 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
+  min-height: 3.5rem;
 }
 
 h1 {
@@ -96,6 +97,20 @@ h1 {
 
 .value[data-tone='bad'] {
   color: var(--bad);
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.loading flr-skeleton {
+  display: block;
+}
+
+.loading flr-skeleton + flr-skeleton {
+  margin-top: 0.5rem;
 }
 
 @media (max-width: 56rem) {

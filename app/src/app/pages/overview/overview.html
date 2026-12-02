@@ -1,12 +1,16 @@
-@if (view(); as view) {
-  <header class="head">
-    <div>
-      <h1>Overview</h1>
+<header class="head">
+  <div>
+    <h1>Overview</h1>
+    @if (view(); as view) {
       <span class="running">{{ view.running }}</span>
-    </div>
+    }
+  </div>
+  @if (view(); as view) {
     <span class="refreshed">Refreshed {{ view.refreshed }}</span>
-  </header>
+  }
+</header>
 
+@if (view(); as view) {
   @if (view.authDisabled) {
     <flr-banner variant="danger" title="Authentication is disabled">
       Every request is accepted. Run this only on a trusted network.
@@ -63,8 +67,33 @@
       </flr-card>
     }
   </section>
-} @else if (feed.state().kind === 'failed') {
-  <flr-error-state title="No figures" message="The server could not be read." [canRetry]="false" />
+} @else if (feed.failure(); as failure) {
+  <flr-error-state title="No figures" [message]="failure" retryLabel="Retry now" (retry)="feed.refresh()" />
 } @else {
-  <flr-loading-state label="Asking the server" />
+  <div class="loading" role="status" aria-label="Loading the overview">
+    <section class="top">
+      <flr-card variant="flat" padding="lg" class="hero">
+        <flr-skeleton shape="text" width="6rem" height="1rem" />
+        <flr-skeleton shape="text" width="12rem" height="2.75rem" />
+        <flr-skeleton shape="text" width="9rem" height="1rem" />
+        <flr-skeleton class="chart" width="100%" height="10rem" />
+      </flr-card>
+      <div class="side">
+        @for (tile of tiles; track tile) {
+          <flr-card variant="flat" padding="md">
+            <flr-skeleton shape="text" width="5rem" height="1rem" />
+            <flr-skeleton shape="text" width="7rem" height="2rem" />
+          </flr-card>
+        }
+      </div>
+    </section>
+    <section class="lower">
+      @for (tile of tiles; track tile) {
+        <flr-card variant="flat" padding="md">
+          <flr-skeleton shape="text" width="5rem" height="1rem" />
+          <flr-skeleton shape="text" width="7rem" height="2rem" />
+        </flr-card>
+      }
+    </section>
+  </div>
 }

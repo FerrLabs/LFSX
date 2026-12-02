@@ -4,7 +4,7 @@ import {
   BarChartComponent,
   CardComponent,
   ErrorStateComponent,
-  LoadingStateComponent,
+  SkeletonComponent,
 } from '@ferrlabs/ui-ng';
 
 import { SizeBucket } from '../../api';
@@ -39,7 +39,7 @@ function bucketLabel(bucket: SizeBucket, previous: SizeBucket | undefined): stri
 
 @Component({
   selector: 'lfsx-overview',
-  imports: [BannerComponent, BarChartComponent, CardComponent, ErrorStateComponent, LoadingStateComponent],
+  imports: [BannerComponent, BarChartComponent, CardComponent, ErrorStateComponent, SkeletonComponent],
   templateUrl: './overview.html',
   styleUrl: './overview.css',
 })
@@ -48,6 +48,7 @@ export class Overview implements OnInit, OnDestroy {
   private readonly theme = inject(Theme);
   protected readonly chartColor = computed(() => (this.theme.mode() === 'dark' ? '#5cc79f' : '#1d6b52'));
   protected readonly formatCount = (value: number) => count(value);
+  protected readonly tiles = [0, 1, 2, 3];
 
   protected readonly view = computed(() => {
     const state = this.feed.state();
