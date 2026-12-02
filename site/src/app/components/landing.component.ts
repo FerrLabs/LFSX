@@ -72,7 +72,7 @@ export class LandingComponent {
     {
       key: 'ci',
       metered: $localize`:@@landing.compare.ci.metered:A CI job pulling the same pack pays for it every time`,
-      owned: $localize`:@@landing.compare.ci.owned:One committed .lfsconfig, and clients need no plugin`,
+      owned: $localize`:@@landing.compare.ci.owned:The same pull is served from your own storage`,
     },
   ];
 

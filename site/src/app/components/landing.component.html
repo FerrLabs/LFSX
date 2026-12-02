@@ -38,7 +38,7 @@
         </p>
         <p class="flow__node flow__node--lfsx">
           <strong class="flow__name" translate="no">LFSX</strong>
-          <span class="flow__sub" i18n="@@landing.flow.binary">one binary, no database</span>
+          <span class="flow__sub" i18n="@@landing.flow.binary">one binary</span>
         </p>
       </div>
 
@@ -55,7 +55,7 @@
 
       <p class="flow__foot" i18n="@@landing.flow.foot">
         The repository stays where it is. One committed
-        <code translate="no">.lfsconfig</code> redirects the transfer, and clients need no plugin.
+        <code translate="no">.lfsconfig</code> redirects the transfer.
       </p>
     </div>
   </div>
@@ -64,7 +64,7 @@
 <section class="strip">
   <dl class="wrap strip__inner">
     <div class="strip__fact">
-      <dt class="strip__figure">71%</dt>
+      <dt class="strip__figure" i18n="@@landing.strip.size.figure">71%</dt>
       <dd class="strip__caption" i18n="@@landing.strip.size">
         smaller on disk with zstd, measured on two real Unity projects
       </dd>
@@ -94,12 +94,12 @@
   <div class="wrap why">
     <div class="why__statement">
       <h2 class="section__title" i18n="@@landing.why.title">
-        A 3 GB asset pack cloned by a CI job ten times a month is 30 GB of metered traffic.
+        A 3 GB asset pack cloned by a CI job ten times a month is 30 GB of metered traffic
       </h2>
       <p class="section__lead" i18n="@@landing.why.body">
         GitHub bills LFS storage and bandwidth separately from your plan, and a Unity or Unreal
-        project burns through the free tier in a single push. Self-hosting removes the meter
-        entirely: the cost becomes a disk you already own.
+        project burns through the free tier in a single push. Self-hosted, the cost becomes a disk
+        you already own.
       </p>
     </div>
 
@@ -128,7 +128,7 @@
 <section class="section section--tint" id="quickstart">
   <div class="wrap">
     <header class="section__head">
-      <h2 class="section__title" i18n="@@landing.quickstart.heading">Running in four steps.</h2>
+      <h2 class="section__title" i18n="@@landing.quickstart.heading">Running in four steps</h2>
     </header>
 
     <div class="steps">
@@ -192,7 +192,7 @@
 <section class="auth" id="auth">
   <div class="wrap auth__inner">
     <div class="auth__text">
-      <h2 class="section__title" i18n="@@landing.auth.title">There are no accounts to manage.</h2>
+      <h2 class="section__title" i18n="@@landing.auth.title">There are no accounts to manage</h2>
       <p class="auth__lead" i18n="@@landing.auth.lead">
         A client presents the token it would use to clone over HTTPS, and LFSX asks the forge what
         that token is allowed to do. Each answer is cached, so a push of two hundred objects costs
@@ -212,7 +212,7 @@
   <div class="wrap">
     <header class="section__head">
       <h2 class="section__title section__title--measured" i18n="@@landing.storage.heading">
-        A bucket, compression and encryption are each one variable.
+        A bucket, compression and encryption are each one variable
       </h2>
       <p class="section__lead" i18n="@@landing.storage.body">
         Objects live on the filesystem by default, addressed by digest. The three options compose.
@@ -224,10 +224,10 @@
     <div class="config" id="config">
       <div class="config__text">
         <h3 class="config__title" i18n="@@landing.config.title">
-          All configuration is by environment variable.
+          All configuration is by environment variable
         </h3>
         <p class="config__body" i18n="@@landing.config.body">
-          No config file to template, no database to migrate.
+          No config file to template.
         </p>
         <p class="config__note" i18n="@@landing.config.note">
           <code translate="no">LFSX_PUBLIC_URL</code> is echoed in the batch response and the
@@ -275,7 +275,7 @@
 
 <section class="cta">
   <div class="wrap cta__inner">
-    <h2 class="cta__title" i18n="@@landing.cta.title">Self-hosting removes the meter entirely.</h2>
+    <h2 class="cta__title" i18n="@@landing.cta.title">Self-hosting removes the meter entirely</h2>
     <div class="cta__actions">
       <a class="button button--paper button--block" href="#quickstart" i18n="@@landing.cta"
         >Quick start</a
