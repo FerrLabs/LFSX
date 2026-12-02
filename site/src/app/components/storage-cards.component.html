@@ -32,6 +32,9 @@
         </p>
         <div class="bar__track" aria-hidden="true">
           <div class="bar__fill" [class]="'bar__fill--' + bar.key"></div>
+          @if (bar.ranged) {
+            <div class="bar__range"></div>
+          }
         </div>
         <span class="bar__label">{{ bar.label }}</span>
       </li>
@@ -44,7 +47,9 @@
     Objects are compressed in four-megabyte frames with an index, so ranges still work and memory
     stays flat. Anything that will not compress is stored as it arrived.
   </p>
-  <p class="card__caption" i18n="@@landing.storage.bars">Bars show the size left on disk.</p>
+  <p class="card__caption" i18n="@@landing.storage.bars">
+    Bars show the size left on disk. An outline marks a range.
+  </p>
 </article>
 
 <article class="card">

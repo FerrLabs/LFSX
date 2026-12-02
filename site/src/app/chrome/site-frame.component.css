@@ -3,8 +3,8 @@
 }
 
 .frame__footer {
-  background: var(--accent, #1d6b52);
-  color: color-mix(in srgb, var(--color-paper, #f3f2f2) 72%, transparent);
+  background: var(--accent);
+  color: color-mix(in srgb, var(--color-paper) 72%, transparent);
 }
 
 .frame__footer-inner {
@@ -14,7 +14,7 @@
   display: flex;
   gap: 1.75rem;
   align-items: baseline;
-  font-size: 0.78125rem;
+  font-size: 0.8125rem;
   flex-wrap: wrap;
 }
 
@@ -24,7 +24,7 @@
 }
 
 .frame__footer a:hover {
-  color: var(--color-paper, #f3f2f2);
+  color: var(--color-paper);
 }
 
 .frame__footer-mark {
@@ -32,14 +32,14 @@
   font-weight: 800;
   font-size: 0.875rem;
   letter-spacing: -0.03em;
-  color: var(--color-paper, #f3f2f2);
+  color: var(--color-paper);
 }
 
 .frame__footer-x {
-  color: color-mix(in srgb, var(--accent, #1d6b52) 34%, var(--color-paper, #f3f2f2));
+  color: color-mix(in srgb, var(--accent) 34%, var(--color-paper));
 }
 
 .frame__footer-home {
   margin-left: auto;
-  color: var(--color-paper, #f3f2f2);
+  color: var(--color-paper);
 }

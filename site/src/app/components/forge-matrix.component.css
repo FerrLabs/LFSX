@@ -6,18 +6,18 @@
 
 flr-segmented {
   align-self: flex-start;
-  --color-rule: var(--color-neutral-700, #605d5d);
+  --color-rule: var(--color-neutral-700);
   --color-app-bg-2: transparent;
-  --color-card: var(--color-neutral-700, #605d5d);
-  --color-ink: var(--color-neutral-100, #f8f4f4);
-  --color-ink-3: var(--color-neutral-400, #bab6b6);
-  --color-accent: var(--color-neutral-100, #f8f4f4);
+  --color-card: var(--color-neutral-700);
+  --color-ink: var(--color-neutral-100);
+  --color-ink-3: var(--color-neutral-400);
+  --color-accent: var(--color-neutral-100);
 }
 
 .matrix {
   width: 100%;
   border-collapse: collapse;
-  border-top: 2px solid var(--color-neutral-700, #605d5d);
+  border-top: 2px solid var(--color-neutral-700);
 }
 
 .matrix__head {
@@ -25,8 +25,8 @@ flr-segmented {
   text-align: left;
   font-size: 0.8125rem;
   font-weight: 400;
-  color: var(--color-neutral-400, #bab6b6);
-  border-bottom: 1px solid var(--color-neutral-700, #605d5d);
+  color: var(--color-neutral-400);
+  border-bottom: 1px solid var(--color-neutral-700);
 }
 
 .matrix__head--role {
@@ -38,7 +38,7 @@ flr-segmented {
   padding: 1.125rem 1rem 1.125rem 0;
   text-align: left;
   vertical-align: baseline;
-  border-bottom: 1px solid var(--color-neutral-700, #605d5d);
+  border-bottom: 1px solid var(--color-neutral-700);
 }
 
 .matrix__role {
@@ -53,7 +53,7 @@ flr-segmented {
 
 .matrix__row--rejected .matrix__role,
 .matrix__row--rejected .matrix__grant {
-  color: var(--color-neutral-400, #bab6b6);
+  color: var(--color-neutral-400);
 }
 
 .matrix__row--rejected .matrix__grant {

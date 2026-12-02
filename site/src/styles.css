@@ -9,7 +9,6 @@
 @import '@fontsource/archivo/600.css';
 @import '@fontsource/archivo/700.css';
 @import '@fontsource/archivo/400-italic.css';
-@import '@fontsource/archivo/600-italic.css';
 
 /* The Modernist direction, reached by overriding the tokens the shared
    components already read rather than by forking them. Flat, architectural,
@@ -27,8 +26,8 @@
 
   --color-paper: #f3f2f2;
   --color-paper-2: #eae9e9;
-  --color-card: #eae9e9;
-  --color-surface: #eae9e9;
+  --color-card: var(--color-paper-2);
+  --color-surface: var(--color-paper-2);
 
   --color-ink: #201e1d;
   --color-ink-2: #605d5d;
@@ -36,8 +35,9 @@
 
   /* 40% of the ink, which is what makes a 2px rule read as structure rather
      than as a hairline apologising for itself. */
-  --color-rule: color-mix(in srgb, #201e1d 40%, transparent);
-  --color-rule-strong: color-mix(in srgb, #201e1d 55%, transparent);
+  --color-rule: color-mix(in srgb, var(--color-ink) 40%, transparent);
+  --color-rule-strong: color-mix(in srgb, var(--color-ink) 55%, transparent);
+  --color-rule-soft: color-mix(in srgb, var(--color-ink) 16%, transparent);
 
   /* The design's deep green, #1d6b52, anchored at the 600 step and ramped in
      the same spirit as the neutral scale. It clears WCAG AA on the paper
@@ -53,19 +53,19 @@
   --color-accent-800: #114234;
   --color-accent-900: #0b2f25;
 
-  --accent: #1d6b52;
-  --color-lfsx-green: #1d6b52;
+  --accent: var(--color-accent-600);
+  --color-lfsx-green: var(--color-accent-600);
 
-  --color-primary-50: #e8f3ef;
-  --color-primary-100: #cbe4da;
-  --color-primary-200: #a3cfbf;
-  --color-primary-300: #6fb09a;
-  --color-primary-400: #418a71;
-  --color-primary-500: #1d6b52;
-  --color-primary-600: #1d6b52;
-  --color-primary-700: #175843;
-  --color-primary-800: #114234;
-  --color-primary-900: #0b2f25;
+  --color-primary-50: var(--color-accent-100);
+  --color-primary-100: var(--color-accent-200);
+  --color-primary-200: var(--color-accent-300);
+  --color-primary-300: var(--color-accent-400);
+  --color-primary-400: var(--color-accent-500);
+  --color-primary-500: var(--color-accent-600);
+  --color-primary-600: var(--color-accent-600);
+  --color-primary-700: var(--color-accent-700);
+  --color-primary-800: var(--color-accent-800);
+  --color-primary-900: var(--color-accent-900);
   --color-primary-950: #07211a;
 
   --radius-sm: 0px;
@@ -83,21 +83,21 @@
   /* The foundation ships the holding's slate as --accent, and a plain :root
      declaration outranks the @theme block, so the page's green has to be
      asserted at the same strength or the whole site dresses in slate. */
-  --accent: #1d6b52;
-  --color-lfsx-green: #1d6b52;
+  --accent: var(--color-accent-600);
+  --color-lfsx-green: var(--color-accent-600);
 }
 
 body {
-  background: var(--color-paper, #f3f2f2);
-  color: var(--color-ink, #201e1d);
+  background: var(--color-paper);
+  color: var(--color-ink);
   font-family: var(--font-sans);
 }
 
 flr-segmented {
-  --color-app-bg-2: var(--color-paper-2, #eae9e9);
-  --color-card: var(--color-paper, #f3f2f2);
-  --color-ink-3: var(--color-ink-2, #605d5d);
-  --color-accent: var(--accent, #1d6b52);
+  --color-app-bg-2: var(--color-paper-2);
+  --color-card: var(--color-paper);
+  --color-ink-3: var(--color-ink-2);
+  --color-accent: var(--accent);
 }
 
 /* Photography prints in pure black and white. */
@@ -134,10 +134,10 @@ img.grayscale {
 
 /* A link in prose has to be findable without relying on the underline alone. */
 analog-markdown a[href] {
-  color: var(--color-accent-600, #1d6b52);
+  color: var(--color-accent-600);
   text-underline-offset: 0.2em;
 }
 
 analog-markdown a[href]:hover {
-  color: var(--color-accent-700, #175843);
+  color: var(--color-accent-700);
 }

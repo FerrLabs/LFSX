@@ -17,53 +17,53 @@
   align-items: center;
   justify-content: center;
   min-height: 2.75rem;
-  padding: 0.8125rem 1.375rem;
+  padding: 0.75rem 1.5rem;
   font-size: 0.9375rem;
   text-decoration: none;
 }
 
 .button--block {
-  padding-block: 0.9375rem;
+  padding-block: 1rem;
 }
 
 .button--paper {
-  background: var(--color-paper, #f3f2f2);
-  color: var(--color-ink, #201e1d);
+  background: var(--color-paper);
+  color: var(--color-ink);
   font-weight: 600;
 }
 
 .button--paper:hover {
-  background: var(--color-accent-100, #e8f3ef);
+  background: var(--color-accent-100);
 }
 
 .button--outline-paper {
-  border: 1px solid var(--color-paper, #f3f2f2);
-  color: var(--color-paper, #f3f2f2);
+  border: 1px solid var(--color-paper);
+  color: var(--color-paper);
 }
 
 .button--outline-paper:hover {
-  background: color-mix(in srgb, var(--accent, #1d6b52) 78%, #000);
+  background: var(--color-accent-700);
 }
 
 .button--accent {
-  background: var(--accent, #1d6b52);
-  color: var(--color-paper, #f3f2f2);
+  background: var(--accent);
+  color: var(--color-paper);
   font-weight: 600;
 }
 
 .button--accent:hover {
-  background: var(--color-accent-700, #175843);
+  background: var(--color-accent-700);
 }
 
 .button:focus-visible,
 .faq__asked:focus-visible {
-  outline: 2px solid var(--color-ink, #201e1d);
+  outline: 2px solid var(--color-ink);
   outline-offset: 3px;
 }
 
 .hero .button:focus-visible,
 .cta .button:focus-visible {
-  outline-color: var(--color-paper, #f3f2f2);
+  outline-color: var(--color-paper);
 }
 
 .section {
@@ -71,7 +71,7 @@
 }
 
 .section--tint {
-  background: var(--color-paper-2, #eae9e9);
+  background: var(--color-paper-2);
 }
 
 .section__head {
@@ -103,7 +103,7 @@
   max-width: 58ch;
   font-size: 1.0625rem;
   line-height: 1.6;
-  color: var(--color-ink-2, #605d5d);
+  color: var(--color-ink-2);
 }
 
 .section__head .section__lead {
@@ -111,8 +111,8 @@
 }
 
 .hero {
-  background: var(--accent, #1d6b52);
-  color: var(--color-paper, #f3f2f2);
+  background: var(--accent);
+  color: var(--color-paper);
 }
 
 .hero__inner {
@@ -150,7 +150,7 @@
 .hero__command {
   width: 100%;
   max-width: 35rem;
-  --code-bg: var(--color-accent-900, #0b2f25);
+  --code-bg: var(--color-accent-900);
 }
 
 .hero__actions {
@@ -165,15 +165,15 @@
   gap: 1.25rem;
   min-width: 0;
   padding: 1.75rem;
-  background: var(--color-paper, #f3f2f2);
-  color: var(--color-ink, #201e1d);
+  background: var(--color-paper);
+  color: var(--color-ink);
 }
 
 .flow__title {
   margin: 0;
   font-size: 0.8125rem;
   font-weight: 400;
-  color: var(--color-ink-2, #605d5d);
+  color: var(--color-ink-2);
 }
 
 .flow__row {
@@ -186,7 +186,7 @@
 .flow__node {
   margin: 0;
   padding: 0.75rem 0.625rem;
-  border: 2px solid var(--color-ink, #201e1d);
+  border: 2px solid var(--color-ink);
   font-size: 0.875rem;
   text-align: center;
 }
@@ -203,7 +203,7 @@
 .flow__sub {
   display: block;
   font-size: 0.75rem;
-  color: var(--color-ink-2, #605d5d);
+  color: var(--color-ink-2);
 }
 
 .flow__link {
@@ -216,16 +216,16 @@
 
 .flow__caption {
   font-size: 0.75rem;
-  color: var(--color-ink-2, #605d5d);
+  color: var(--color-ink-2);
 }
 
 .flow__line {
-  border-top: 2px solid var(--color-ink, #201e1d);
+  border-top: 2px solid var(--color-ink);
 }
 
 .flow__row--lfs .flow__node--command,
 .flow__row--lfs .flow__caption {
-  color: var(--accent, #1d6b52);
+  color: var(--accent);
 }
 
 .flow__row--lfs .flow__caption {
@@ -233,21 +233,21 @@
 }
 
 .flow__row--lfs .flow__node--command {
-  border-color: var(--accent, #1d6b52);
+  border-color: var(--accent);
 }
 
 .flow__row--lfs .flow__line {
-  border-top-color: var(--accent, #1d6b52);
+  border-top-color: var(--accent);
 }
 
 .flow__node--lfsx {
-  border-color: var(--accent, #1d6b52);
-  background: var(--accent, #1d6b52);
-  color: var(--color-paper, #f3f2f2);
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--color-paper);
 }
 
 .flow__node--lfsx .flow__sub {
-  color: var(--color-accent-200, #cbe4da);
+  color: var(--color-accent-200);
 }
 
 .flow__facts {
@@ -263,7 +263,7 @@
   gap: 0.125rem;
   margin: 0;
   padding: 0.125rem 0 0.125rem 0.75rem;
-  border-left: 2px solid var(--accent, #1d6b52);
+  border-left: 2px solid var(--accent);
 }
 
 .flow__question {
@@ -274,21 +274,21 @@
 .flow__foot {
   margin: 0;
   padding-top: 1rem;
-  border-top: 1px solid var(--color-rule-soft, rgba(32, 30, 29, 0.16));
+  border-top: 1px solid var(--color-rule-soft);
   font-size: 0.875rem;
   line-height: 1.5;
-  color: var(--color-ink-2, #605d5d);
+  color: var(--color-ink-2);
 }
 
 .flow__foot code {
   font-family: var(--font-mono);
   font-size: 0.8125rem;
-  color: var(--color-ink, #201e1d);
+  color: var(--color-ink);
 }
 
 .strip {
-  background: var(--color-paper-2, #eae9e9);
-  border-bottom: 1px solid var(--color-rule-soft, rgba(32, 30, 29, 0.16));
+  background: var(--color-paper-2);
+  border-bottom: 1px solid var(--color-rule-soft);
 }
 
 .strip__inner {
@@ -317,7 +317,7 @@
   margin: 0;
   font-size: 0.875rem;
   line-height: 1.45;
-  color: var(--color-ink-2, #605d5d);
+  color: var(--color-ink-2);
 }
 
 .why {
@@ -347,14 +347,14 @@
   text-align: left;
   font-size: 0.8125rem;
   font-weight: 400;
-  color: var(--color-ink-2, #605d5d);
-  border-bottom: 2px solid var(--color-ink, #201e1d);
+  color: var(--color-ink-2);
+  border-bottom: 2px solid var(--color-ink);
 }
 
 .compare__head--ours {
   padding-right: 0;
   font-weight: 600;
-  color: var(--accent, #1d6b52);
+  color: var(--accent);
 }
 
 .compare__cell {
@@ -362,14 +362,14 @@
   vertical-align: top;
   font-size: 0.9375rem;
   line-height: 1.5;
-  color: var(--color-ink-2, #605d5d);
-  border-bottom: 1px solid var(--color-rule-soft, rgba(32, 30, 29, 0.16));
+  color: var(--color-ink-2);
+  border-bottom: 1px solid var(--color-rule-soft);
 }
 
 .compare__cell--ours {
   padding-right: 0;
   font-weight: 500;
-  color: var(--color-ink, #201e1d);
+  color: var(--color-ink);
 }
 
 .steps {
@@ -390,7 +390,7 @@
   gap: 1.125rem;
   min-width: 0;
   padding: 1.75rem;
-  background: var(--color-paper, #f3f2f2);
+  background: var(--color-paper);
 }
 
 .step__head {
@@ -404,7 +404,7 @@
   font-family: var(--font-mono);
   font-size: 0.875rem;
   font-weight: 500;
-  color: var(--accent, #1d6b52);
+  color: var(--accent);
 }
 
 .step__title {
@@ -420,17 +420,17 @@
   margin: 0;
   font-size: 0.875rem;
   line-height: 1.6;
-  color: var(--color-ink-2, #605d5d);
+  color: var(--color-ink-2);
 }
 
 .step__body--strong {
   font-weight: 500;
-  color: var(--color-ink, #201e1d);
+  color: var(--color-ink);
 }
 
 .auth {
-  background: var(--color-neutral-900, #2d2b2b);
-  color: var(--color-neutral-100, #f8f4f4);
+  background: var(--color-neutral-900);
+  color: var(--color-neutral-100);
 }
 
 .auth__inner {
@@ -450,18 +450,18 @@
   max-width: 52ch;
   font-size: 1.0625rem;
   line-height: 1.6;
-  color: var(--color-neutral-300, #d7d3d3);
+  color: var(--color-neutral-300);
 }
 
 .auth__note {
   margin: 0 0 1.25rem;
   font-size: 0.875rem;
-  color: var(--color-neutral-400, #bab6b6);
+  color: var(--color-neutral-400);
 }
 
 .auth__snippet {
-  --code-bg: var(--color-ink, #201e1d);
-  --code-border: var(--color-neutral-700, #605d5d);
+  --code-bg: var(--color-ink);
+  --code-border: var(--color-neutral-700);
 }
 
 .config {
@@ -472,7 +472,7 @@
   gap: 1.25rem 2.5rem;
   margin-top: 2.5rem;
   padding: 1.5rem 1.75rem;
-  background: var(--color-paper-2, #eae9e9);
+  background: var(--color-paper-2);
 }
 
 .config__text {
@@ -493,17 +493,17 @@
   max-width: 72ch;
   font-size: 0.875rem;
   line-height: 1.6;
-  color: var(--color-ink-2, #605d5d);
+  color: var(--color-ink-2);
 }
 
 .config__note code {
   font-family: var(--font-mono);
   font-size: 0.8125rem;
-  color: var(--color-ink, #201e1d);
+  color: var(--color-ink);
 }
 
 .faq {
-  border-top: 2px solid var(--color-ink, #201e1d);
+  border-top: 2px solid var(--color-ink);
 }
 
 .faq__inner {
@@ -514,11 +514,11 @@
 }
 
 .faq__list {
-  border-top: 1px solid var(--color-rule, rgba(32, 30, 29, 0.4));
+  border-top: 1px solid var(--color-rule);
 }
 
 .faq__entry {
-  border-bottom: 1px solid var(--color-rule, rgba(32, 30, 29, 0.4));
+  border-bottom: 1px solid var(--color-rule);
 }
 
 .faq__asked {
@@ -541,7 +541,7 @@
 
 .faq__chevron {
   flex: 0 0 auto;
-  color: var(--accent, #1d6b52);
+  color: var(--accent);
 }
 
 .faq__entry[open] .faq__chevron {
@@ -554,12 +554,12 @@
   padding: 0 0 1.375rem;
   font-size: 0.9375rem;
   line-height: 1.6;
-  color: var(--color-ink-2, #605d5d);
+  color: var(--color-ink-2);
 }
 
 .cta {
-  background: var(--accent, #1d6b52);
-  color: var(--color-paper, #f3f2f2);
+  background: var(--accent);
+  color: var(--color-paper);
 }
 
 .cta__inner {
@@ -587,7 +587,7 @@
 }
 
 .cta__strip {
-  border-top: 1px solid color-mix(in srgb, var(--color-paper, #f3f2f2) 45%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--color-paper) 45%, transparent);
 }
 
 .cta__strip-inner {
@@ -597,7 +597,7 @@
   gap: 0.75rem 1.75rem;
   padding-block: 1.5rem;
   font-size: 0.8125rem;
-  color: var(--color-accent-200, #cbe4da);
+  color: var(--color-accent-200);
 }
 
 .cta__strip a {
@@ -606,12 +606,12 @@
 }
 
 .cta__strip a:hover {
-  color: var(--color-paper, #f3f2f2);
+  color: var(--color-paper);
   text-decoration: underline;
 }
 
 .cta__strip a:focus-visible {
-  outline: 2px solid var(--color-paper, #f3f2f2);
+  outline: 2px solid var(--color-paper);
   outline-offset: 2px;
 }
 
@@ -620,16 +620,16 @@
   font-weight: 800;
   font-size: 0.875rem;
   letter-spacing: -0.03em;
-  color: var(--color-paper, #f3f2f2);
+  color: var(--color-paper);
 }
 
 .cta__x {
-  color: var(--color-accent-300, #a3cfbf);
+  color: var(--color-accent-300);
 }
 
 .cta__strip .cta__home {
   margin-left: auto;
-  color: var(--color-paper, #f3f2f2);
+  color: var(--color-paper);
 }
 
 @media (max-width: 64rem) {
@@ -682,11 +682,11 @@
 
   .flow__link {
     padding-left: 0.75rem;
-    border-left: 2px solid var(--color-ink, #201e1d);
+    border-left: 2px solid var(--color-ink);
   }
 
   .flow__row--lfs .flow__link {
-    border-left-color: var(--accent, #1d6b52);
+    border-left-color: var(--accent);
   }
 
   .flow__line {

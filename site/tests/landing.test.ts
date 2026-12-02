@@ -70,3 +70,24 @@ test('the CI snippet keeps its literal workflow expression', () => {
   const landing = text(join(appDir, 'components/landing.component.ts'));
   assert.ok(landing.includes('"${{ secrets.GITHUB_TOKEN }}"'));
 });
+
+test('styles take colours from tokens, with one definition per palette step', () => {
+  const styles = ['components', 'chrome'].flatMap((dir) =>
+    readdirSync(join(appDir, dir))
+      .filter((name) => name.endsWith('.css'))
+      .map((name) => join(appDir, dir, name)),
+  );
+  const literal = /#[0-9a-f]{3,8}\b|rgba?\(/i;
+  assert.deepEqual(styles.filter((file) => literal.test(text(file))), []);
+
+  const global = text(join(root, 'src/styles.css')).replace(/\/\*[\s\S]*?\*\//g, '');
+  const hexes = [...global.matchAll(/#[0-9a-f]{6}\b/gi)].map((m) => m[0].toLowerCase());
+  assert.deepEqual(hexes.filter((hex, index) => hexes.indexOf(hex) !== index), []);
+});
+
+test('the browser theme colour is the accent the stylesheet defines', () => {
+  const accent = text(join(root, 'src/styles.css')).match(/--color-accent-600:\s*(#[0-9a-f]{6})/i);
+  const meta = text(join(root, 'index.html')).match(/name="theme-color" content="(#[0-9a-f]{6})"/i);
+  assert.ok(accent && meta);
+  assert.equal(meta[1], accent[1]);
+});
