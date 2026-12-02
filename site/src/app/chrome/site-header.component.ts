@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, LOCALE_ID, computed, inject } from 
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter, map } from 'rxjs';
+import { docsLinkCurrent } from './docs-link-current';
 
 interface SectionLink {
   readonly key: string;
@@ -33,6 +34,7 @@ export class SiteHeaderComponent {
   ];
 
   protected readonly homeHref = this.prefix || '/';
+  protected readonly docsHref = '/docs/quickstart';
 
   // The path with no locale prefix and no fragment, which is the identity the
   // two language links agree on: each points at the same page under its own
@@ -49,6 +51,8 @@ export class SiteHeaderComponent {
     const path = this.bare().split('#')[0].split('?')[0];
     return path.replace(/^\/fr(?=\/|$)/, '') || '/';
   });
+
+  protected readonly docsCurrent = computed(() => docsLinkCurrent(this.stripped(), this.docsHref));
 
   protected readonly enHref = computed(() => this.stripped());
   protected readonly frHref = computed(() =>

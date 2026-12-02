@@ -75,6 +75,12 @@
   font-weight: 600;
 }
 
+.header__link[aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.375rem;
+}
+
 .header__lang {
   display: flex;
   border: 1px solid var(--color-paper);
@@ -83,6 +89,10 @@
 
 .header__lang-active,
 .header__lang-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
   padding: 0.25rem 0.5rem;
   font-size: 0.6875rem;
   font-weight: 600;
@@ -94,26 +104,21 @@
 }
 
 .header__lang-link {
-  position: relative;
+  min-height: 2.75rem;
+  margin-block: -0.625rem;
   color: var(--color-paper);
   text-decoration: none;
-}
-
-.header__lang-link::after {
-  content: '';
-  position: absolute;
-  inset: -0.75rem -0.25rem;
 }
 
 .header__lang-link:hover {
   color: color-mix(in srgb, var(--color-paper) 68%, transparent);
 }
 
-.header__lang > * + * {
-  border-left: 1px solid var(--color-paper);
-}
-
 @media (max-width: 60rem) {
+  .header {
+    position: static;
+  }
+
   .header__inner {
     flex-wrap: wrap;
     padding-block: 0.25rem 0;

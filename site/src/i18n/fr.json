@@ -105,5 +105,6 @@
   "landing.storage.bar.png.figure": "1 % plus petit, stocké tel qu'arrivé",
   "landing.storage.bar.png.label": "Un .png garde environ 99 pour cent de sa taille",
   "landing.storage.bars": "Les barres montrent la taille restante sur disque. Un contour marque une plage.",
-  "landing.strip.size.figure": "71 %"
+  "landing.strip.size.figure": "71 %",
+  "nav.skip": "Aller au contenu"
 }
