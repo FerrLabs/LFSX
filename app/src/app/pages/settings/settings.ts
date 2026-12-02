@@ -13,37 +13,45 @@ import { bytes, duration } from '../../format';
 
 interface Row {
   readonly name: string;
-  readonly variable: string;
+  readonly variable?: string;
+  readonly note?: string;
   readonly value: string;
   readonly on: boolean | null;
 }
 
+const FORGES: Record<Configured['auth'], string> = {
+  github: 'GitHub',
+  gitlab: 'GitLab',
+  gitea: 'Gitea',
+  disabled: 'Disabled',
+};
+
 function rows(settings: Configured): readonly Row[] {
   return [
-    { name: 'Forge', variable: 'LFSX_AUTH', value: settings.auth, on: null },
+    { name: 'Forge', variable: 'LFSX_AUTH', value: FORGES[settings.auth], on: null },
     {
       name: 'Largest object',
       variable: 'LFSX_MAX_OBJECT_SIZE',
-      value: settings.max_object_size === null ? 'no limit' : bytes(settings.max_object_size),
+      value: settings.max_object_size === null ? 'No limit' : bytes(settings.max_object_size),
       on: null,
     },
     {
       name: 'Quota per repository',
       variable: 'LFSX_REPO_QUOTA',
-      value: settings.repo_quota === null ? 'no quota' : bytes(settings.repo_quota),
+      value: settings.repo_quota === null ? 'No quota' : bytes(settings.repo_quota),
       on: null,
     },
     {
       name: 'Concurrent transfers',
       variable: 'LFSX_MAX_CONCURRENT_TRANSFERS',
       value:
-        settings.max_concurrent_transfers === 0 ? 'no cap' : String(settings.max_concurrent_transfers),
+        settings.max_concurrent_transfers === 0 ? 'No cap' : String(settings.max_concurrent_transfers),
       on: null,
     },
     { name: 'Compression', variable: 'LFSX_COMPRESSION', value: '', on: settings.compression },
     { name: 'Encryption at rest', variable: 'LFSX_ENCRYPTION_KEY_FILE', value: '', on: settings.encryption },
     { name: 'Redirected transfers', variable: 'LFSX_S3_PRESIGN', value: '', on: settings.presign },
-    { name: 'Locking', variable: 'probed at boot', value: '', on: settings.locking },
+    { name: 'Locking', note: 'Probed at boot', value: '', on: settings.locking },
     {
       name: 'Collection grace',
       variable: 'LFSX_GC_GRACE',
@@ -53,13 +61,13 @@ function rows(settings: Configured): readonly Row[] {
     {
       name: 'Lock expiry',
       variable: 'LFSX_LOCK_MAX_AGE',
-      value: settings.lock_max_age_seconds === null ? 'never' : duration(settings.lock_max_age_seconds),
+      value: settings.lock_max_age_seconds === null ? 'Never' : duration(settings.lock_max_age_seconds),
       on: null,
     },
     ...settings.forges.map((forge) => ({
       name: `Forge under /-/${forge.name}/`,
       variable: `LFSX_FORGE_${forge.name.toUpperCase().replaceAll('-', '_')}_*`,
-      value: `${forge.auth} at ${forge.api_url}, ${
+      value: `${FORGES[forge.auth]} at ${forge.api_url}, ${
         forge.allowed === null ? 'every repository' : forge.allowed.join(', ') || 'nothing'
       }`,
       on: null,

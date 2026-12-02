@@ -23,12 +23,12 @@ import { Feed } from '../../../feed';
 import { lines, unreadableIn } from './access-lines';
 
 const SAVE_FAILED = 'The server did not save the change. Try again.';
-const LOAD_FAILED = 'The access settings could not be loaded.';
+const LOAD_FAILED = 'The server could not be reached or answered with an error.';
 
 type Fetched = { readonly access: Access } | { readonly error: unknown };
 
 function refusal(refused: readonly string[]): string | null {
-  return refused.length > 0 ? `Not org/repo, org/prefix-* or org/*: ${refused.join(', ')}` : null;
+  return refused.length > 0 ? `These lines are not valid: ${refused.join(', ')}. Use org/repo, org/prefix-* or org/*.` : null;
 }
 
 @Component({

@@ -33,10 +33,15 @@ th {
   display: block;
 }
 
+.variable,
+.note {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--color-ink-3);
+}
+
 .variable {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--color-ink-3);
 }
 
 td {
