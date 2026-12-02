@@ -1,14 +1,10 @@
-<header class="head">
-  <div>
-    <h1>Overview</h1>
-    @if (view(); as view) {
-      <span class="running">{{ view.running }}</span>
-    }
-  </div>
+<flr-page-header title="Overview" [sub]="running()">
   @if (view(); as view) {
-    <span class="refreshed">Refreshed {{ view.refreshed }}</span>
+    <span page-header-actions class="refreshed">Refreshed {{ view.refreshed }}</span>
   }
-</header>
+</flr-page-header>
+
+<div class="body">
 
 @if (view(); as view) {
   @if (view.authDisabled) {
@@ -23,7 +19,7 @@
   }
 
   <section class="top">
-    <flr-card variant="flat" padding="lg" class="hero">
+    <flr-card variant="outlined" padding="lg" class="hero">
       <span class="label">Data stored</span>
       <span class="big">{{ view.stored }}</span>
       <span class="sub">
@@ -50,20 +46,14 @@
 
     <div class="side">
       @for (tile of view.side; track tile.label) {
-        <flr-card variant="flat" padding="md">
-          <span class="label">{{ tile.label }}</span>
-          <span class="value" [attr.data-tone]="tile.tone">{{ tile.value }}</span>
-        </flr-card>
+        <flr-stat [label]="tile.label" [value]="tile.value" [attr.data-tone]="tile.tone" />
       }
     </div>
   </section>
 
   <section class="lower">
     @for (tile of view.lower; track tile.label) {
-      <flr-card variant="flat" padding="md">
-        <span class="label">{{ tile.label }}</span>
-        <span class="value" [attr.data-tone]="tile.tone">{{ tile.value }}</span>
-      </flr-card>
+      <flr-stat [label]="tile.label" [value]="tile.value" [attr.data-tone]="tile.tone" />
     }
   </section>
 } @else if (feed.failure(); as failure) {
@@ -71,7 +61,7 @@
 } @else {
   <div class="loading" role="status" aria-label="Loading the overview">
     <section class="top">
-      <flr-card variant="flat" padding="lg" class="hero">
+      <flr-card variant="outlined" padding="lg" class="hero">
         <flr-skeleton shape="text" width="6rem" height="1rem" />
         <flr-skeleton shape="text" width="12rem" height="2.75rem" />
         <flr-skeleton shape="text" width="9rem" height="1rem" />
@@ -79,20 +69,21 @@
       </flr-card>
       <div class="side">
         @for (tile of tiles; track tile) {
-          <flr-card variant="flat" padding="md">
-            <flr-skeleton shape="text" width="5rem" height="1rem" />
+          <div class="tile">
+            <flr-skeleton shape="text" width="5rem" height="0.75rem" />
             <flr-skeleton shape="text" width="7rem" height="2rem" />
-          </flr-card>
+          </div>
         }
       </div>
     </section>
     <section class="lower">
       @for (tile of tiles; track tile) {
-        <flr-card variant="flat" padding="md">
-          <flr-skeleton shape="text" width="5rem" height="1rem" />
+        <div class="tile">
+          <flr-skeleton shape="text" width="5rem" height="0.75rem" />
           <flr-skeleton shape="text" width="7rem" height="2rem" />
-        </flr-card>
+        </div>
       }
     </section>
   </div>
 }
+</div>

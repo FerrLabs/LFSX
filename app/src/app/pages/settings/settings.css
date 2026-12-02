@@ -1,7 +1,12 @@
 :host {
+  display: block;
+}
+
+.body {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
+  padding: 1.5rem 2rem 3rem;
 }
 
 .settings {
@@ -53,18 +58,6 @@ td {
   td {
     padding-top: 0;
   }
-}
-
-h1 {
-  margin: 0;
-  font-size: 1.5rem;
-  font-weight: 600;
-}
-
-.head .sub {
-  margin: 0.25rem 0 0;
-  font-size: 0.875rem;
-  color: var(--color-ink-2);
 }
 
 .server {

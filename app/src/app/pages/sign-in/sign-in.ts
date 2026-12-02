@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import {
   BannerComponent,
   ButtonComponent,
+  CardComponent,
   FieldComponent,
   InputComponent,
 } from '@ferrlabs/ui-ng';
@@ -35,6 +36,7 @@ function refusal(error: unknown): string {
     FormsModule,
     BannerComponent,
     ButtonComponent,
+    CardComponent,
     FieldComponent,
     InputComponent,
   ],

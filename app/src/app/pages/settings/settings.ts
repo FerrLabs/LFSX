@@ -2,6 +2,7 @@ import { Component, OnDestroy, OnInit, computed, inject } from '@angular/core';
 import { AccessForm } from './access-form/access-form';
 import {
   ErrorStateComponent,
+  PageHeaderComponent,
   SkeletonComponent,
   TagComponent,
 } from '@ferrlabs/ui-ng';
@@ -68,7 +69,7 @@ function rows(settings: Configured): readonly Row[] {
 
 @Component({
   selector: 'lfsx-settings',
-  imports: [AccessForm, ErrorStateComponent, SkeletonComponent, TagComponent],
+  imports: [AccessForm, ErrorStateComponent, PageHeaderComponent, SkeletonComponent, TagComponent],
   templateUrl: './settings.html',
   styleUrl: './settings.css',
 })

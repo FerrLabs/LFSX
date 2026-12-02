@@ -11,6 +11,10 @@
   --font-sans: 'Archivo', system-ui, sans-serif;
   --font-display: 'Archivo', system-ui, sans-serif;
   --font-mono: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-display-weight: 600;
+  --label-size: 11px;
+  --label-tracking: 0.14em;
+  --radius-card: 16px;
 
   --color-accent: #1d6b52;
   --color-success-fg: #1d6b52;
