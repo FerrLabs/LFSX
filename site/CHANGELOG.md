@@ -4,6 +4,19 @@ All notable changes to `site` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [2026.12.7] - 2026-12-02
+
+### Bug Fixes
+
+- fix(site): add a skip link, current-page state and 44px targets, unstick the mobile header (#883)
+- fix(site): take colours from tokens, align theme-color and snap sizes to the grid (#882)
+- fix(site): square docs code blocks and repair lists, alerts and table overflow (#881)
+- fix(site): render the page title as the h1 on docs pages (#880)
+- fix(site): say each landing claim once and drop heading periods (#879)
+- fix(site): use the full release URL in the binary install command (#878)
+- fix(site): draw the FAQ disclosure icon as an SVG chevron (#877)
+- fix(site): remove eyebrow labels and uppercase table headers on the landing (#876)
+
 ## [2026.12.6] - 2026-12-01
 
 ### Bug Fixes
