@@ -248,7 +248,24 @@
     <div class="faq__list">
       @for (question of questions; track question.key; let first = $first) {
         <details class="faq__entry" [open]="first">
-          <summary class="faq__asked">{{ question.asked }}</summary>
+          <summary class="faq__asked">
+            <span>{{ question.asked }}</span>
+            <svg
+              class="faq__chevron"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="m6 9.5 6 6 6-6" />
+            </svg>
+          </summary>
           <p class="faq__answered">{{ question.answered }}</p>
         </details>
       }

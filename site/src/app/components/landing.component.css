@@ -539,16 +539,13 @@
   display: none;
 }
 
-.faq__asked::after {
-  content: '+';
+.faq__chevron {
   flex: 0 0 auto;
-  font-size: 1.5rem;
-  line-height: 1;
   color: var(--accent, #1d6b52);
 }
 
-.faq__entry[open] .faq__asked::after {
-  transform: rotate(45deg);
+.faq__entry[open] .faq__chevron {
+  transform: rotate(180deg);
 }
 
 .faq__answered {
@@ -712,7 +709,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .faq__asked::after {
+  .faq__chevron {
     transition: transform 0.15s ease;
   }
 }
