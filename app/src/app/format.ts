@@ -1,8 +1,9 @@
+const UNMEASURED = 'Not measured';
 const UNITS = ['B', 'KiB', 'MiB', 'GiB', 'TiB', 'PiB'];
 
 export function bytes(value: number | null): string {
   if (value === null) {
-    return 'n/a';
+    return UNMEASURED;
   }
   let scaled = value;
   let unit = 0;
@@ -14,7 +15,7 @@ export function bytes(value: number | null): string {
 }
 
 export function count(value: number | null): string {
-  return value === null ? 'n/a' : new Intl.NumberFormat('en').format(value);
+  return value === null ? UNMEASURED : new Intl.NumberFormat('en').format(value);
 }
 
 export function duration(seconds: number): string {

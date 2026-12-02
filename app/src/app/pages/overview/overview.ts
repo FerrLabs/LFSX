@@ -9,7 +9,7 @@ import {
   StatComponent,
 } from '@ferrlabs/ui-ng';
 
-import { SizeBucket } from '../../api';
+import { Overview as Figures, SizeBucket } from '../../api';
 import { Feed } from '../../feed';
 import { bytes, count, duration } from '../../format';
 
@@ -20,6 +20,12 @@ interface Tile {
 }
 
 const PENDING = '\u00a0';
+const STORES: Record<Figures['storage']['kind'], string> = {
+  local: 'local disk',
+  s3: 'S3',
+  azure: 'Azure Blob Storage',
+  gcs: 'Google Cloud Storage',
+};
 const SHORT = ['', 'K', 'M', 'G', 'T'];
 
 function short(value: number): string {
@@ -84,15 +90,17 @@ export class Overview implements OnInit, OnDestroy {
       { label: 'Transfers in flight', value: count(traffic.transfers_in_flight), tone: 'plain' },
       {
         label: 'Cache hit rate',
-        value: cache && lookups > 0 ? `${Math.round((cache.hits / lookups) * 100)} %` : 'no cache',
+        value: cache && lookups > 0 ? `${Math.round((cache.hits / lookups) * 100)}%` : 'No cache',
         tone: 'plain',
       },
     ];
 
     return {
       stored: bytes(storage.bytes),
-      kind: storage.kind,
-      measured: storage.objects !== null,
+      store:
+        storage.objects === null
+          ? `On ${STORES[storage.kind]}. The bucket is not measured as a whole, that would cost a request per object.`
+          : `On ${STORES[storage.kind]}`,
       sizes: overview.object_sizes.map((bucket, index, all) => ({
         label: bucketLabel(bucket, all[index - 1]),
         value: bucket.objects,
@@ -101,7 +109,7 @@ export class Overview implements OnInit, OnDestroy {
       side,
       lower,
       refreshed: state.at.toLocaleTimeString(),
-      running: `Version ${overview.version}, up ${duration(overview.uptime_seconds)}`,
+      running: `Version ${overview.version}, up ${duration(overview.uptime_seconds)}. Counters since start.`,
       authDisabled: settings.auth === 'disabled',
       openToTheForge: settings.auth !== 'disabled' && settings.allowed === null,
     };

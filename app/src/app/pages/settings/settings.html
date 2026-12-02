@@ -13,18 +13,22 @@
 @if (rows(); as rows) {
   <table class="settings">
     <tbody>
-      @for (row of rows; track row.variable) {
+      @for (row of rows; track row.name) {
         <tr>
           <th scope="row">
             <span class="name">{{ row.name }}</span>
-            <code class="variable">{{ row.variable }}</code>
+            @if (row.variable) {
+              <code class="variable">{{ row.variable }}</code>
+            } @else {
+              <span class="note">{{ row.note }}</span>
+            }
           </th>
           <td>
             @if (row.on === null) {
               {{ row.value }}
             } @else {
               <flr-tag [variant]="row.on ? 'success' : 'neutral'" [soft]="true">
-                {{ row.on ? 'on' : 'off' }}
+                {{ row.on ? 'On' : 'Off' }}
               </flr-tag>
             }
           </td>
@@ -33,7 +37,7 @@
     </tbody>
   </table>
 } @else if (feed.failure(); as failure) {
-  <flr-error-state title="No settings" [message]="failure" retryLabel="Retry now" (retry)="feed.refresh()" />
+  <flr-error-state title="Could not load the settings" [message]="failure" retryLabel="Retry now" (retry)="feed.refresh()" />
 } @else {
   <div class="loading" role="status" aria-label="Loading the server settings">
     @for (row of placeholders; track row) {

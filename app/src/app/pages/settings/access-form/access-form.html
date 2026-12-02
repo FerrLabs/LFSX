@@ -17,7 +17,7 @@
     <flr-field
       class="forge"
       label="Forge"
-      hint="The main forge is the one LFSX_AUTH names; the others are served under /-/&lt;name&gt;/."
+      hint="The main forge is the one LFSX_AUTH names. The others are served under /-/&lt;name&gt;/."
     >
       <flr-select
         name="forge"
@@ -36,7 +36,7 @@
 
   @if (current(); as current) {
     @if (!current.editable) {
-      <flr-banner variant="info" title="Nothing to change">
+      <flr-banner variant="info" title="Access rules are off">
         Authentication is disabled, so every request is accepted and these settings do not apply.
       </flr-banner>
     } @else {
@@ -57,7 +57,7 @@
             <flr-textarea
               name="allowed"
               [rows]="4"
-              placeholder="acme/*"
+              placeholder="my-org/*"
               [invalid]="allowedError() !== null"
               [ngModel]="allowed()"
               (ngModelChange)="allowed.set($event)"
@@ -73,7 +73,7 @@
           <flr-textarea
             name="restricted"
             [rows]="3"
-            placeholder="acme/licensed-art"
+            placeholder="my-org/licensed-art"
             [invalid]="restrictedError() !== null"
             [ngModel]="restricted()"
             (ngModelChange)="restricted.set($event)"
@@ -104,7 +104,7 @@
       </form>
     }
   } @else if (loadProblem(); as loadProblem) {
-    <flr-error-state title="No access settings" [message]="loadProblem" (retry)="fetch()" />
+    <flr-error-state title="Could not load the access settings" [message]="loadProblem" (retry)="fetch()" />
   } @else {
     <div class="loading" role="status" aria-label="Loading the access settings">
       <flr-skeleton shape="text" width="16rem" height="1.25rem" />
@@ -124,6 +124,6 @@
 >
   <div modal-footer class="modal-actions">
     <flr-button variant="ghost" (pressed)="confirming.set(false)">Cancel</flr-button>
-    <flr-button variant="danger" (pressed)="reset()">Reset</flr-button>
+    <flr-button variant="danger" (pressed)="reset()">Reset to the environment</flr-button>
   </div>
 </flr-modal>
