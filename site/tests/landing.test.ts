@@ -61,6 +61,11 @@ test('every header section link and documented anchor resolves to an id on the l
   }
 });
 
+test('no copyable command carries a placeholder URL', () => {
+  const offenders = files.filter((file) => /['"`\s]\.\.\.\//.test(text(file)));
+  assert.deepEqual(offenders, []);
+});
+
 test('the CI snippet keeps its literal workflow expression', () => {
   const landing = text(join(appDir, 'components/landing.component.ts'));
   assert.ok(landing.includes('"${{ secrets.GITHUB_TOKEN }}"'));

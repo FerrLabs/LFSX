@@ -45,8 +45,9 @@ export class InstallTabsComponent {
       value: 'binary',
       label: 'Binary',
       code: [
-        'curl -fsSL .../lfsx-server-x86_64-unknown-linux-musl.tar.gz | tar xz',
-        './lfsx-server',
+        'curl -fsSL https://github.com/FerrLabs/LFSX/releases/latest/download/lfsx-server-x86_64-unknown-linux-musl.tar.gz \\',
+        '  | tar xz',
+        'LFSX_PUBLIC_URL=https://lfs.example.com ./lfsx-server',
       ].join('\n'),
       note: $localize`:@@landing.deploy.binary.note:x86_64 or aarch64, musl or gnu. Every archive ships a .sha256 next to it.`,
     },
