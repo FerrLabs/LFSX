@@ -247,10 +247,10 @@ importers:
     dependencies:
       '@analogjs/content':
         specifier: ^3.0.0
-        version: 3.0.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(@angular/platform-browser@22.3.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)))(@angular/router@22.3.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(@angular/platform-browser@22.3.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)))(rxjs@7.8.2))(@standard-schema/spec@1.1.0)(front-matter@4.0.2)(rxjs@7.8.2)
+        version: 3.0.1(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(@angular/platform-browser@22.3.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)))(@angular/router@22.3.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(@angular/platform-browser@22.3.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)))(rxjs@7.8.2))(@standard-schema/spec@1.1.0)(front-matter@4.0.2)(rxjs@7.8.2)
       '@analogjs/router':
         specifier: ^3.0.0
-        version: 3.0.0(6ab0356dc05b82cc4e02098bc9252802)
+        version: 3.0.1(6affd154ec56a54b9224a3bb3b4b9a42)
       '@angular/common':
         specifier: ^22.0.0
         version: 22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2)
@@ -314,10 +314,10 @@ importers:
     devDependencies:
       '@analogjs/platform':
         specifier: ^3.0.0
-        version: 3.0.0(@angular/build@22.3.0(824534f87d90cf2d6ad4f0adfe605e0d))(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2)(marked-gfm-heading-id@4.1.4(marked@18.4.0))(marked-highlight@2.2.4(marked@18.4.0))(marked-mangle@1.1.14(marked@18.4.0))(marked@18.4.0)(nitro@3.0.261103-rc)(prismjs@1.30.0)(vite@8.4.0(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2))
+        version: 3.0.1(@angular/build@22.3.0(824534f87d90cf2d6ad4f0adfe605e0d))(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2)(marked-gfm-heading-id@4.1.4(marked@18.4.0))(marked-highlight@2.2.4(marked@18.4.0))(marked-mangle@1.1.14(marked@18.4.0))(marked@18.4.0)(nitro@3.0.261103-rc)(prismjs@1.30.0)(vite@8.4.0(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2))
       '@analogjs/vite-plugin-angular':
         specifier: ^3.0.0
-        version: 3.0.0(@angular/build@22.3.0(824534f87d90cf2d6ad4f0adfe605e0d))(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2)(vite@8.4.0(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2))
+        version: 3.0.1(@angular/build@22.3.0(824534f87d90cf2d6ad4f0adfe605e0d))(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2)(vite@8.4.0(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2))
       '@angular/build':
         specifier: ^22.0.0
         version: 22.3.0(824534f87d90cf2d6ad4f0adfe605e0d)
@@ -349,8 +349,8 @@ packages:
     resolution: {integrity: sha512-30iZtAPgz+LTIYoeivqYo853f02jBYSd5uGnGpkFV0M3xOt9aN73erkgYAmZU43x4VfqcnLxW9Kpg3R5LC4YYw==}
     engines: {node: '>=6.0.0'}
 
-  '@analogjs/content@3.0.0':
-    resolution: {integrity: sha512-oUbiaJf0xvpd82/FYLDfk7AWqEACjBINlqLCAdb98bX3UiVRbk4CXKAcI9bYcC2h5eZ5Wmny159pSsJ3Fu1eag==}
+  '@analogjs/content@3.0.1':
+    resolution: {integrity: sha512-fkhaFzP8Y+E3XN1IrOnjFLnCvUIuyauKjiZkYU0TjgQeF11U9mM6N+hiUMcKKq1sa9DyWLNXosaD+QCZ0+RIyg==}
     peerDependencies:
       '@angular/common': ^20.0.0 || ^21.0.0 || ^22.0.0
       '@angular/core': ^20.0.0 || ^21.0.0 || ^22.0.0
@@ -378,8 +378,8 @@ packages:
       sharp:
         optional: true
 
-  '@analogjs/platform@3.0.0':
-    resolution: {integrity: sha512-SsWm6u5vwSXlDN5Jno69y0gsFVph/grXZZSdJDo0lFJLABYyD5TXn6Y2irldrO2jtd44q9i/PtRA6kPycNlkbg==}
+  '@analogjs/platform@3.0.1':
+    resolution: {integrity: sha512-jXhU9SlEtA6EWQ51qcwDU9pusTqO1LcmThIntqMAGEFPtIoiXU0RAM4xFe7MK+YnhzHeoT5zRfdMnmurIOhRkw==}
     peerDependencies:
       '@nx/angular': ^21.2.0 || ^22.0.0 || ^23.0.0 || ^24.0.0
       '@nx/devkit': ^21.2.0 || ^22.0.0 || ^23.0.0 || ^24.0.0
@@ -411,10 +411,10 @@ packages:
       shiki:
         optional: true
 
-  '@analogjs/router@3.0.0':
-    resolution: {integrity: sha512-TdcF4PaNclYAjaMKVsn/48rGlzzj8SM0eXv5WToDy3Z6te8/cvle7vtoGHmnHK/gtEzUqOmRFPMUMxIeqzFBvw==}
+  '@analogjs/router@3.0.1':
+    resolution: {integrity: sha512-vbo98NiK5iXbAXjXLQotqp0yaQkG+c6SYgciUzcxQdLwEd054XsRMEQxujmzHUqPs2jIA7yiy5d8Y29bs1Ih1Q==}
     peerDependencies:
-      '@analogjs/content': 3.0.0
+      '@analogjs/content': 3.0.1
       '@angular/core': ^20.0.0 || ^21.0.0 || ^22.0.0
       '@angular/platform-server': ^20.0.0 || ^21.0.0 || ^22.0.0
       '@angular/router': ^20.0.0 || ^21.0.0 || ^22.0.0
@@ -436,8 +436,8 @@ packages:
       schema-dts:
         optional: true
 
-  '@analogjs/vite-plugin-angular@3.0.0':
-    resolution: {integrity: sha512-C1IjtXZL5tZdlxtKiCNP8RljrrYUltg8HadSDsCBrMtkML79NX28lznS5fMAqBZfjGUyqRvJZmzJwUxcROTRjA==}
+  '@analogjs/vite-plugin-angular@3.0.1':
+    resolution: {integrity: sha512-1UzuPJYXxcOeENljFMzDnLHFuzZQL26BTfD674sNMqggZIxr9YZQjM4oJ3KxcGDj21h2DnitPFXIPlgqMvfBUQ==}
     peerDependencies:
       '@angular/build': ^20.0.0 || ^21.0.0 || ^22.0.0
       vite: '*'
@@ -3345,7 +3345,7 @@ snapshots:
       '@jridgewell/gen-mapping': 0.3.13
       '@jridgewell/trace-mapping': 0.3.31
 
-  '@analogjs/content@3.0.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(@angular/platform-browser@22.3.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)))(@angular/router@22.3.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(@angular/platform-browser@22.3.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)))(rxjs@7.8.2))(@standard-schema/spec@1.1.0)(front-matter@4.0.2)(rxjs@7.8.2)':
+  '@analogjs/content@3.0.1(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(@angular/platform-browser@22.3.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)))(@angular/router@22.3.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(@angular/platform-browser@22.3.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)))(rxjs@7.8.2))(@standard-schema/spec@1.1.0)(front-matter@4.0.2)(rxjs@7.8.2)':
     dependencies:
       '@angular/common': 22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2)
       '@angular/core': 22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)
@@ -3358,9 +3358,9 @@ snapshots:
     optionalDependencies:
       '@standard-schema/spec': 1.1.0
 
-  '@analogjs/platform@3.0.0(@angular/build@22.3.0(824534f87d90cf2d6ad4f0adfe605e0d))(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2)(marked-gfm-heading-id@4.1.4(marked@18.4.0))(marked-highlight@2.2.4(marked@18.4.0))(marked-mangle@1.1.14(marked@18.4.0))(marked@18.4.0)(nitro@3.0.261103-rc)(prismjs@1.30.0)(vite@8.4.0(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2))':
+  '@analogjs/platform@3.0.1(@angular/build@22.3.0(824534f87d90cf2d6ad4f0adfe605e0d))(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2)(marked-gfm-heading-id@4.1.4(marked@18.4.0))(marked-highlight@2.2.4(marked@18.4.0))(marked-mangle@1.1.14(marked@18.4.0))(marked@18.4.0)(nitro@3.0.261103-rc)(prismjs@1.30.0)(vite@8.4.0(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2))':
     dependencies:
-      '@analogjs/vite-plugin-angular': 3.0.0(@angular/build@22.3.0(824534f87d90cf2d6ad4f0adfe605e0d))(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2)(vite@8.4.0(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2))
+      '@analogjs/vite-plugin-angular': 3.0.1(@angular/build@22.3.0(824534f87d90cf2d6ad4f0adfe605e0d))(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2)(vite@8.4.0(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2))
       es-toolkit: 1.53.2
       front-matter: 4.0.2
       magic-string: 0.30.21
@@ -3384,7 +3384,7 @@ snapshots:
       - '@emnapi/core'
       - '@emnapi/runtime'
 
-  '@analogjs/router@3.0.0(6ab0356dc05b82cc4e02098bc9252802)':
+  '@analogjs/router@3.0.1(6affd154ec56a54b9224a3bb3b4b9a42)':
     dependencies:
       '@angular/core': 22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)
       '@angular/router': 22.3.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(@angular/platform-browser@22.3.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)))(rxjs@7.8.2)
@@ -3394,11 +3394,11 @@ snapshots:
       radix3: 1.1.2
       tslib: 2.9.1
     optionalDependencies:
-      '@analogjs/content': 3.0.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(@angular/platform-browser@22.3.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)))(@angular/router@22.3.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(@angular/platform-browser@22.3.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)))(rxjs@7.8.2))(@standard-schema/spec@1.1.0)(front-matter@4.0.2)(rxjs@7.8.2)
+      '@analogjs/content': 3.0.1(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(@angular/platform-browser@22.3.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)))(@angular/router@22.3.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(@angular/platform-browser@22.3.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)))(rxjs@7.8.2))(@standard-schema/spec@1.1.0)(front-matter@4.0.2)(rxjs@7.8.2)
       '@angular/platform-server': 22.3.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/compiler@22.3.0)(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(@angular/platform-browser@22.3.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)))(rxjs@7.8.2)
       h3: 2.0.8(crossws@0.4.17(srvx@1.0.8))(ocache@0.3.2)
 
-  '@analogjs/vite-plugin-angular@3.0.0(@angular/build@22.3.0(824534f87d90cf2d6ad4f0adfe605e0d))(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2)(vite@8.4.0(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2))':
+  '@analogjs/vite-plugin-angular@3.0.1(@angular/build@22.3.0(824534f87d90cf2d6ad4f0adfe605e0d))(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2)(vite@8.4.0(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2))':
     dependencies:
       es-toolkit: 1.53.2
       magic-string: 0.30.21
