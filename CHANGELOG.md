@@ -4,6 +4,12 @@ All notable changes to `lfsx-server` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [1.26.107] - 2026-12-03
+
+### Bug Fixes
+
+- fix(deps): bump pin-project-lite to a non-yanked release (#908)
+
 ## [1.26.106] - 2026-12-03
 
 ### Bug Fixes
