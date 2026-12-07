@@ -9,6 +9,7 @@ import {
   type Files,
   withExtraRoutes,
 } from '@analogjs/router';
+import { loadTranslations } from '@angular/localize';
 import { provideI18n } from '@analogjs/router/i18n';
 import { injectLocale } from '@analogjs/router/tokens';
 import { DEFAULT_LOCALE, LOCALES } from './i18n/locales';
@@ -29,7 +30,10 @@ export const appConfig: ApplicationConfig = {
     provideI18n({
       defaultLocale: DEFAULT_LOCALE,
       locales: [...LOCALES],
-      loader: async (locale) => (await import(`../i18n/${locale}.json`)).default,
+      loader: async (locale) => {
+        loadTranslations((await import(`../i18n/${locale}.json`)).default);
+        return {};
+      },
     }),
     { provide: LOCALE_ID, useFactory: () => injectLocale() ?? 'en' },
   ],
