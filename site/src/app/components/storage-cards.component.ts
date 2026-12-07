@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, LOCALE_ID, inject } from '@angular/core';
+import { localizePath } from '../i18n/localize-path';
 
 interface Bar {
   readonly key: 'tga' | 'fbx' | 'png';
@@ -15,6 +16,8 @@ interface Bar {
   styleUrl: './storage-cards.component.css',
 })
 export class StorageCardsComponent {
+  protected readonly bucketsHref = localizePath('/docs/buckets', inject(LOCALE_ID));
+
   protected readonly bars: readonly Bar[] = [
     {
       key: 'tga',

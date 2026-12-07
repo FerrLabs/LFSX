@@ -1,0 +1,164 @@
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { after, before, test } from 'node:test';
+import { chromium, type Browser, type Page } from 'playwright';
+
+const BASE_URL = process.env['BASE_URL'] ?? 'http://localhost:8080';
+const SITE_ORIGINS = [new URL(BASE_URL).origin, 'https://lfsx.dev'];
+
+const french: Record<string, string> = JSON.parse(
+  readFileSync(new URL('../src/i18n/fr.json', import.meta.url), 'utf8'),
+);
+const ENGLISH_H1 = 'Your assets. Your disk.';
+const ENGLISH_NOT_FOUND = 'That page is not here';
+
+const docSlugs = readdirSync(new URL('../../docs', import.meta.url))
+  .filter((name) => name.endsWith('.md'))
+  .map((name) => name.replace(/\.md$/, ''));
+
+let browser: Browser;
+let page: Page;
+const consoleMessages: string[] = [];
+
+before(async () => {
+  browser = await chromium.launch();
+  page = await browser.newPage();
+  page.on('console', (message) => consoleMessages.push(message.text()));
+  await page.addInitScript(() => {
+    new MutationObserver((_, observer) => {
+      if (!document.querySelector('.not-found')) return;
+      document.documentElement.dataset['sawNotFound'] = 'true';
+      observer.disconnect();
+    }).observe(document, { childList: true, subtree: true });
+  });
+});
+
+after(async () => {
+  await browser.close();
+});
+
+async function hydrated(): Promise<void> {
+  await page.waitForLoadState('networkidle');
+  await page.waitForFunction(
+    () => document.querySelector('flr-root[ng-version]') && !document.querySelector('[ngh]'),
+  );
+}
+
+async function visit(path: string): Promise<number | undefined> {
+  const response = await page.goto(new URL(path, BASE_URL).href);
+  await hydrated();
+  return response?.status();
+}
+
+async function follow(selector: string, path: string): Promise<void> {
+  await page.click(selector);
+  await page.waitForURL((url) => url.pathname === path);
+  await hydrated();
+}
+
+const heading = () => page.locator('main h1').first().innerText();
+const quickStartLabel = () => page.locator('.header__sections a').nth(1).innerText();
+
+const sawNotFound = () =>
+  page.evaluate(() => document.documentElement.dataset['sawNotFound'] === 'true');
+
+async function internalLinks(): Promise<URL[]> {
+  const hrefs = await page
+    .locator('a[href]:not([href^="#"]):not(.header__lang-link)')
+    .evaluateAll((anchors) => anchors.map((anchor) => (anchor as HTMLAnchorElement).href));
+  return hrefs.map((href) => new URL(href)).filter((url) => SITE_ORIGINS.includes(url.origin));
+}
+
+async function assertLinksStayFrench(): Promise<void> {
+  const links = await internalLinks();
+  assert.ok(links.length > 0);
+  const escaping = links.filter((url) => !/^\/fr(\/|$)/.test(url.pathname));
+  assert.deepEqual(escaping.map(String), [], page.url());
+}
+
+test('the home page stays in its language after hydration', async () => {
+  await visit('/fr/');
+  assert.equal(await heading(), french['landing.h1']);
+  assert.equal(await quickStartLabel(), french['nav.quickstart']);
+  await assertLinksStayFrench();
+
+  await visit('/');
+  assert.equal(await heading(), ENGLISH_H1);
+});
+
+test('every French docs page links to French routes and to no markdown file', async () => {
+  for (const slug of docSlugs) {
+    await visit(`/fr/docs/${slug}/`);
+    await assertLinksStayFrench();
+    const markdown = (await internalLinks()).filter((url) => url.pathname.endsWith('.md'));
+    assert.deepEqual(markdown.map(String), [], slug);
+  }
+});
+
+test('navigating from a French docs page stays French', async () => {
+  await visit('/fr/docs/quickstart/');
+  await follow('.docs__link[href="/fr/docs/buckets/"]', '/fr/docs/buckets/');
+  assert.equal(await quickStartLabel(), french['nav.quickstart']);
+
+  await follow('analog-markdown a[href="/fr/docs/azure"]', '/fr/docs/azure');
+  assert.equal(await quickStartLabel(), french['nav.quickstart']);
+  await assertLinksStayFrench();
+  assert.equal(await sawNotFound(), false);
+});
+
+test('the language switch goes to English and back', async () => {
+  await visit('/fr/');
+  await follow('.header__lang-link', '/');
+  assert.equal(await heading(), ENGLISH_H1);
+  await follow('.header__lang-link', '/fr');
+  assert.equal(await heading(), french['landing.h1']);
+});
+
+test('an /en page switches to the French route of the same page', async () => {
+  await visit('/en/docs/why/');
+  assert.equal(await page.getAttribute('.header__lang-link', 'href'), '/fr/docs/why');
+  assert.equal(
+    await page.getAttribute('link[rel="canonical"]', 'href'),
+    'https://lfsx.dev/docs/why',
+  );
+});
+
+test('an unknown French URL is a French 404', async () => {
+  assert.equal(await visit('/fr/no-such-page'), 404);
+  assert.equal(await heading(), french['notfound.title']);
+  assert.equal(await page.title(), french['notfound.meta.title']);
+  await assertLinksStayFrench();
+});
+
+test('an unknown docs page is a 404 in the language of its URL', async () => {
+  assert.equal(await visit('/docs/no-such-page'), 404);
+  assert.equal(await heading(), ENGLISH_NOT_FOUND);
+  assert.equal(await page.title(), 'Not found: LFSX');
+
+  assert.equal(await visit('/fr/docs/no-such-page'), 404);
+  assert.equal(await heading(), french['notfound.title']);
+  assert.equal(await page.title(), french['notfound.meta.title']);
+  assert.equal(await sawNotFound(), true);
+  await assertLinksStayFrench();
+});
+
+test('a prefixed docs root redirects to the quick start of its language', async () => {
+  const redirects = {
+    '/fr/docs': '/fr/docs/quickstart/',
+    '/fr/docs/': '/fr/docs/quickstart/',
+    '/en/docs': '/docs/quickstart/',
+    '/en/docs/': '/docs/quickstart/',
+  };
+  for (const [path, target] of Object.entries(redirects)) {
+    const response = await fetch(new URL(path, BASE_URL), { redirect: 'manual' });
+    assert.equal(response.status, 301, path);
+    assert.equal(response.headers.get('location'), target, path);
+  }
+});
+
+test('no page failed to load the translation runtime', () => {
+  const failures = consoleMessages.filter((text) =>
+    text.includes('Unable to import @angular/localize'),
+  );
+  assert.deepEqual(failures, []);
+});

@@ -3,7 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { description, prose } from '../scripts/docs-transform.mjs';
+import { description, links, prose } from '../scripts/docs-transform.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const docsDir = join(here, '../../docs');
@@ -112,4 +112,21 @@ test('no doc page keeps a raw alert marker outside a code fence', () => {
     const rendered = prose(readFileSync(join(docsDir, name), 'utf8')).replace(/^```[\s\S]*?^```$/gm, '');
     assert.doesNotMatch(rendered, /\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]/, name);
   }
+});
+
+test('a link to a sibling page becomes a route and keeps its anchor', () => {
+  assert.equal(links('[Locks](locking.md)'), '[Locks](/docs/locking)');
+  assert.equal(
+    links('[Azure](azure.md#credentials) and [GCS](gcs.md#credentials)'),
+    '[Azure](/docs/azure#credentials) and [GCS](/docs/gcs#credentials)',
+  );
+});
+
+test('a link out of docs goes to GitHub and other targets are left alone', () => {
+  assert.equal(
+    links('[Chart](../chart/README.md#values)'),
+    '[Chart](https://github.com/FerrLabs/LFSX/blob/main/chart/README.md#values)',
+  );
+  const untouched = '[here](#below) [there](https://example.com/page.md#a)';
+  assert.equal(links(untouched), untouched);
 });

@@ -4,6 +4,8 @@
   "nav.quickstart": "Démarrage rapide",
   "nav.storage": "Stockage",
   "nav.docs": "Docs",
+  "notfound.meta.title": "Page introuvable : LFSX",
+  "notfound.meta.description": "Cette page n'est pas ici.",
   "notfound.title": "Cette page n'est pas ici",
   "notfound.body": "Elle a peut-être bougé avec une release. L'index de la documentation est le chemin le plus court pour revenir.",
   "notfound.link": "Aller aux docs",
