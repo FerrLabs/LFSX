@@ -28,6 +28,6 @@ import { localizePath } from '../i18n/localize-path';
 })
 export default class NotFoundPage {
   protected readonly docsHref = localizePath('/docs/quickstart', inject(LOCALE_ID));
-  protected readonly title = 'Not found: LFSX';
-  protected readonly description = 'That page is not here.';
+  protected readonly title = $localize`:@@notfound.meta.title:Not found: LFSX`;
+  protected readonly description = $localize`:@@notfound.meta.description:That page is not here.`;
 }
