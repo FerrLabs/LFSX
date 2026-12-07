@@ -5,6 +5,14 @@
   ],
   "packageRules": [
     {
+      "description": "The npm wrapper's optionalDependencies point at the platform packages this repository publishes itself, and cli/npm/scripts/publish.sh rewrites them to the release version at publish time, so the committed pins carry nothing. Left to the shared @ferrlabs rule they looped: every release published a new platform version, Renovate bumped the pins under fix(deps), that commit cut the next release, and so on with every Renovate run (v1.26.6 to v1.26.153).",
+      "matchPackageNames": [
+        "@ferrlabs/lfsx",
+        "@ferrlabs/lfsx-*"
+      ],
+      "enabled": false
+    },
+    {
       "description": "Base images are pinned by digest, so a rebuilt tag reaches the image only through this update. The shared preset takes Dockerfile updates before 6am on Monday, and the Renovate cron does not reach every repository inside that window, so a digest could sit stale for weeks and hold back an OS fix the Trivy gate then trips on. Digests keep the three-day age and automerge, in their own group so a tag bump never shares their branch.",
       "matchManagers": [
         "dockerfile"
