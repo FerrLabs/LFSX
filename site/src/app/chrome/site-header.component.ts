@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, LOCALE_ID, computed, inject } from 
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter, map } from 'rxjs';
+import { localizePath, stripLocale } from '../i18n/localize-path';
 import { docsLinkCurrent } from './docs-link-current';
 
 interface SectionLink {
@@ -19,21 +20,29 @@ interface SectionLink {
 export class SiteHeaderComponent {
   private readonly router = inject(Router);
 
-  protected readonly isFrench = inject(LOCALE_ID).startsWith('fr');
-  private readonly prefix = this.isFrench ? '/fr' : '';
+  private readonly locale = inject(LOCALE_ID);
+  protected readonly isFrench = this.locale.startsWith('fr');
 
   protected readonly sections: readonly SectionLink[] = [
-    { key: 'how', label: $localize`:@@nav.how:How it works`, href: `${this.prefix}/#how` },
+    {
+      key: 'how',
+      label: $localize`:@@nav.how:How it works`,
+      href: localizePath('/#how', this.locale),
+    },
     {
       key: 'quickstart',
       label: $localize`:@@nav.quickstart:Quick start`,
-      href: `${this.prefix}/#quickstart`,
+      href: localizePath('/#quickstart', this.locale),
     },
-    { key: 'storage', label: $localize`:@@nav.storage:Storage`, href: `${this.prefix}/#storage` },
-    { key: 'faq', label: 'FAQ', href: `${this.prefix}/#faq` },
+    {
+      key: 'storage',
+      label: $localize`:@@nav.storage:Storage`,
+      href: localizePath('/#storage', this.locale),
+    },
+    { key: 'faq', label: 'FAQ', href: localizePath('/#faq', this.locale) },
   ];
 
-  protected readonly homeHref = this.prefix || '/';
+  protected readonly homeHref = localizePath('/', this.locale);
   protected readonly docsHref = '/docs/quickstart';
 
   // The path with no locale prefix and no fragment, which is the identity the
@@ -47,15 +56,10 @@ export class SiteHeaderComponent {
     { initialValue: this.router.url },
   );
 
-  private readonly stripped = computed(() => {
-    const path = this.bare().split('#')[0].split('?')[0];
-    return path.replace(/^\/fr(?=\/|$)/, '') || '/';
-  });
+  private readonly stripped = computed(() => stripLocale(this.bare().split('#')[0].split('?')[0]));
 
   protected readonly docsCurrent = computed(() => docsLinkCurrent(this.stripped(), this.docsHref));
 
   protected readonly enHref = computed(() => this.stripped());
-  protected readonly frHref = computed(() =>
-    this.stripped() === '/' ? '/fr' : `/fr${this.stripped()}`,
-  );
+  protected readonly frHref = computed(() => localizePath(this.stripped(), 'fr'));
 }
