@@ -50,6 +50,25 @@ jobs:
           NODE_OPTIONS: --max-old-space-size=4096
         run: pnpm build
 
+      - name: Serve the build with the production nginx config
+        working-directory: site
+        run: |
+          image=$(awk '$1 == "FROM" && /nginx-unprivileged/ { print $2 }' Dockerfile)
+          docker run -d --name site -p 8080:8080 \
+            -v "$PWD/dist/analog/public:/usr/share/nginx/html:ro" \
+            -v "$PWD/nginx.conf:/etc/nginx/conf.d/default.conf:ro" \
+            "$image"
+          curl --fail --silent --show-error --retry 10 --retry-all-errors --retry-delay 1 \
+            --output /dev/null http://localhost:8080/
+
+      - name: Install Chromium
+        working-directory: site
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Check localized routes
+        working-directory: site
+        run: pnpm test:routes
+
   dashboard:
     name: Check Dashboard
     runs-on: ubuntu-latest
