@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, LOCALE_ID, inject } from '@angular/core';
 import { SiteFrameComponent } from '../chrome/site-frame.component';
+import { localizePath } from '../i18n/localize-path';
 
 @Component({
   selector: 'flr-not-found',
@@ -12,7 +13,7 @@ import { SiteFrameComponent } from '../chrome/site-frame.component';
         <p i18n="@@notfound.body">
           It may have moved with a release. The documentation index is the fastest way back.
         </p>
-        <a href="/docs/quickstart" i18n="@@notfound.link">Go to the docs</a>
+        <a [href]="docsHref" i18n="@@notfound.link">Go to the docs</a>
       </section>
     </flr-site-frame>
   `,
@@ -26,6 +27,7 @@ import { SiteFrameComponent } from '../chrome/site-frame.component';
   `,
 })
 export default class NotFoundPage {
+  protected readonly docsHref = localizePath('/docs/quickstart', inject(LOCALE_ID));
   protected readonly title = 'Not found: LFSX';
   protected readonly description = 'That page is not here.';
 }

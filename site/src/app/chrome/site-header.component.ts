@@ -11,6 +11,8 @@ interface SectionLink {
   readonly href: string;
 }
 
+const DOCS_PATH = '/docs/quickstart';
+
 @Component({
   selector: 'flr-site-header',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -43,7 +45,7 @@ export class SiteHeaderComponent {
   ];
 
   protected readonly homeHref = localizePath('/', this.locale);
-  protected readonly docsHref = '/docs/quickstart';
+  protected readonly docsHref = localizePath(DOCS_PATH, this.locale);
 
   // The path with no locale prefix and no fragment, which is the identity the
   // two language links agree on: each points at the same page under its own
@@ -58,7 +60,7 @@ export class SiteHeaderComponent {
 
   private readonly stripped = computed(() => stripLocale(this.bare().split('#')[0].split('?')[0]));
 
-  protected readonly docsCurrent = computed(() => docsLinkCurrent(this.stripped(), this.docsHref));
+  protected readonly docsCurrent = computed(() => docsLinkCurrent(this.stripped(), DOCS_PATH));
 
   protected readonly enHref = computed(() => this.stripped());
   protected readonly frHref = computed(() => localizePath(this.stripped(), 'fr'));

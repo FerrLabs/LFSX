@@ -9,7 +9,7 @@
       <flr-code-block class="hero__command" [code]="heroCommand" copyable compact />
       <div class="hero__actions">
         <a class="button button--paper" href="#quickstart" i18n="@@landing.cta">Quick start</a>
-        <a class="button button--outline-paper" href="/docs/quickstart" i18n="@@landing.docs"
+        <a class="button button--outline-paper" [href]="quickstartHref" i18n="@@landing.docs"
           >Read the docs</a
         >
       </div>
@@ -235,7 +235,7 @@
           transfer then fails.
         </p>
       </div>
-      <a class="button button--accent" href="/docs/configuration" i18n="@@landing.config.link"
+      <a class="button button--accent" [href]="configurationHref" i18n="@@landing.config.link"
         >Every variable</a
       >
     </div>
@@ -298,7 +298,7 @@
       <a href="https://github.com/FerrLabs/LFSX" rel="noreferrer noopener" translate="no"
         >github.com/FerrLabs/LFSX</a
       >
-      <a class="cta__home" href="https://lfsx.dev" translate="no">lfsx.dev</a>
+      <a class="cta__home" [href]="homeHref" translate="no">lfsx.dev</a>
     </div>
   </div>
 </section>

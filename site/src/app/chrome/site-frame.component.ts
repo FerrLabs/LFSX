@@ -38,6 +38,7 @@ export class SiteFrameComponent {
   private readonly locale = inject(LOCALE_ID);
   private readonly router = inject(Router);
 
+  protected readonly homeHref = localizePath('/', this.locale);
   protected readonly skipHref = `${this.router.url.split('#')[0]}#main`;
 
   constructor() {

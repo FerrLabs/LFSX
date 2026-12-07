@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, LOCALE_ID, inject } from '@angular/core';
+import { localizePath } from '../i18n/localize-path';
 import { CodeBlockComponent } from './code-block.component';
 import { ForgeMatrixComponent } from './forge-matrix.component';
 import { InstallTabsComponent } from './install-tabs.component';
@@ -24,6 +25,12 @@ interface Question {
   styleUrl: './landing.component.css',
 })
 export class LandingComponent {
+  private readonly locale = inject(LOCALE_ID);
+
+  protected readonly homeHref = localizePath('/', this.locale);
+  protected readonly quickstartHref = localizePath('/docs/quickstart', this.locale);
+  protected readonly configurationHref = localizePath('/docs/configuration', this.locale);
+
   protected readonly heroCommand = 'docker run -p 8080:8080 ghcr.io/ferrlabs/lfsx:latest';
 
   protected readonly lfsconfig = [
