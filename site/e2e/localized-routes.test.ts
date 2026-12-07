@@ -10,6 +10,7 @@ const french: Record<string, string> = JSON.parse(
   readFileSync(new URL('../src/i18n/fr.json', import.meta.url), 'utf8'),
 );
 const ENGLISH_H1 = 'Your assets. Your disk.';
+const ENGLISH_NOT_FOUND = 'That page is not here';
 
 const docSlugs = readdirSync(new URL('../../docs', import.meta.url))
   .filter((name) => name.endsWith('.md'))
@@ -23,6 +24,13 @@ before(async () => {
   browser = await chromium.launch();
   page = await browser.newPage();
   page.on('console', (message) => consoleMessages.push(message.text()));
+  await page.addInitScript(() => {
+    new MutationObserver((_, observer) => {
+      if (!document.querySelector('.not-found')) return;
+      document.documentElement.dataset['sawNotFound'] = 'true';
+      observer.disconnect();
+    }).observe(document, { childList: true, subtree: true });
+  });
 });
 
 after(async () => {
@@ -50,6 +58,9 @@ async function follow(selector: string, path: string): Promise<void> {
 
 const heading = () => page.locator('main h1').first().innerText();
 const quickStartLabel = () => page.locator('.header__sections a').nth(1).innerText();
+
+const sawNotFound = () =>
+  page.evaluate(() => document.documentElement.dataset['sawNotFound'] === 'true');
 
 async function internalLinks(): Promise<URL[]> {
   const hrefs = await page
@@ -92,6 +103,7 @@ test('navigating from a French docs page stays French', async () => {
   await follow('analog-markdown a[href="/fr/docs/azure"]', '/fr/docs/azure');
   assert.equal(await quickStartLabel(), french['nav.quickstart']);
   await assertLinksStayFrench();
+  assert.equal(await sawNotFound(), false);
 });
 
 test('the language switch goes to English and back', async () => {
@@ -115,6 +127,18 @@ test('an unknown French URL is a French 404', async () => {
   assert.equal(await visit('/fr/no-such-page'), 404);
   assert.equal(await heading(), french['notfound.title']);
   assert.equal(await page.title(), french['notfound.meta.title']);
+  await assertLinksStayFrench();
+});
+
+test('an unknown docs page is a 404 in the language of its URL', async () => {
+  assert.equal(await visit('/docs/no-such-page'), 404);
+  assert.equal(await heading(), ENGLISH_NOT_FOUND);
+  assert.equal(await page.title(), 'Not found: LFSX');
+
+  assert.equal(await visit('/fr/docs/no-such-page'), 404);
+  assert.equal(await heading(), french['notfound.title']);
+  assert.equal(await page.title(), french['notfound.meta.title']);
+  assert.equal(await sawNotFound(), true);
   await assertLinksStayFrench();
 });
 

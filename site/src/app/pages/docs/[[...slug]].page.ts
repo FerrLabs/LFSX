@@ -3,6 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { injectContent, MarkdownComponent } from '@analogjs/content';
 import { DocsPageComponent } from '../../docs/docs-page.component';
 import { localizeDocLinks } from '../../i18n/localize-path';
+import NotFoundPage from '../[...not-found].page';
 
 interface DocAttributes {
   readonly title: string;
@@ -12,16 +13,20 @@ interface DocAttributes {
 @Component({
   selector: 'flr-docs-route',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DocsPageComponent, MarkdownComponent],
+  imports: [DocsPageComponent, MarkdownComponent, NotFoundPage],
   template: `
     @if (post(); as post) {
-      <flr-docs-page
-        [slug]="post.slug"
-        [title]="post.attributes.title"
-        [description]="post.attributes.description"
-      >
-        <analog-markdown [content]="body()" />
-      </flr-docs-page>
+      @if (post.slug) {
+        <flr-docs-page
+          [slug]="post.slug"
+          [title]="post.attributes.title"
+          [description]="post.attributes.description"
+        >
+          <analog-markdown [content]="body()" />
+        </flr-docs-page>
+      } @else {
+        <flr-not-found />
+      }
     }
   `,
 })
