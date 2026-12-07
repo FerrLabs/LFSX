@@ -142,11 +142,17 @@ test('an unknown docs page is a 404 in the language of its URL', async () => {
   await assertLinksStayFrench();
 });
 
-test('the French docs root redirects to the quick start', async () => {
-  for (const path of ['/fr/docs', '/fr/docs/']) {
+test('a prefixed docs root redirects to the quick start of its language', async () => {
+  const redirects = {
+    '/fr/docs': '/fr/docs/quickstart/',
+    '/fr/docs/': '/fr/docs/quickstart/',
+    '/en/docs': '/docs/quickstart/',
+    '/en/docs/': '/docs/quickstart/',
+  };
+  for (const [path, target] of Object.entries(redirects)) {
     const response = await fetch(new URL(path, BASE_URL), { redirect: 'manual' });
     assert.equal(response.status, 301, path);
-    assert.equal(response.headers.get('location'), '/fr/docs/quickstart/', path);
+    assert.equal(response.headers.get('location'), target, path);
   }
 });
 
