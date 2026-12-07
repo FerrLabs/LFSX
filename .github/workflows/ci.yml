@@ -54,6 +54,7 @@ jobs:
         working-directory: site
         run: |
           image=$(awk '$1 == "FROM" && /nginx-unprivileged/ { print $2 }' Dockerfile)
+          test -n "$image" || { echo "::error::no nginx-unprivileged FROM line in site/Dockerfile"; exit 1; }
           docker run -d --name site -p 8080:8080 \
             -v "$PWD/dist/analog/public:/usr/share/nginx/html:ro" \
             -v "$PWD/nginx.conf:/etc/nginx/conf.d/default.conf:ro" \

@@ -39,6 +39,6 @@ test('doc body links to other pages follow the locale', () => {
 
 test('anchors, external links and escaped code in a doc body are left alone', () => {
   const html =
-    '<a href="#here">a</a> <a href="https://x.test/docs/y">b</a> <code>&lt;a href="/docs/z"&gt;</code>';
+    '<a href="#here">a</a> <a href="https://x.test/docs/y">b</a> <a data-href="/docs/w">c</a> <code>&lt;a href="/docs/z"&gt;</code>';
   assert.equal(localizeDocLinks(html, 'fr'), html);
 });

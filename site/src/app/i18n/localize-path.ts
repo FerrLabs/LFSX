@@ -11,7 +11,7 @@ export function localizePath(path: string, locale: string): string {
 
 export function localizeDocLinks(html: string, locale: string): string {
   return html.replace(
-    /(<a\s[^>]*?href=")(\/docs\/[^"]*)/g,
+    /(<a\s(?:[^>]*?\s)?href=")(\/docs\/[^"]*)/g,
     (_, opening: string, path: string) => `${opening}${localizePath(path, locale)}`,
   );
 }
