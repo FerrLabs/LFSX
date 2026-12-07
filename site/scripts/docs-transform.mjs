@@ -105,3 +105,15 @@ export function prose(markdown) {
     .map((part) => (part.startsWith('```') ? part : scrollableTables(alerts(part))))
     .join('');
 }
+
+export function links(markdown) {
+  return markdown
+    // `reclaiming-space.md` reads as a sibling file on GitHub and as a route here.
+    .replace(
+      /\]\(([a-z0-9-]+)\.md(#[^)]*)?\)/g,
+      (_, page, anchor = '') => `](/docs/${page}${anchor})`,
+    )
+    // Anything pointing back out of `docs/` is a file in the repository, and the
+    // site has no copy of it, so it goes to GitHub.
+    .replace(/\]\(\.\.\/([^)]+)\)/g, '](https://github.com/FerrLabs/LFSX/blob/main/$1)');
+}
