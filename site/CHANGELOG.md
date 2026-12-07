@@ -4,6 +4,13 @@ All notable changes to `site` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [2026.12.12] - 2026-12-07
+
+### Bug Fixes
+
+- fix(site): only rewrite real href attributes and fail early without an nginx image (#974)
+- fix(site): keep French routes French after hydration (#973)
+
 ## [2026.12.11] - 2026-12-06
 
 ### Bug Fixes
