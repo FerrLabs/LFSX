@@ -31,7 +31,7 @@
     "@angular/router": "^22.0.0",
     "@ferrlabs/telemetry": "^0.6.4",
     "@ferrlabs/ui-foundation": "^5.17.0",
-    "@ferrlabs/ui-ng": "^1.76.1",
+    "@ferrlabs/ui-ng": "^1.76.3",
     "@fontsource/archivo": "^5.3.0",
     "front-matter": "^4.0.2",
     "marked": "^18.0.0",
