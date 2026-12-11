@@ -212,14 +212,14 @@ importers:
         specifier: ^22.0.0
         version: 22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(@angular/platform-browser@22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)))(rxjs@7.8.2)
       '@ferrlabs/telemetry':
-        specifier: ^0.6.4
-        version: 0.6.4(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))
+        specifier: ^0.6.5
+        version: 0.6.5(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))
       '@ferrlabs/ui-foundation':
         specifier: ^5.17.0
         version: 5.17.0(tailwindcss@4.3.5)
       '@ferrlabs/ui-ng':
-        specifier: ^1.77.0
-        version: 1.77.0(4f029262dc4a13bdd144137804dd735e)
+        specifier: ^1.77.1
+        version: 1.77.1(4f029262dc4a13bdd144137804dd735e)
       '@fontsource/archivo':
         specifier: ^5.3.0
         version: 5.3.1
@@ -276,14 +276,14 @@ importers:
         specifier: ^22.0.0
         version: 22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(@angular/platform-browser@22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)))(rxjs@7.8.2)
       '@ferrlabs/telemetry':
-        specifier: ^0.6.4
-        version: 0.6.4(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))
+        specifier: ^0.6.5
+        version: 0.6.5(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))
       '@ferrlabs/ui-foundation':
         specifier: ^5.17.0
         version: 5.17.0(tailwindcss@4.3.5)
       '@ferrlabs/ui-ng':
-        specifier: ^1.77.0
-        version: 1.77.0(4f029262dc4a13bdd144137804dd735e)
+        specifier: ^1.77.1
+        version: 1.77.1(4f029262dc4a13bdd144137804dd735e)
       '@fontsource/archivo':
         specifier: ^5.3.0
         version: 5.3.1
@@ -856,8 +856,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@ferrlabs/telemetry@0.6.4':
-    resolution: {integrity: sha512-4MSNV92tmgUVfpbhRrPFzuXh4IwUMRXuW1OiX3u77lfY2SXroQpCI+lE08Z3wxMwcoIMGdPuZhzIKjdUI0O+1g==}
+  '@ferrlabs/telemetry@0.6.5':
+    resolution: {integrity: sha512-QtBHLvruWv6xM2Xmdf+Id0WMbhQnTIMQitVt20QvIWzZOpaJpc3Da3mWure8K97/VA8X648ID7rV6I4hvXK4gg==}
     peerDependencies:
       '@angular/core': ^22.0.0
     peerDependenciesMeta:
@@ -869,8 +869,8 @@ packages:
     peerDependencies:
       tailwindcss: ^4.0.0
 
-  '@ferrlabs/ui-ng@1.77.0':
-    resolution: {integrity: sha512-ClJZNNxFf1BcqRlbAEe0Qv7/FlorgfE5DKlafgxHYipsRsnsaKqCqNeoGFf+M3BsmTreYRI8MO7MEIenBcKU0A==}
+  '@ferrlabs/ui-ng@1.77.1':
+    resolution: {integrity: sha512-7MZWLb567DIzInBzEj7ZWNJnB18j6h3CH1USec7x4Ma0dbSLFWOva9hDQjXfRJuY9q1PDvP4hrwXBipjNsmgGQ==}
     peerDependencies:
       '@angular/cdk': ^22.0.0
       '@angular/common': ^22.0.0
@@ -3921,7 +3921,7 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@ferrlabs/telemetry@0.6.4(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))':
+  '@ferrlabs/telemetry@0.6.5(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))':
     dependencies:
       '@grafana/faro-web-sdk': 2.16.0
     optionalDependencies:
@@ -3934,7 +3934,7 @@ snapshots:
       '@fontsource/geist-sans': 5.3.0
       tailwindcss: 4.3.5
 
-  '@ferrlabs/ui-ng@1.77.0(4f029262dc4a13bdd144137804dd735e)':
+  '@ferrlabs/ui-ng@1.77.1(4f029262dc4a13bdd144137804dd735e)':
     dependencies:
       '@angular/cdk': 22.1.7(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(@angular/forms@22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(@angular/platform-browser@22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)))(rxjs@7.8.2))(@angular/platform-browser@22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)))(rxjs@7.8.2)
       '@angular/common': 22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2)
