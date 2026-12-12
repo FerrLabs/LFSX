@@ -4,6 +4,12 @@ All notable changes to `site` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [2026.12.23] - 2026-12-12
+
+### Bug Fixes
+
+- fix(deps): update dependency @ferrlabs/ui-ng to ^2.1.2 (#995)
+
 ## [2026.12.22] - 2026-12-12
 
 ### Bug Fixes
