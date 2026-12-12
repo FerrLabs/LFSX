@@ -22,7 +22,7 @@
     "@angular/router": "^22.0.0",
     "@ferrlabs/telemetry": "^0.6.5",
     "@ferrlabs/ui-foundation": "^5.17.0",
-    "@ferrlabs/ui-ng": "^1.77.1",
+    "@ferrlabs/ui-ng": "^2.0.0",
     "@fontsource/archivo": "^5.3.0",
     "rxjs": "^7.8.0",
     "tslib": "^2.8.0"
