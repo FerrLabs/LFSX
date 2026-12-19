@@ -1,4 +1,4 @@
-FROM --platform=$BUILDPLATFORM docker.io/library/node:26-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e AS dashboard
+FROM --platform=$BUILDPLATFORM docker.io/library/node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS dashboard
 
 WORKDIR /src
 
@@ -14,7 +14,7 @@ COPY app ./app
 ARG LFSX_TELEMETRY_URL=""
 RUN pnpm --filter @lfsx/app build --define LFSX_TELEMETRY_URL="'${LFSX_TELEMETRY_URL}'"
 
-FROM --platform=$BUILDPLATFORM docker.io/library/rust:1.100-bookworm@sha256:e8e9a26557403bec5a37ba8b0c3f57ec0992f984ade7dee820071ab418a86b85 AS builder
+FROM --platform=$BUILDPLATFORM docker.io/library/rust:1.100-bookworm@sha256:06c6f058ead65e977c85a8efe6896e543d0785db44c185831733b58ec74084cd AS builder
 
 ARG TARGETARCH
 
