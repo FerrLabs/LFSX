@@ -253,7 +253,7 @@ importers:
         version: 3.2.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(@angular/router@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(rxjs@7.8.2))(@standard-schema/spec@1.1.0)(front-matter@4.0.2)(rxjs@7.8.2)
       '@analogjs/router':
         specifier: ^3.0.0
-        version: 3.2.1(4ae8c3adbfffd3d1816bdc8fdbf18c68)
+        version: 3.2.1(a1cad310a51d501d9cb43606d0933516)
       '@angular/common':
         specifier: ^22.0.0
         version: 22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2)
@@ -317,7 +317,7 @@ importers:
     devDependencies:
       '@analogjs/platform':
         specifier: ^3.0.0
-        version: 3.2.1(@angular/build@22.3.2(7f3e57265452ce1a7355e50c8e1c3c25))(marked-gfm-heading-id@4.1.5(marked@18.4.4))(marked-highlight@2.2.4(marked@18.4.4))(marked-mangle@1.1.14(marked@18.4.4))(marked@18.4.4)(nitro@3.0.261103-rc)(prismjs@1.30.0)(vite@8.4.2(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2))
+        version: 3.2.1(@angular/build@22.3.2(7f3e57265452ce1a7355e50c8e1c3c25))(marked-gfm-heading-id@4.1.5(marked@18.4.4))(marked-highlight@2.2.4(marked@18.4.4))(marked-mangle@1.1.14(marked@18.4.4))(marked@18.4.4)(nitro@3.0.26122300)(prismjs@1.30.0)(vite@8.4.2(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2))
       '@analogjs/vite-plugin-angular':
         specifier: ^3.0.0
         version: 3.2.1(@angular/build@22.3.2(7f3e57265452ce1a7355e50c8e1c3c25))(vite@8.4.2(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2))
@@ -332,7 +332,7 @@ importers:
         version: 4.3.5(vite@8.4.2(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2))
       nitro:
         specifier: ^3.0.261103-rc
-        version: 3.0.261103-rc
+        version: 3.0.26122300
       ofetch:
         specifier: ^1.5.1
         version: 1.5.1
@@ -2383,8 +2383,8 @@ packages:
     resolution: {integrity: sha512-oJFNDJg3kTPwAD1cNn2+WmUq4wFoo09npc3Ydf1D7ED4smRiWrsKnaLxykrTWgyGEcusc87P5dxlAleol9kpkg==}
     engines: {node: '>=20.19.0'}
 
-  env-runner@0.3.11:
-    resolution: {integrity: sha512-jKG29hxqGrL9ktunIwmt9aHbP3n995DGUY1KyXS7iGYFoD/yDdpc2CjJt6remFI3x2H1JOmBBMo0KXxjEQ2G6g==}
+  env-runner@0.3.15:
+    resolution: {integrity: sha512-5BDKWx8imeh01y6xqKfuXKoWY3/gtXCYUPIi7RwTd/p0euaLoY3xICjQWKxmMd3nvledRvKKjFxT9HbYvmgSnQ==}
     hasBin: true
 
   environment@1.1.0:
@@ -2496,8 +2496,8 @@ packages:
   graceful-fs@4.2.11:
     resolution: {integrity: sha512-RbJ5/jmFcNNCcDV5o9eTnBLJ/HszWV0P73bc+Ff4nS/rJj+YaS6IGyiOL0VoBYX+l1Wrl3k63h/KrH+nhJ0XvQ==}
 
-  h3@2.0.8:
-    resolution: {integrity: sha512-ENuKlF9kC6E6PrvY1PUyE0qkrnnPTIt2/v48uyEEfTVfgoiqBCE0uwwf++2XrWwT1gxjQBDLQ8PAsmZVniKvTw==}
+  h3@2.1.2:
+    resolution: {integrity: sha512-dg3f8qE/v9U5KORmzTo8uTpp9HdjnQkEfRrEow0V5t4gxzrLJEA1jR2A+XP4CwaVrVsYN36d02JaS/gezHttTA==}
     engines: {node: '>=20.19.0'}
     hasBin: true
     peerDependencies:
@@ -2790,8 +2790,8 @@ packages:
     cpu: [x64, arm64]
     os: [win32]
 
-  nitro@3.0.261103-rc:
-    resolution: {integrity: sha512-tLD7r5fWCtwnQEE4ZkckLUnx1wkWDaLY48dD+BCJtcQ+srSWAUpxJEK3YfTsgN3v+e4UgBYRzuR7zV7Sqns/zA==}
+  nitro@3.0.26122300:
+    resolution: {integrity: sha512-VSoemesx9g+tH+/HjroMywLaBc8XEBoQf3GKKf4r/ihlxM2OfBnIhVXl9Yj3LpTj2qvgufd3DLDB/OOEJ2oavQ==}
     engines: {node: '>=22.22.0'}
     hasBin: true
 
@@ -2832,8 +2832,8 @@ packages:
     resolution: {integrity: sha512-5vvB5+W7ePv+p3uqxi+RcW1XAzLW0/hxt3/4X4Lc4qHudzOhmBiBwOY6DRob4WnanAEGvNcLjF+KNOufrUoEQw==}
     engines: {node: '>=12.20.0'}
 
-  ocache@0.3.2:
-    resolution: {integrity: sha512-wu82jmgyoORtWMBZy6PvyJ8dBhtaOOhCwfRnSKBRbnSLht/RqNUs5WUzOxw5/IikJLMC9e+s1ReReZm4XbrNoQ==}
+  ocache@0.3.3:
+    resolution: {integrity: sha512-FvttiASZtEWuRBKMcue1N1bOPzgBmlZ3Y1ZWgqKg+gEyYuiRQQe4Sf81G86dXCp+wNHFd9iVeWvhZn4iv8McOw==}
 
   ofetch@1.5.1:
     resolution: {integrity: sha512-2W4oUZlVaqAPAil6FUg/difl6YhqhUR7x2eZY4bQCko22UXg3hptq9KLQdqFClV+Wu85UX7hNtdGTngi/1BxcA==}
@@ -3200,6 +3200,11 @@ packages:
   sprintf-js@1.0.3:
     resolution: {integrity: sha512-D9cPgkvLlV3t3IzL0D0YLvGA9Ahk4PcvVwUbN0dSGr1aP0Nrt4AEnTUbuGvquEC0mA64Gqt1fzirlRs5ibXx8g==}
 
+  srvx@1.0.11:
+    resolution: {integrity: sha512-EiQ9BorpHby+cp3qjYhQ/zIV4TYW7MrFqj20c64nkpScOpSC5Vx66kvmonm61q4oWm3dlk94KpWFntbo9sLVmg==}
+    engines: {node: '>=20.16.0'}
+    hasBin: true
+
   srvx@1.0.8:
     resolution: {integrity: sha512-ngFS/J6St4PJfHRHGjr78xkPPtbyXtdMOLNE4x/XZunEK3OhV7aGUWMHf9WTUEy6wm1U0W4okkd82ZFFWRVQTw==}
     engines: {node: '>=20.16.0'}
@@ -3504,7 +3509,7 @@ snapshots:
       '@angular/router': 22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(rxjs@7.8.2)
       '@standard-schema/spec': 1.1.0
 
-  '@analogjs/platform@3.2.1(@angular/build@22.3.2(7f3e57265452ce1a7355e50c8e1c3c25))(marked-gfm-heading-id@4.1.5(marked@18.4.4))(marked-highlight@2.2.4(marked@18.4.4))(marked-mangle@1.1.14(marked@18.4.4))(marked@18.4.4)(nitro@3.0.261103-rc)(prismjs@1.30.0)(vite@8.4.2(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2))':
+  '@analogjs/platform@3.2.1(@angular/build@22.3.2(7f3e57265452ce1a7355e50c8e1c3c25))(marked-gfm-heading-id@4.1.5(marked@18.4.4))(marked-highlight@2.2.4(marked@18.4.4))(marked-mangle@1.1.14(marked@18.4.4))(marked@18.4.4)(nitro@3.0.26122300)(prismjs@1.30.0)(vite@8.4.2(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2))':
     dependencies:
       '@analogjs/vite-plugin-angular': 3.2.1(@angular/build@22.3.2(7f3e57265452ce1a7355e50c8e1c3c25))(vite@8.4.2(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2))
       es-toolkit: 1.53.2
@@ -3523,12 +3528,12 @@ snapshots:
       xmlbuilder2: 4.0.3
     optionalDependencies:
       marked-highlight: 2.2.4(marked@18.4.4)
-      nitro: 3.0.261103-rc
+      nitro: 3.0.26122300
       prismjs: 1.30.0
     transitivePeerDependencies:
       - '@angular/build'
 
-  '@analogjs/router@3.2.1(4ae8c3adbfffd3d1816bdc8fdbf18c68)':
+  '@analogjs/router@3.2.1(a1cad310a51d501d9cb43606d0933516)':
     dependencies:
       '@angular/core': 22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)
       '@standard-schema/spec': 1.1.0
@@ -3540,7 +3545,7 @@ snapshots:
       '@analogjs/content': 3.2.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(@angular/router@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(rxjs@7.8.2))(@standard-schema/spec@1.1.0)(front-matter@4.0.2)(rxjs@7.8.2)
       '@angular/platform-server': 22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/compiler@22.3.4)(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(rxjs@7.8.2)
       '@angular/router': 22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(rxjs@7.8.2)
-      h3: 2.0.8(crossws@0.4.17(srvx@1.0.8))(ocache@0.3.2)
+      h3: 2.1.2(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)
 
   '@analogjs/vite-plugin-angular@3.2.1(@angular/build@22.3.2(7f3e57265452ce1a7355e50c8e1c3c25))(vite@8.4.2(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2))':
     dependencies:
@@ -4959,9 +4964,9 @@ snapshots:
 
   core-util-is@1.0.3: {}
 
-  crossws@0.4.17(srvx@1.0.8):
+  crossws@0.4.17(srvx@1.0.11):
     optionalDependencies:
-      srvx: 1.0.8
+      srvx: 1.0.11
 
   css-select@7.0.0:
     dependencies:
@@ -5026,10 +5031,10 @@ snapshots:
 
   entities@9.0.0: {}
 
-  env-runner@0.3.11:
+  env-runner@0.3.15:
     dependencies:
-      crossws: 0.4.17(srvx@1.0.8)
-      srvx: 1.0.8
+      crossws: 0.4.17(srvx@1.0.11)
+      srvx: 1.0.11
 
   environment@1.1.0: {}
 
@@ -5137,13 +5142,13 @@ snapshots:
 
   graceful-fs@4.2.11: {}
 
-  h3@2.0.8(crossws@0.4.17(srvx@1.0.8))(ocache@0.3.2):
+  h3@2.1.2(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3):
     dependencies:
       rou3: 1.0.0
-      srvx: 1.0.8
+      srvx: 1.0.11
     optionalDependencies:
-      crossws: 0.4.17(srvx@1.0.8)
-      ocache: 0.3.2
+      crossws: 0.4.17(srvx@1.0.11)
+      ocache: 0.3.3
 
   has-flag@3.0.0: {}
 
@@ -5394,14 +5399,14 @@ snapshots:
   napi-windows-process-start-time@0.1.0:
     optional: true
 
-  nitro@3.0.261103-rc:
+  nitro@3.0.26122300:
     dependencies:
-      crossws: 0.4.17(srvx@1.0.8)
-      env-runner: 0.3.11
-      h3: 2.0.8(crossws@0.4.17(srvx@1.0.8))(ocache@0.3.2)
-      ocache: 0.3.2
+      crossws: 0.4.17(srvx@1.0.11)
+      env-runner: 0.3.15
+      h3: 2.1.2(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)
+      ocache: 0.3.3
       rou3: 1.0.0
-      srvx: 1.0.8
+      srvx: 1.0.11
 
   node-addon-api@6.1.0:
     optional: true
@@ -5440,7 +5445,7 @@ snapshots:
 
   obug@3.0.0: {}
 
-  ocache@0.3.2: {}
+  ocache@0.3.3: {}
 
   ofetch@1.5.1:
     dependencies:
@@ -5847,6 +5852,8 @@ snapshots:
       through2: 2.0.5
 
   sprintf-js@1.0.3: {}
+
+  srvx@1.0.11: {}
 
   srvx@1.0.8: {}
 
