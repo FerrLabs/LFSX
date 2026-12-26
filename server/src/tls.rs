@@ -13,6 +13,7 @@ pub fn install_crypto_provider() {
     ONCE.call_once(|| {
         // An error here means something already installed one, which is an
         // embedder's decision to make and not ours to override.
+        #[allow(deprecated)]
         let _ = rustls::crypto::ring::default_provider().install_default();
     });
 }

@@ -20,6 +20,7 @@ impl Server {
         // connection, and reqwest is built without one so the choice is this
         // project's: ring, as 0.12 used, rather than the aws-lc that 0.13 made
         // the default. It sits next to the client it is for.
+        #[allow(deprecated)]
         let _ = rustls::crypto::ring::default_provider().install_default();
 
         let token = token.filter(|token| !token.is_empty());
