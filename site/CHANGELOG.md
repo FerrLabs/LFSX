@@ -4,6 +4,12 @@ All notable changes to `site` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [2026.12.24] - 2026-12-26
+
+### Features
+
+- feat(site): show the language switch and the GitHub link as icons (#1016)
+
 ## [2026.12.23] - 2026-12-12
 
 ### Bug Fixes
