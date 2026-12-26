@@ -4,6 +4,12 @@ All notable changes to `site` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [2026.12.25] - 2026-12-26
+
+### Bug Fixes
+
+- fix(deps): update ferrlabs npm packages (#1004)
+
 ## [2026.12.24] - 2026-12-26
 
 ### Features
