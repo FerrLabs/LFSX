@@ -89,9 +89,7 @@ export class SiteHeaderComponent {
     },
   ]);
 
-  protected readonly languageLabel = this.isFrench
-    ? 'Langue : Français'
-    : 'Language: English';
+  protected readonly languageLabel = $localize`:@@nav.language:Language: English`;
 
   protected readonly languagesOpen = signal(false);
 
@@ -108,6 +106,7 @@ export class SiteHeaderComponent {
   }
 
   protected onDocumentClick(event: Event): void {
+    if (!this.languagesOpen()) return;
     const picker = this.host.nativeElement.querySelector('.header__lang');
     if (event.target instanceof Node && !picker?.contains(event.target)) {
       this.languagesOpen.set(false);
