@@ -215,11 +215,11 @@ importers:
         specifier: ^0.6.5
         version: 0.6.5(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))
       '@ferrlabs/ui-foundation':
-        specifier: ^5.18.0
-        version: 5.18.0(tailwindcss@4.3.5)
+        specifier: ^5.20.0
+        version: 5.20.0(tailwindcss@4.3.5)
       '@ferrlabs/ui-ng':
-        specifier: ^2.1.2
-        version: 2.1.2(4c92c534e3c767ad821ffb112a86e6cb)
+        specifier: ^2.4.0
+        version: 2.4.0(942e2dc314b770d93897c9e80a271447)
       '@fontsource/archivo':
         specifier: ^5.3.0
         version: 5.3.1
@@ -240,8 +240,8 @@ importers:
         specifier: ^22.0.0
         version: 22.3.4(@angular/compiler@22.3.4)(typescript@6.0.3)
       '@ferrlabs/archtest':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.1
+        version: 0.1.1
       typescript:
         specifier: ~6.0.0
         version: 6.0.3
@@ -282,11 +282,11 @@ importers:
         specifier: ^0.6.5
         version: 0.6.5(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))
       '@ferrlabs/ui-foundation':
-        specifier: ^5.18.0
-        version: 5.18.0(tailwindcss@4.3.5)
+        specifier: ^5.20.0
+        version: 5.20.0(tailwindcss@4.3.5)
       '@ferrlabs/ui-ng':
-        specifier: ^2.1.2
-        version: 2.1.2(4c92c534e3c767ad821ffb112a86e6cb)
+        specifier: ^2.4.0
+        version: 2.4.0(942e2dc314b770d93897c9e80a271447)
       '@fontsource/archivo':
         specifier: ^5.3.0
         version: 5.3.1
@@ -863,8 +863,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@ferrlabs/archtest@0.1.0':
-    resolution: {integrity: sha512-L2aPqL4+TuWbUsL4MM88NxRkvsBEdqePG9L0Hl1EFiENZKOWbJY+kbqcnJ7ouZ6+1hq76cFfn71hZmT9qMQRKA==}
+  '@ferrlabs/archtest@0.1.1':
+    resolution: {integrity: sha512-fCBhmOY/uqM0FWyv2W2fe6ZjTtozbITSuGBQtrbX6fOOaNyQxbjVTgJ1ueJdX0qKXUcJWmxkzaUY7ZOvX00NRA==}
     engines: {node: '>=22.12.0'}
 
   '@ferrlabs/telemetry@0.6.5':
@@ -875,20 +875,20 @@ packages:
       '@angular/core':
         optional: true
 
-  '@ferrlabs/ui-foundation@5.18.0':
-    resolution: {integrity: sha512-8nodfTlERrr3ugEJmpbzVkFHg5xAUWDBCi9OR6uQza6H7ByWom/MbZn6HS4S7EQTYPOmMqQ0OWbFEE5EBLb4lg==}
+  '@ferrlabs/ui-foundation@5.20.0':
+    resolution: {integrity: sha512-p6UPLoTZbPkVpOx19qwWFgBDa8HSrgcfltu9noGUAdOSPUMvVOlHDnQmh3d1QM/PiTj3y/TdnoW7QexRThdGmA==}
     peerDependencies:
       tailwindcss: ^4.0.0
 
-  '@ferrlabs/ui-ng@2.1.2':
-    resolution: {integrity: sha512-GXyNcMZW59/G1v0IKO63ul5UNoAVfUY/JlD/DoTbqbxNzNqo3P9UQ7AwIPwmuqHyWkD9jFUhidV68MTQQcQ73g==}
+  '@ferrlabs/ui-ng@2.4.0':
+    resolution: {integrity: sha512-KtzQAb+NyycVM/tZF+cLIVLqX+AiYsQBJ6AuySrAmTtVJK9nsqu02vqaCz+GQvMgja6RnulIXb1eV65W3B/2vA==}
     peerDependencies:
       '@angular/cdk': ^22.0.0
       '@angular/common': ^22.0.0
       '@angular/core': ^22.0.0
       '@angular/forms': ^22.0.0
       '@angular/platform-browser': ^22.0.0
-      '@ferrlabs/ui-foundation': ^5.18.0
+      '@ferrlabs/ui-foundation': ^5.20.0
       marked: ^18.0.0
       marked-highlight: ^2.2.0
       prismjs: ^1.29.0
@@ -4090,10 +4090,10 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@ferrlabs/archtest@0.1.0':
+  '@ferrlabs/archtest@0.1.1':
     dependencies:
       archunit: 2.6.0
-      typescript: 5.9.3
+      typescript: 6.0.3
       zod: 4.6.7
 
   '@ferrlabs/telemetry@0.6.5(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))':
@@ -4102,14 +4102,14 @@ snapshots:
     optionalDependencies:
       '@angular/core': 22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)
 
-  '@ferrlabs/ui-foundation@5.18.0(tailwindcss@4.3.5)':
+  '@ferrlabs/ui-foundation@5.20.0(tailwindcss@4.3.5)':
     dependencies:
       '@fontsource/dm-mono': 5.3.0
       '@fontsource/fraunces': 5.3.0
       '@fontsource/geist-sans': 5.3.0
       tailwindcss: 4.3.5
 
-  '@ferrlabs/ui-ng@2.1.2(4c92c534e3c767ad821ffb112a86e6cb)':
+  '@ferrlabs/ui-ng@2.4.0(942e2dc314b770d93897c9e80a271447)':
     dependencies:
       '@angular/cdk': 22.1.7(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/forms@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(rxjs@7.8.2)
       '@angular/common': 22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2)
@@ -4118,7 +4118,7 @@ snapshots:
       '@angular/platform-browser': 22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))
       tslib: 2.9.1
     optionalDependencies:
-      '@ferrlabs/ui-foundation': 5.18.0(tailwindcss@4.3.5)
+      '@ferrlabs/ui-foundation': 5.20.0(tailwindcss@4.3.5)
       marked: 18.4.4
       marked-highlight: 2.2.4(marked@18.4.4)
       prismjs: 1.30.0
