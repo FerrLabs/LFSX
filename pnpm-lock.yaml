@@ -221,8 +221,8 @@ importers:
         specifier: ^2.5.0
         version: 2.5.0(942e2dc314b770d93897c9e80a271447)
       '@fontsource/archivo':
-        specifier: ^5.3.0
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.1
       rxjs:
         specifier: ^7.8.0
         version: 7.8.2
@@ -288,8 +288,8 @@ importers:
         specifier: ^2.5.0
         version: 2.5.0(942e2dc314b770d93897c9e80a271447)
       '@fontsource/archivo':
-        specifier: ^5.3.0
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.1
       front-matter:
         specifier: ^4.0.2
         version: 4.0.2
@@ -902,8 +902,8 @@ packages:
       prismjs:
         optional: true
 
-  '@fontsource/archivo@5.3.1':
-    resolution: {integrity: sha512-SLs+3vQMMo7NFsXwt+gP+ufJnpuCQHRetBGzPqMyIalxUIkb9s2R6KZXIv8SwON8ujPYT4qBAPh3SO8wKm0ffw==}
+  '@fontsource/archivo@6.0.1':
+    resolution: {integrity: sha512-M9Qwyxxm6uIOa6KEyoBc//WXbjFCpbagTEfuR0693RCtyUji16eS1s7Pe/BDQW+lo9glTUIjtP97hUbQlrd0KA==}
 
   '@fontsource/dm-mono@5.3.0':
     resolution: {integrity: sha512-OINjI8C1S/wpchhQxl7njZdMn4+hnDCpQ4YtvvOpKNARo+0J8O1x1IcrChxNjHOhfVv1by8C/FQoy3hXK+C1Ug==}
@@ -4106,7 +4106,7 @@ snapshots:
       marked-highlight: 2.2.4(marked@18.4.4)
       prismjs: 1.30.0
 
-  '@fontsource/archivo@5.3.1': {}
+  '@fontsource/archivo@6.0.1': {}
 
   '@fontsource/dm-mono@5.3.0': {}
 
