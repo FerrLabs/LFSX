@@ -240,8 +240,8 @@ importers:
         specifier: ^22.0.0
         version: 22.3.4(@angular/compiler@22.3.4)(typescript@6.0.3)
       '@ferrlabs/archtest':
-        specifier: ^0.1.1
-        version: 0.1.1
+        specifier: ^0.1.2
+        version: 0.1.2
       typescript:
         specifier: ~6.0.0
         version: 6.0.3
@@ -863,8 +863,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@ferrlabs/archtest@0.1.1':
-    resolution: {integrity: sha512-fCBhmOY/uqM0FWyv2W2fe6ZjTtozbITSuGBQtrbX6fOOaNyQxbjVTgJ1ueJdX0qKXUcJWmxkzaUY7ZOvX00NRA==}
+  '@ferrlabs/archtest@0.1.2':
+    resolution: {integrity: sha512-8a2i+sHCgHXd7qbDeVqtrz20ajmdQdY9NYV2ChDbAgPzdand/ZqIZnQ9v5B5msl+iPQdAj8/jueGaq+OtCnrpA==}
     engines: {node: '>=22.12.0'}
 
   '@ferrlabs/telemetry@0.6.5':
@@ -4073,7 +4073,7 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@ferrlabs/archtest@0.1.1':
+  '@ferrlabs/archtest@0.1.2':
     dependencies:
       archunit: 2.6.0
       typescript: 6.0.3
