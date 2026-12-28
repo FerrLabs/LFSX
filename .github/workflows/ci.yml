@@ -137,7 +137,7 @@ jobs:
 
   kani:
     name: Kani
-    uses: FerrLabs/.github/.github/workflows/reusable-kani.yml@980ec377d9c8e859704bb6a6e3c7b43cac0b2287 # main
+    uses: FerrLabs/.github/.github/workflows/reusable-kani.yml@6a308b4cb0d862cbc8387512aed7fa582cc65871 # main
 
   bucket:
     # The stub the unit tests drive agrees with whatever it is sent, so it
@@ -587,21 +587,21 @@ jobs:
     if: github.event_name == 'pull_request'
     permissions:
       pull-requests: read
-    uses: FerrLabs/.github/.github/workflows/reusable-pr-title.yml@980ec377d9c8e859704bb6a6e3c7b43cac0b2287 # main
+    uses: FerrLabs/.github/.github/workflows/reusable-pr-title.yml@6a308b4cb0d862cbc8387512aed7fa582cc65871 # main
 
   security:
     name: Secrets + CVE
     permissions:
       contents: read
       security-events: write
-    uses: FerrLabs/.github/.github/workflows/reusable-security-scan.yml@980ec377d9c8e859704bb6a6e3c7b43cac0b2287 # main
+    uses: FerrLabs/.github/.github/workflows/reusable-security-scan.yml@6a308b4cb0d862cbc8387512aed7fa582cc65871 # main
 
   all-passed:
     name: All passed
     if: always()
     needs: [site, dashboard, rust, kani, bucket, bucket-garage, bucket-azure, bucket-gcs, e2e, helm, title, security]
     permissions: {}
-    uses: FerrLabs/.github/.github/workflows/reusable-all-passed.yml@980ec377d9c8e859704bb6a6e3c7b43cac0b2287 # main
+    uses: FerrLabs/.github/.github/workflows/reusable-all-passed.yml@6a308b4cb0d862cbc8387512aed7fa582cc65871 # main
     with:
       needs: ${{ toJSON(needs) }}
       allow-skipped: ${{ github.event_name != 'pull_request' && 'title' || '' }}
