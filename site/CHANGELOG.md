@@ -4,6 +4,12 @@ All notable changes to `site` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [2026.12.27] - 2026-12-28
+
+### Bug Fixes
+
+- fix(deps): update dependency @fontsource/archivo to v6 (#1024)
+
 ## [2026.12.26] - 2026-12-28
 
 ### Bug Fixes
