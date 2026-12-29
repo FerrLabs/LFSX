@@ -1,14 +1,14 @@
 import { ChangeDetectionStrategy, Component, LOCALE_ID, inject } from '@angular/core';
+import { ButtonComponent } from '@ferrlabs/ui-ng';
 import { localizePath } from '../i18n/localize-path';
-import { CodeBlockComponent } from './code-block.component';
-import { ForgeMatrixComponent } from './forge-matrix.component';
-import { InstallTabsComponent } from './install-tabs.component';
-import { StorageCardsComponent } from './storage-cards.component';
+import { QuickStartComponent } from './quick-start.component';
 
-interface Comparison {
+interface Figure {
   readonly key: string;
-  readonly metered: string;
-  readonly owned: string;
+  readonly value: string;
+  readonly caption: string;
+  readonly source: string;
+  readonly href: string;
 }
 
 interface Question {
@@ -20,79 +20,60 @@ interface Question {
 @Component({
   selector: 'flr-landing',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CodeBlockComponent, ForgeMatrixComponent, InstallTabsComponent, StorageCardsComponent],
+  imports: [ButtonComponent, QuickStartComponent],
   templateUrl: './landing.component.html',
   styleUrl: './landing.component.css',
 })
 export class LandingComponent {
   private readonly locale = inject(LOCALE_ID);
 
-  protected readonly homeHref = localizePath('/', this.locale);
+  protected readonly startHref = localizePath('/#quickstart', this.locale);
   protected readonly quickstartHref = localizePath('/docs/quickstart', this.locale);
-  protected readonly configurationHref = localizePath('/docs/configuration', this.locale);
+  protected readonly clientsHref = localizePath('/docs/clients', this.locale);
+  protected readonly authenticationHref = localizePath('/docs/authentication', this.locale);
+  protected readonly storageHref = localizePath('/docs/storage-layout', this.locale);
 
-  protected readonly heroCommand = 'docker run -p 8080:8080 ghcr.io/ferrlabs/lfsx:latest';
-
-  protected readonly lfsconfig = [
-    '# .lfsconfig',
-    '[lfs]',
-    '\turl = https://lfs.example.com/my-org/my-project',
-  ].join('\n');
-
-  protected readonly gitUsage = [
-    'git lfs install',
-    'git lfs track "*.psd"',
-    'git add .gitattributes assets/hero.psd',
-    'git commit -m "add hero artwork"',
-    'git push',
-  ].join('\n');
-
-  protected readonly doctor = [
-    'npm install -g @ferrlabs/lfsx',
-    'lfsx --url https://lfs.example.com \\',
-    '  doctor --repo my-org/my-project',
-  ].join('\n');
-
-  protected readonly ciSnippet = [
-    '- run: |',
-    '    printf \'protocol=https\\nhost=lfs.example.com\\nusername=git\\npassword=%s\\n\' "${{ secrets.GITHUB_TOKEN }}" \\',
-    '      | git credential approve',
-    '    git lfs pull',
-  ].join('\n');
-
-  protected readonly comparisons: readonly Comparison[] = [
+  protected readonly figures: readonly Figure[] = [
     {
-      key: 'meter',
-      metered: $localize`:@@landing.compare.meter.metered:Storage and bandwidth metered, billed in packs`,
-      owned: $localize`:@@landing.compare.meter.owned:A disk you already own, with no meter on it`,
+      key: 'memory',
+      value: $localize`:@@landing.proof.memory.value:7 MiB`,
+      caption: $localize`:@@landing.proof.memory.caption:of resident memory at rest, and at most 1 MiB more while a 1 GiB object moves through`,
+      source: $localize`:@@landing.proof.memory.source:How it was measured`,
+      href: localizePath('/docs/performance', this.locale),
     },
     {
-      key: 'vendor',
-      metered: $localize`:@@landing.compare.vendor.metered:Objects sit with the same vendor as the repository`,
-      owned: $localize`:@@landing.compare.vendor.owned:The repository is unchanged, and only the transfer is redirected`,
+      key: 'image',
+      value: $localize`:@@landing.proof.image.value:4.5 MB`,
+      caption: $localize`:@@landing.proof.image.caption:for the published image, compressed: one static binary, no database`,
+      source: $localize`:@@landing.proof.image.source:Why it is built this way`,
+      href: localizePath('/docs/why', this.locale),
     },
     {
-      key: 'access',
-      metered: $localize`:@@landing.compare.access.metered:Access control is the forge's, and so is the bill`,
-      owned: $localize`:@@landing.compare.access.owned:Still the forge's permissions, asked live, with no second user list`,
+      key: 'compression',
+      value: $localize`:@@landing.proof.compression.value:71%`,
+      caption: $localize`:@@landing.proof.compression.caption:smaller on disk with zstd, measured on two real Unity projects`,
+      source: $localize`:@@landing.proof.compression.source:What compression costs`,
+      href: localizePath('/docs/compression', this.locale),
     },
     {
-      key: 'ci',
-      metered: $localize`:@@landing.compare.ci.metered:A CI job pulling the same pack pays for it every time`,
-      owned: $localize`:@@landing.compare.ci.owned:The same pull is served from your own storage`,
+      key: 'call',
+      value: $localize`:@@landing.proof.call.value:1 call`,
+      caption: $localize`:@@landing.proof.call.caption:to the forge API for a push of two hundred objects`,
+      source: $localize`:@@landing.proof.call.source:How answers are cached`,
+      href: localizePath('/docs/authentication', this.locale),
     },
   ];
 
   protected readonly questions: readonly Question[] = [
     {
+      key: 'migrate',
+      asked: $localize`:@@landing.faq.migrate.asked:Can I move a repository that already uses GitHub or GitLab LFS?`,
+      answered: $localize`:@@landing.faq.migrate.answered:Yes. Fetch every object from the old endpoint with git lfs fetch --all, commit the .lfsconfig, then push them to the new server with git lfs push --all. The quick start has the exact commands, and says what stays behind: tags created before the .lfsconfig commit still resolve to the old endpoint.`,
+    },
+    {
       key: 'plugin',
       asked: $localize`:@@landing.faq.plugin.asked:Do my clients need a plugin?`,
       answered: $localize`:@@landing.faq.plugin.answered:No. Git LFS 3.0.2 and later are exercised on Linux, macOS and Windows, including the copies bundled by Git for Windows, GitHub Desktop, Sourcetree, Rider and Unity.`,
-    },
-    {
-      key: 'proxy',
-      asked: $localize`:@@landing.faq.proxy.asked:Can authentication live in the proxy?`,
-      answered: $localize`:@@landing.faq.proxy.answered:No, and this rules out the approach most people reach for first. Behind an authenticating proxy, git-lfs calls the transfer URLs with no credentials at all and retries in a loop. LFSX never claims a transfer through itself is pre-authenticated, so the client authenticates each one.`,
     },
     {
       key: 'forges',
@@ -100,14 +81,14 @@ export class LandingComponent {
       answered: $localize`:@@landing.faq.forges.answered:GitHub, GitLab, and Gitea together with Forgejo, including Enterprise and self-managed instances through their API URL. GitLab grants inherited from a group count the same as ones set on the project.`,
     },
     {
+      key: 'proxy',
+      asked: $localize`:@@landing.faq.proxy.asked:Can authentication live in the proxy?`,
+      answered: $localize`:@@landing.faq.proxy.answered:No, and this rules out the approach most people reach for first. Behind an authenticating proxy, git-lfs calls the transfer URLs with no credentials at all and retries in a loop. LFSX never claims a transfer through itself is pre-authenticated, so the client authenticates each one.`,
+    },
+    {
       key: 'locks',
       asked: $localize`:@@landing.faq.locks.asked:Does it handle file locks?`,
       answered: $localize`:@@landing.faq.locks.answered:Yes, for the assets that cannot be merged, with force-open reserved for the levels a forge treats as administrative: admin on GitHub and Gitea, Maintainer or Owner on GitLab. In a bucket the server checks at startup that the store really refuses a conditional write, and gives locking up rather than hand the same lock to two people.`,
-    },
-    {
-      key: 'contribute',
-      asked: $localize`:@@landing.faq.contribute.asked:Can I contribute a forge?`,
-      answered: $localize`:@@landing.faq.contribute.answered:Three providers exist, so the shape is settled rather than guessed: one module under server/src/auth/ exposing three functions, plus a config variant and three arms in auth.rs. The caching, the challenge handling and the rejection accounting are shared and provider-blind.`,
     },
   ];
 }

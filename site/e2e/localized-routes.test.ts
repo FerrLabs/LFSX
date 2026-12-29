@@ -9,7 +9,7 @@ const SITE_ORIGINS = [new URL(BASE_URL).origin, 'https://lfsx.dev'];
 const french: Record<string, string> = JSON.parse(
   readFileSync(new URL('../src/i18n/fr.json', import.meta.url), 'utf8'),
 );
-const ENGLISH_H1 = 'Your assets. Your disk.';
+const ENGLISH_H1 = 'Git LFS on a disk you own.';
 const ENGLISH_NOT_FOUND = 'That page is not here';
 
 const docSlugs = readdirSync(new URL('../../docs', import.meta.url))

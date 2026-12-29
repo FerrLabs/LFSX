@@ -1,253 +1,145 @@
-<section class="hero" id="top">
-  <div class="wrap hero__inner">
-    <div class="hero__copy">
-      <h1 class="hero__title" i18n="@@landing.h1">Your assets. Your disk.</h1>
-      <p class="hero__sub" i18n="@@landing.sub">
-        LFSX stores the large binaries of a Git repository, game assets, textures, models and video,
-        so they never touch your host's LFS quota.
-      </p>
-      <flr-code-block class="hero__command" [code]="heroCommand" copyable compact />
-      <div class="hero__actions">
-        <a class="button button--paper" href="#quickstart" i18n="@@landing.cta">Quick start</a>
-        <a class="button button--outline-paper" [href]="quickstartHref" i18n="@@landing.docs"
-          >Read the docs</a
-        >
-      </div>
-    </div>
-
-    <div class="flow" id="how">
-      <h2 class="flow__title" i18n="@@landing.flow.title">Where the bytes go</h2>
-
-      <div class="flow__row">
-        <p class="flow__node flow__node--command" translate="no">git push</p>
-        <p class="flow__link">
-          <span class="flow__caption" i18n="@@landing.flow.commits">commits, branches, tags</span>
-          <span class="flow__line" aria-hidden="true"></span>
-        </p>
-        <p class="flow__node">
-          <strong class="flow__name" i18n="@@landing.flow.forge">Your forge</strong>
-          <span class="flow__sub" i18n="@@landing.flow.unchanged">unchanged</span>
-        </p>
-      </div>
-
-      <div class="flow__row flow__row--lfs">
-        <p class="flow__node flow__node--command" translate="no">git lfs</p>
-        <p class="flow__link">
-          <span class="flow__caption" i18n="@@landing.flow.objects">large objects, streamed</span>
-          <span class="flow__line" aria-hidden="true"></span>
-        </p>
-        <p class="flow__node flow__node--lfsx">
-          <strong class="flow__name" translate="no">LFSX</strong>
-          <span class="flow__sub" i18n="@@landing.flow.binary">one binary</span>
-        </p>
-      </div>
-
-      <div class="flow__facts">
-        <p class="flow__fact">
-          <span class="flow__caption" i18n="@@landing.flow.asks">asks the forge</span>
-          <span class="flow__question" i18n="@@landing.flow.question">What may this token do?</span>
-        </p>
-        <p class="flow__fact">
-          <span class="flow__caption" i18n="@@landing.flow.writes">writes each object once to</span>
-          <span class="flow__question" i18n="@@landing.flow.disk">Your disk or an S3 bucket</span>
-        </p>
-      </div>
-
-      <p class="flow__foot" i18n="@@landing.flow.foot">
-        The repository stays where it is. One committed
-        <code translate="no">.lfsconfig</code> redirects the transfer.
-      </p>
-    </div>
-  </div>
-</section>
-
-<section class="strip">
-  <dl class="wrap strip__inner">
-    <div class="strip__fact">
-      <dt class="strip__figure" i18n="@@landing.strip.size.figure">71%</dt>
-      <dd class="strip__caption" i18n="@@landing.strip.size">
-        smaller on disk with zstd, measured on two real Unity projects
-      </dd>
-    </div>
-    <div class="strip__fact">
-      <dt class="strip__figure" i18n="@@landing.strip.call.figure">1 call</dt>
-      <dd class="strip__caption" i18n="@@landing.strip.call">
-        to the forge API for a push of two hundred objects
-      </dd>
-    </div>
-    <div class="strip__fact">
-      <dt class="strip__figure" i18n="@@landing.strip.accounts.figure">0 accounts</dt>
-      <dd class="strip__caption" i18n="@@landing.strip.accounts">
-        to manage, permissions come live from GitHub, GitLab or Gitea
-      </dd>
-    </div>
-    <div class="strip__fact">
-      <dt class="strip__figure" i18n="@@landing.strip.binary.figure">1 binary</dt>
-      <dd class="strip__caption" i18n="@@landing.strip.binary">
-        in Rust, configured by environment variables, no database
-      </dd>
-    </div>
-  </dl>
-</section>
-
-<section class="section" id="why">
-  <div class="wrap why">
-    <div class="why__statement">
-      <h2 class="section__title" i18n="@@landing.why.title">
-        A 3 GB asset pack cloned by a CI job ten times a month is 30 GB of metered traffic
-      </h2>
-      <p class="section__lead" i18n="@@landing.why.body">
-        GitHub bills LFS storage and bandwidth separately from your plan, and a Unity or Unreal
-        project burns through the free tier in a single push. Self-hosted, the cost becomes a disk
-        you already own.
-      </p>
-    </div>
-
-    <table class="compare">
-      <caption class="compare__caption" i18n="@@landing.compare.title">
-        What actually changes
-      </caption>
-      <thead>
-        <tr>
-          <th class="compare__head" scope="col" translate="no">GitHub / GitLab LFS</th>
-          <th class="compare__head compare__head--ours" scope="col" translate="no">LFSX</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (row of comparisons; track row.key) {
-          <tr>
-            <td class="compare__cell">{{ row.metered }}</td>
-            <td class="compare__cell compare__cell--ours">{{ row.owned }}</td>
-          </tr>
-        }
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section class="section section--tint" id="quickstart">
+<section class="hero">
   <div class="wrap">
-    <header class="section__head">
-      <h2 class="section__title" i18n="@@landing.quickstart.heading">Running in four steps</h2>
+    <h1 class="hero__title" i18n="@@landing.h1">Git LFS on a disk you own.</h1>
+
+    <div class="hero__row">
+      <p class="hero__sub" i18n="@@landing.sub">
+        LFSX is a self-hosted Git LFS server. Your repository stays on GitHub, GitLab or Gitea, and
+        one committed file sends its large files to your server, so they never touch your host's
+        LFS quota.
+      </p>
+      <div class="hero__actions">
+        <flr-button size="lg" [href]="startHref" i18n="@@landing.cta">Start in four steps</flr-button>
+        <a class="link" [href]="quickstartHref" i18n="@@landing.docs">Read the docs</a>
+      </div>
+    </div>
+
+    <figure class="shot">
+      <picture>
+        <source
+          media="(max-width: 40rem)"
+          srcset="
+            /screenshots/dashboard-overview-mobile-390w.png 390w,
+            /screenshots/dashboard-overview-mobile-780w.png 780w
+          "
+          sizes="100vw"
+          width="780"
+          height="1280"
+        />
+        <img
+          class="shot__image"
+          src="/screenshots/dashboard-overview-1280w.png"
+          srcset="
+            /screenshots/dashboard-overview-1280w.png 1280w,
+            /screenshots/dashboard-overview-2560w.png 2560w
+          "
+          sizes="(max-width: 77.5rem) 100vw, 1160px"
+          width="2560"
+          height="1600"
+          fetchpriority="high"
+          decoding="async"
+          i18n-alt="@@landing.shot.alt"
+          alt="The LFSX dashboard overview: 363.4 MiB stored on local disk in 39 objects, a chart of uploads by object size, and counters for uploads, downloads, requests and server errors."
+        />
+      </picture>
+      <figcaption class="shot__caption" i18n="@@landing.shot.caption">
+        The built-in dashboard of a local test server, after pushing 39 demo files through it. The
+        dashboard is optional and off by default.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <header class="head" id="why">
+      <h2 class="title" i18n="@@landing.how.title">Your repository stays where it is</h2>
+      <p class="lead" i18n="@@landing.how.lead">
+        GitHub bills LFS storage and bandwidth separately from your plan, and a Unity or Unreal
+        project burns through the free tier in a single push. LFSX redirects only the LFS transfer,
+        so the cost becomes a disk you already own.
+      </p>
     </header>
 
-    <div class="steps">
-      <article class="step step--wide" id="deploy">
-        <header class="step__head">
-          <span class="step__number" aria-hidden="true">01</span>
-          <h3 class="step__title" i18n="@@landing.quickstart.run.title">Run it</h3>
-          <p class="step__summary" i18n="@@landing.quickstart.run.body">
-            A container, a Helm chart, a statically linked binary, or a cargo install.
-          </p>
-        </header>
-        <flr-install-tabs />
+    <div class="facts">
+      <article class="fact">
+        <h3 class="fact__title" i18n="@@landing.how.file.title">One committed file</h3>
+        <p class="fact__body" i18n="@@landing.how.file.body">
+          A <code translate="no">.lfsconfig</code> at the root of the repository points every clone
+          at your server. Nothing else changes for the people who push and pull, and no client needs
+          a plugin.
+        </p>
+        <a class="link" [href]="clientsHref" i18n="@@landing.how.file.link">Clients that are tested</a>
       </article>
 
-      <div class="steps__row">
-        <article class="step">
-          <header class="step__head">
-            <span class="step__number" aria-hidden="true">02</span>
-            <h3 class="step__title" i18n="@@landing.quickstart.point.title">
-              Point a repository at it
-            </h3>
-          </header>
-          <flr-code-block [code]="lfsconfig" />
-          <p class="step__body" i18n="@@landing.quickstart.point.body">
-            The last two path segments are the organisation and the project, and together they
-            scope the storage. Two repositories sharing a URL share their objects.
-          </p>
-        </article>
+      <article class="fact" id="auth">
+        <h3 class="fact__title" i18n="@@landing.how.access.title">The forge still decides access</h3>
+        <p class="fact__body" i18n="@@landing.how.access.body">
+          A client presents the token it would use to clone over HTTPS, and LFSX asks GitHub,
+          GitLab, Gitea or Forgejo what that token may do. There are no accounts to manage, and
+          revoking someone on the forge revokes them here.
+        </p>
+        <a class="link" [href]="authenticationHref" i18n="@@landing.how.access.link"
+          >How access is decided</a
+        >
+      </article>
 
-        <article class="step">
-          <header class="step__head">
-            <span class="step__number" aria-hidden="true">03</span>
-            <h3 class="step__title" i18n="@@landing.quickstart.use.title">
-              Then use Git LFS as usual
-            </h3>
-          </header>
-          <flr-code-block [code]="gitUsage" />
-          <p class="step__body step__body--strong" i18n="@@landing.quickstart.use.note">
-            Run git lfs install before cloning. Without it, files arrive as 130-byte pointer stubs,
-            and the tools that read them, Unity, Unreal and image editors, fail in confusing ways.
-          </p>
-        </article>
-
-        <article class="step">
-          <header class="step__head">
-            <span class="step__number" aria-hidden="true">04</span>
-            <h3 class="step__title" i18n="@@landing.quickstart.verify.title">Verify it works</h3>
-          </header>
-          <flr-code-block [code]="doctor" />
-          <p class="step__body" i18n="@@landing.quickstart.verify.body">
-            The doctor checks the server is up, its storage is writable, your token is accepted, and
-            that the URL it advertises for transfers is the one you reached it on, which is the
-            mismatch that lets negotiation succeed while every transfer fails.
-          </p>
-        </article>
-      </div>
+      <article class="fact" id="storage">
+        <h3 class="fact__title" i18n="@@landing.how.store.title">Each object is written once</h3>
+        <p class="fact__body" i18n="@@landing.how.store.body">
+          Objects are stored by digest on your filesystem, or in an S3-compatible bucket, Azure Blob
+          Storage or Google Cloud Storage. Every upload is checked against its SHA-256 before it is
+          accepted.
+        </p>
+        <a class="link" [href]="storageHref" i18n="@@landing.how.store.link">Where the bytes live</a>
+      </article>
     </div>
   </div>
 </section>
 
-<section class="auth" id="auth">
-  <div class="wrap auth__inner">
-    <div class="auth__text">
-      <h2 class="section__title" i18n="@@landing.auth.title">There are no accounts to manage</h2>
-      <p class="auth__lead" i18n="@@landing.auth.lead">
-        A client presents the token it would use to clone over HTTPS, and LFSX asks the forge what
-        that token is allowed to do. Each answer is cached, so a push of two hundred objects costs
-        one API call rather than two hundred.
-      </p>
-      <p class="auth__note" i18n="@@landing.auth.ci">
-        In CI, the token the workflow already holds is enough, with no secret to provision.
-      </p>
-      <flr-code-block class="auth__snippet" [code]="ciSnippet" />
-    </div>
-
-    <flr-forge-matrix class="auth__matrix" />
-  </div>
-</section>
-
-<section class="section" id="storage">
+<section class="proof">
   <div class="wrap">
-    <header class="section__head">
-      <h2 class="section__title section__title--measured" i18n="@@landing.storage.heading">
-        A bucket, compression and encryption are each one variable
-      </h2>
-      <p class="section__lead" i18n="@@landing.storage.body">
-        Objects live on the filesystem by default, addressed by digest. The three options compose.
-      </p>
+    <h2 class="title" i18n="@@landing.proof.title">Measured, not asserted</h2>
+
+    <dl class="figures">
+      @for (figure of figures; track figure.key) {
+        <div class="figure">
+          <dt class="figure__value">{{ figure.value }}</dt>
+          <dd class="figure__body">
+            <span>{{ figure.caption }}</span>
+            <a class="link link--paper" [href]="figure.href">{{ figure.source }}</a>
+          </dd>
+        </div>
+      }
+    </dl>
+  </div>
+</section>
+
+<section class="start" id="quickstart">
+  <div class="wrap">
+    <header class="head">
+      <h2 class="title" i18n="@@landing.quickstart.heading">Running in four steps</h2>
     </header>
 
-    <flr-storage-cards />
+    <flr-quick-start />
 
-    <div class="config" id="config">
-      <div class="config__text">
-        <h3 class="config__title" i18n="@@landing.config.title">
-          All configuration is by environment variable
-        </h3>
-        <p class="config__body" i18n="@@landing.config.body">
-          No config file to template.
-        </p>
-        <p class="config__note" i18n="@@landing.config.note">
-          <code translate="no">LFSX_PUBLIC_URL</code> is echoed in the batch response and the
-          client reconnects to it for every object. If it is wrong, negotiation succeeds and every
-          transfer then fails.
-        </p>
-      </div>
-      <a class="button button--accent" [href]="configurationHref" i18n="@@landing.config.link"
-        >Every variable</a
+    <p class="start__more">
+      <span i18n="@@landing.quickstart.more"
+        >Other ways to install, and moving an existing repository off GitHub or GitLab LFS:</span
       >
-    </div>
+      <a class="link" [href]="quickstartHref" i18n="@@landing.quickstart.more.link"
+        >Read the full quick start</a
+      >
+    </p>
   </div>
 </section>
 
 <section class="faq" id="faq">
   <div class="wrap faq__inner">
-    <h2 class="section__title" translate="no">FAQ</h2>
+    <h2 class="title" i18n="@@landing.faq.title">Questions before you switch</h2>
     <div class="faq__list">
-      @for (question of questions; track question.key; let first = $first) {
-        <details class="faq__entry" [open]="first">
+      @for (question of questions; track question.key) {
+        <details class="faq__entry">
           <summary class="faq__asked">
             <span>{{ question.asked }}</span>
             <svg
@@ -275,30 +167,22 @@
 
 <section class="cta">
   <div class="wrap cta__inner">
-    <h2 class="cta__title" i18n="@@landing.cta.title">Self-hosting removes the meter entirely</h2>
+    <h2 class="cta__title" i18n="@@landing.cta.title">Self-hosting removes the meter</h2>
     <div class="cta__actions">
-      <a class="button button--paper button--block" href="#quickstart" i18n="@@landing.cta"
-        >Quick start</a
+      <flr-button
+        size="lg"
+        accent="var(--color-paper)"
+        [href]="quickstartHref"
+        i18n="@@landing.quickstart.more.link"
+        >Read the full quick start</flr-button
       >
       <a
-        class="button button--outline-paper button--block"
-        href="https://github.com/FerrLabs/LFSX/releases"
+        class="link link--paper"
+        href="https://github.com/FerrLabs/LFSX"
         rel="noreferrer noopener"
-        i18n="@@landing.cta.releases"
-        >Releases and checksums</a
+        i18n="@@landing.cta.source"
+        >View the source on GitHub</a
       >
-    </div>
-  </div>
-
-  <div class="cta__strip">
-    <div class="wrap cta__strip-inner">
-      <span class="cta__mark" translate="no">LFS<span class="cta__x">X</span></span>
-      <span translate="no">MPL-2.0</span>
-      <a href="https://ferrlabs.com" rel="noreferrer noopener" translate="no">FerrLabs</a>
-      <a href="https://github.com/FerrLabs/LFSX" rel="noreferrer noopener" translate="no"
-        >github.com/FerrLabs/LFSX</a
-      >
-      <a class="cta__home" [href]="homeHref" translate="no">lfsx.dev</a>
     </div>
   </div>
 </section>

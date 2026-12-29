@@ -7,7 +7,7 @@ import { LandingComponent } from '../components/landing.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [SiteFrameComponent, LandingComponent],
   template: `
-    <flr-site-frame [title]="title" [description]="description">
+    <flr-site-frame [title]="title" [description]="description" docFooter>
       <flr-landing />
     </flr-site-frame>
   `,

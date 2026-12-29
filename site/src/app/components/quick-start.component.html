@@ -1,0 +1,56 @@
+<ol class="steps" role="list">
+  <li class="step" id="deploy">
+    <div class="step__text">
+      <h3 class="step__title" i18n="@@landing.quickstart.run.title">Run the server</h3>
+      <p class="step__body" id="config" i18n="@@landing.quickstart.run.body">
+        The volume holds every object. <code translate="no">LFSX_PUBLIC_URL</code> is the address
+        clients reconnect to for each transfer, so it has to be the one they can reach.
+      </p>
+    </div>
+    <flr-code class="step__code" language="bash" [code]="run" [labels]="labels" [wrap]="true" />
+  </li>
+
+  <li class="step">
+    <div class="step__text">
+      <h3 class="step__title" i18n="@@landing.quickstart.point.title">Point a repository at it</h3>
+      <p class="step__body" i18n="@@landing.quickstart.point.body">
+        Commit this as <code translate="no">.lfsconfig</code> at the root of the repository. The
+        last two path segments are the organisation and the project, and together they scope the
+        storage.
+      </p>
+    </div>
+    <flr-code class="step__code" language="ini" [code]="lfsconfig" [labels]="labels" [wrap]="true" />
+  </li>
+
+  <li class="step">
+    <div class="step__text">
+      <h3 class="step__title" i18n="@@landing.quickstart.use.title">Use Git LFS as usual</h3>
+      <p class="step__body" i18n="@@landing.quickstart.use.note">
+        Run <code translate="no">git lfs install</code> before cloning. Without it, files arrive as
+        130-byte pointer stubs, and the tools that read them, Unity, Unreal and image editors, fail
+        in confusing ways.
+      </p>
+    </div>
+    <flr-code class="step__code" language="bash" [code]="push" [labels]="labels" [wrap]="true" />
+  </li>
+
+  <li class="step">
+    <div class="step__text">
+      <h3 class="step__title" i18n="@@landing.quickstart.verify.title">Check that it works</h3>
+      <p class="step__body" i18n="@@landing.quickstart.verify.body">
+        The doctor checks that the server is up, that its storage is writable, that your token is
+        accepted, and that the URL it advertises for transfers is the one you reached it on.
+      </p>
+    </div>
+    <div class="step__code step__code--stack">
+      <flr-code language="bash" [code]="doctor" [labels]="labels" [wrap]="true" />
+      <figure class="step__output">
+        <flr-code variant="output" [code]="doctorOutput" [labels]="labels" [wrap]="true" />
+        <figcaption class="step__caption" i18n="@@landing.quickstart.verify.caption">
+          Real output, captured against a local test server, which is why the last line names
+          localhost.
+        </figcaption>
+      </figure>
+    </div>
+  </li>
+</ol>

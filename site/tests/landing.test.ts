@@ -45,31 +45,41 @@ test('French messages carry no empty value and no em or en dash', () => {
 
 test('landing and header sources carry no em or en dash', () => {
   const offenders = files
-    .filter((file) => /(landing|site-header|code-block|install-tabs|forge-matrix|storage-cards)/.test(file))
+    .filter((file) => /(landing|site-header|quick-start)/.test(file))
     .filter((file) => /[–—]/.test(text(file)));
   assert.deepEqual(offenders, []);
 });
 
-test('every header section link and documented anchor resolves to an id on the landing', () => {
-  const landing = text(join(appDir, 'components/landing.component.html'));
+test('every section link and published anchor resolves to an id on the landing', () => {
+  const landing = ['landing', 'quick-start']
+    .map((name) => text(join(appDir, `components/${name}.component.html`)))
+    .join('\n');
   const ids = new Set([...landing.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
-  const header = text(join(appDir, 'chrome/site-header.component.ts'));
-  const linked = [...header.matchAll(/\/#([\w-]+)/g)].map((m) => m[1]);
+  const linked = ['chrome/site-header.component.ts', 'components/landing.component.ts']
+    .flatMap((file) => [...text(join(appDir, file)).matchAll(/\/#([\w-]+)/g)])
+    .map((m) => m[1]);
+  const published = ['why', 'quickstart', 'auth', 'storage', 'faq', 'config', 'deploy'];
 
   assert.ok(linked.length > 0);
-  for (const id of [...linked, 'why', 'quickstart', 'auth', 'storage', 'faq', 'config', 'deploy']) {
+  for (const id of [...linked, ...published]) {
     assert.ok(ids.has(id), `landing has no #${id}`);
+  }
+});
+
+test('every screenshot the landing references exists at the width its srcset declares', () => {
+  const landing = text(join(appDir, 'components/landing.component.html'));
+  const candidates = [...landing.matchAll(/(\/screenshots\/[\w.-]+\.png) (\d+)w/g)];
+
+  assert.ok(candidates.length > 0);
+  for (const [, path, declared] of candidates) {
+    const header = readFileSync(join(root, 'public', path)).subarray(16, 20);
+    assert.equal(header.readUInt32BE(0), Number(declared), path);
   }
 });
 
 test('no copyable command carries a placeholder URL', () => {
   const offenders = files.filter((file) => /['"`\s]\.\.\.\//.test(text(file)));
   assert.deepEqual(offenders, []);
-});
-
-test('the CI snippet keeps its literal workflow expression', () => {
-  const landing = text(join(appDir, 'components/landing.component.ts'));
-  assert.ok(landing.includes('"${{ secrets.GITHUB_TOKEN }}"'));
 });
 
 test('styles take colours from tokens, with one definition per palette step', () => {
