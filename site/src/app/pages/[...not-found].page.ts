@@ -1,6 +1,5 @@
-import { ChangeDetectionStrategy, Component, LOCALE_ID, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { SiteFrameComponent } from '../chrome/site-frame.component';
-import { localizePath } from '../i18n/localize-path';
 
 @Component({
   selector: 'flr-not-found',
@@ -27,7 +26,7 @@ import { localizePath } from '../i18n/localize-path';
   `,
 })
 export default class NotFoundPage {
-  protected readonly docsHref = localizePath('/docs/quickstart', inject(LOCALE_ID));
+  protected readonly docsHref = '/docs/quickstart';
   protected readonly title = $localize`:@@notfound.meta.title:Not found: LFSX`;
   protected readonly description = $localize`:@@notfound.meta.description:That page is not here.`;
 }

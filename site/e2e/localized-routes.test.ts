@@ -62,9 +62,9 @@ const quickStartLabel = () => page.locator('.header__sections a').nth(1).innerTe
 const sawNotFound = () =>
   page.evaluate(() => document.documentElement.dataset['sawNotFound'] === 'true');
 
-async function internalLinks(): Promise<URL[]> {
+async function internalLinks(scope = 'body'): Promise<URL[]> {
   const hrefs = await page
-    .locator('a[href]:not([href^="#"]):not(.header__lang-option)')
+    .locator(`${scope} a[href]:not([href^="#"]):not(.header__lang-option)`)
     .evaluateAll((anchors) => anchors.map((anchor) => (anchor as HTMLAnchorElement).href));
   return hrefs.map((href) => new URL(href)).filter((url) => SITE_ORIGINS.includes(url.origin));
 }
@@ -74,27 +74,98 @@ async function switchLanguage(path: string): Promise<void> {
   await follow('.header__lang-option:not([aria-current])', path);
 }
 
-async function assertLinksStayFrench(): Promise<void> {
-  const links = await internalLinks();
+const isFrench = (url: URL) => /^\/fr(\/|$)/.test(url.pathname);
+const isEnglishDoc = (url: URL) => url.pathname.startsWith('/docs/');
+const headerDocsHref = () => page.getAttribute('.header__actions > .header__link', 'href');
+const languageSwitches = () => page.locator('.header__lang').count();
+
+async function assertLinksStayFrench(scope = 'body'): Promise<void> {
+  const links = await internalLinks(scope);
   assert.ok(links.length > 0);
-  const escaping = links.filter((url) => !/^\/fr(\/|$)/.test(url.pathname));
+  const escaping = links.filter((url) => !isFrench(url));
   assert.deepEqual(escaping.map(String), [], page.url());
+}
+
+async function assertOnlyDocsLinksLeaveFrench(): Promise<void> {
+  const links = await internalLinks();
+  assert.ok(links.some(isEnglishDoc), page.url());
+  const stray = links.filter((url) => !isEnglishDoc(url) && !isFrench(url));
+  assert.deepEqual(stray.map(String), [], page.url());
+  const here = new URL(page.url()).pathname;
+  const frenchDocs = links.filter(
+    (url) => url.pathname.startsWith('/fr/docs') && url.pathname !== here,
+  );
+  assert.deepEqual(frenchDocs.map(String), [], page.url());
 }
 
 test('the home page stays in its language after hydration', async () => {
   await visit('/fr/');
   assert.equal(await heading(), french['landing.h1']);
   assert.equal(await quickStartLabel(), french['nav.quickstart']);
-  await assertLinksStayFrench();
+  await assertOnlyDocsLinksLeaveFrench();
 
   await visit('/');
   assert.equal(await heading(), ENGLISH_H1);
 });
 
+test('the French header sends its Docs link to the English docs', async () => {
+  await visit('/fr/');
+  assert.equal(await headerDocsHref(), '/docs/quickstart');
+  await follow('.header__actions > .header__link', '/docs/quickstart');
+  assert.equal(await page.getAttribute('html', 'lang'), 'en');
+  assert.equal(await quickStartLabel(), 'Quick start');
+});
+
+test('a docs page offers no language switch and names the English URL as canonical', async () => {
+  for (const prefix of ['', '/en', '/fr']) {
+    await visit(`${prefix}/docs/why/`);
+    assert.equal(await languageSwitches(), 0, prefix);
+    assert.equal(await headerDocsHref(), '/docs/quickstart', prefix);
+    assert.equal(
+      await page.getAttribute('link[rel="canonical"]', 'href'),
+      'https://lfsx.dev/docs/why',
+      prefix,
+    );
+    assert.equal(await page.locator('link[rel="alternate"][hreflang]').count(), 0, prefix);
+  }
+  await visit('/fr/');
+  assert.equal(await languageSwitches(), 1);
+});
+
+test('the dashboard doc shows its screenshot without overflowing a 320px screen', async () => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  try {
+    await visit('/docs/dashboard/');
+    const image = page.locator('analog-markdown img');
+    assert.equal(await image.count(), 1);
+    const shown = await image.evaluate((img: HTMLImageElement) => ({
+      loaded: img.complete && img.naturalWidth > 0,
+      alt: img.alt,
+      lazy: img.loading === 'lazy',
+      decoding: img.decoding,
+      candidates: img.srcset.split(',').length,
+      right: img.getBoundingClientRect().right,
+      ratio: img.clientWidth / img.clientHeight,
+      natural: img.naturalWidth / img.naturalHeight,
+    }));
+    assert.ok(shown.loaded, 'the screenshot did not load');
+    assert.equal(shown.lazy, false);
+    assert.equal(shown.decoding, 'async');
+    assert.equal(shown.candidates, 2);
+    assert.ok(shown.alt.length > 20);
+    assert.ok(shown.right <= 320, `the screenshot ends at ${shown.right}px`);
+    assert.ok(Math.abs(shown.ratio - shown.natural) < 0.02, 'the screenshot is distorted');
+    const pageWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+    assert.ok(pageWidth <= 320, `the page is ${pageWidth}px wide`);
+  } finally {
+    await page.setViewportSize({ width: 1280, height: 720 });
+  }
+});
+
 test('every French docs page links to French routes and to no markdown file', async () => {
   for (const slug of docSlugs) {
     await visit(`/fr/docs/${slug}/`);
-    await assertLinksStayFrench();
+    await assertLinksStayFrench('main');
     const markdown = (await internalLinks()).filter((url) => url.pathname.endsWith('.md'));
     assert.deepEqual(markdown.map(String), [], slug);
   }
@@ -107,7 +178,7 @@ test('navigating from a French docs page stays French', async () => {
 
   await follow('analog-markdown a[href="/fr/docs/azure"]', '/fr/docs/azure');
   assert.equal(await quickStartLabel(), french['nav.quickstart']);
-  await assertLinksStayFrench();
+  await assertLinksStayFrench('main');
   assert.equal(await sawNotFound(), false);
 });
 
@@ -119,24 +190,11 @@ test('the language switch goes to English and back', async () => {
   assert.equal(await heading(), french['landing.h1']);
 });
 
-test('an /en page switches to the French route of the same page', async () => {
-  await visit('/en/docs/why/');
-  await page.click('.header__lang button');
-  assert.equal(
-    await page.getAttribute('.header__lang-option:not([aria-current])', 'href'),
-    '/fr/docs/why',
-  );
-  assert.equal(
-    await page.getAttribute('link[rel="canonical"]', 'href'),
-    'https://lfsx.dev/docs/why',
-  );
-});
-
 test('an unknown French URL is a French 404', async () => {
   assert.equal(await visit('/fr/no-such-page'), 404);
   assert.equal(await heading(), french['notfound.title']);
   assert.equal(await page.title(), french['notfound.meta.title']);
-  await assertLinksStayFrench();
+  await assertOnlyDocsLinksLeaveFrench();
 });
 
 test('an unknown docs page is a 404 in the language of its URL', async () => {
@@ -148,7 +206,7 @@ test('an unknown docs page is a 404 in the language of its URL', async () => {
   assert.equal(await heading(), french['notfound.title']);
   assert.equal(await page.title(), french['notfound.meta.title']);
   assert.equal(await sawNotFound(), true);
-  await assertLinksStayFrench();
+  await assertOnlyDocsLinksLeaveFrench();
 });
 
 test('a prefixed docs root redirects to the quick start of its language', async () => {

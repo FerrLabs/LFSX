@@ -8,6 +8,7 @@
 @import '@fontsource/archivo/500.css';
 @import '@fontsource/archivo/600.css';
 @import '@fontsource/archivo/700.css';
+@import '@fontsource/archivo/800.css';
 @import '@fontsource/archivo/400-italic.css';
 
 /* The Modernist direction, reached by overriding the tokens the shared
@@ -130,6 +131,14 @@ img.grayscale {
 .docs-table:focus-visible {
   outline: 2px solid var(--color-ink);
   outline-offset: 2px;
+}
+
+analog-markdown img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 0 24px;
+  border: 2px solid var(--color-rule);
 }
 
 /* A link in prose has to be findable without relying on the underline alone. */

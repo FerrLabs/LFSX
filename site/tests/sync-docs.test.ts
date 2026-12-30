@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { description, links, prose } from '../scripts/docs-transform.mjs';
+import { description, images, links, pngSize, prose } from '../scripts/docs-transform.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const docsDir = join(here, '../../docs');
@@ -129,4 +129,95 @@ test('a link out of docs goes to GitHub and other targets are left alone', () =>
   );
   const untouched = '[here](#below) [there](https://example.com/page.md#a)';
   assert.equal(links(untouched), untouched);
+});
+
+test('a file under site/public is served from the site root', () => {
+  assert.equal(
+    links('![Overview](../site/public/screenshots/a.png) [raw](../site/public/favicon.svg)'),
+    '![Overview](/screenshots/a.png) [raw](/favicon.svg)',
+  );
+});
+
+function png(width: number, height: number): Buffer {
+  const bytes = Buffer.alloc(24);
+  Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]).copy(bytes);
+  bytes.writeUInt32BE(width, 16);
+  bytes.writeUInt32BE(height, 20);
+  return bytes;
+}
+
+const served = (files: Record<string, Buffer>) => (src: string) => files[src] ?? null;
+
+test('an image on its own line becomes an img that reserves its box', () => {
+  assert.equal(
+    images(
+      'Intro.\n\n![The "overview" <page>](/screenshots/a.png)\n\nOutro.\n',
+      served({ '/screenshots/a.png': png(1280, 800) }),
+    ),
+    'Intro.\n\n<img src="/screenshots/a.png" alt="The &quot;overview&quot; &lt;page>" width="1280" height="800" decoding="async">\n\nOutro.\n',
+  );
+});
+
+test('an image with a capture at twice its width offers both, and is never lazy', () => {
+  const files = {
+    '/screenshots/a-1280w.png': png(1280, 800),
+    '/screenshots/a-2560w.png': png(2560, 1600),
+    '/screenshots/a-mobile-390w.png': png(390, 844),
+  };
+  const img = images('![An overview of the page](/screenshots/a-1280w.png)', served(files));
+  assert.equal(
+    img,
+    '<img src="/screenshots/a-1280w.png" srcset="/screenshots/a-1280w.png 1280w, /screenshots/a-2560w.png 2560w" sizes="(min-width: 1024px) 760px, 100vw" alt="An overview of the page" width="1280" height="800" decoding="async">',
+  );
+  assert.doesNotMatch(img, /loading=|mobile/);
+});
+
+test('an image whose wider capture is missing keeps a plain src', () => {
+  const img = images('![An overview of the page](/a-1280w.png)', served({ '/a-1280w.png': png(1280, 800) }));
+  assert.doesNotMatch(img, /srcset|sizes/);
+});
+
+test('an image the site does not serve, or that is not a PNG, stops the sync by name', () => {
+  assert.throws(() => images('![a](/gone.png)', served({})), /\/gone\.png is not a file the site serves/);
+  const jpeg = Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.alloc(40)]);
+  assert.throws(() => images('![a](/photo.png)', served({ '/photo.png': jpeg })), /\/photo\.png is not a PNG/);
+  assert.throws(() => pngSize(Buffer.alloc(4), 'short.png'), /short\.png is not a PNG/);
+  assert.deepEqual(pngSize(png(390, 844), 'a.png'), { width: 390, height: 844 });
+});
+
+test('image syntax in a code fence or pointing off the site is left alone', () => {
+  const never = () => assert.fail('no file should be read');
+  const page = '```md\n![a](/b.png)\n```\n\n![c](https://example.com/d.png)\n';
+  assert.equal(images(page, never), page);
+});
+
+test('an image is not taken for the intro paragraph', () => {
+  assert.equal(description('# Page\n\n![alt text](/a.png)\n\nThe real intro sentence.\n'), 'The real intro sentence.');
+});
+
+test('every image in the docs is a file the site serves, with a descriptive alt', () => {
+  const found: string[] = [];
+  for (const name of readdirSync(docsDir).filter((file) => file.endsWith('.md'))) {
+    const source = readFileSync(join(docsDir, name), 'utf8').replace(/^```[\s\S]*?^```$/gm, '');
+    for (const [, alt, target] of source.matchAll(/!\[([^\]]*)\]\(([^)]+)\)/g)) {
+      found.push(`${name}: ${target}`);
+      assert.match(target, /^\.\.\/site\/public\/.+\.png$/, `${name}: ${target}`);
+      assert.ok(existsSync(join(docsDir, target)), `${name}: ${target} does not exist`);
+      assert.ok(alt.trim().split(/\s+/).length >= 5, `${name}: alt "${alt}" says too little`);
+    }
+  }
+  assert.ok(found.some((entry) => entry.startsWith('dashboard.md')), 'dashboard.md shows no screenshot');
+});
+
+test('the dashboard page reaches the site with its screenshot sized from the file', () => {
+  const read = (src: string) => {
+    const path = join(here, '../public', src);
+    return existsSync(path) ? readFileSync(path) : null;
+  };
+  const page = images(links(prose(readFileSync(join(docsDir, 'dashboard.md'), 'utf8'))), read);
+  assert.match(
+    page,
+    /^<img src="\/screenshots\/dashboard-overview-1280w\.png" srcset="\/screenshots\/dashboard-overview-1280w\.png 1280w, \/screenshots\/dashboard-overview-2560w\.png 2560w" sizes="[^"]+" alt="[^"]+" width="1280" height="800" decoding="async">$/m,
+  );
+  assert.doesNotMatch(page, /site\/public/);
 });

@@ -3,6 +3,8 @@
 A web page for whoever runs the server: what the store holds, the traffic since the last start, and
 the access settings, which it can also change without a restart. It is off by default.
 
+![The dashboard overview page: data stored on local disk with a chart of uploads by object size, then tiles for objects, bytes uploaded and downloaded, server errors, requests, refused requests, transfers in flight and cache hit rate](../site/public/screenshots/dashboard-overview-1280w.png)
+
 ```bash
 LFSX_DASHBOARD=true
 LFSX_DASHBOARD_REPO=acme/infra

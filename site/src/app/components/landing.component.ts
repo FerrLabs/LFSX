@@ -28,10 +28,10 @@ export class LandingComponent {
   private readonly locale = inject(LOCALE_ID);
 
   protected readonly startHref = localizePath('/#quickstart', this.locale);
-  protected readonly quickstartHref = localizePath('/docs/quickstart', this.locale);
-  protected readonly clientsHref = localizePath('/docs/clients', this.locale);
-  protected readonly authenticationHref = localizePath('/docs/authentication', this.locale);
-  protected readonly storageHref = localizePath('/docs/storage-layout', this.locale);
+  protected readonly quickstartHref = '/docs/quickstart';
+  protected readonly clientsHref = '/docs/clients';
+  protected readonly authenticationHref = '/docs/authentication';
+  protected readonly storageHref = '/docs/storage-layout';
 
   protected readonly figures: readonly Figure[] = [
     {
@@ -39,28 +39,28 @@ export class LandingComponent {
       value: $localize`:@@landing.proof.memory.value:7 MiB`,
       caption: $localize`:@@landing.proof.memory.caption:of resident memory at rest, and at most 1 MiB more while a 1 GiB object moves through`,
       source: $localize`:@@landing.proof.memory.source:How it was measured`,
-      href: localizePath('/docs/performance', this.locale),
+      href: '/docs/performance',
     },
     {
       key: 'image',
       value: $localize`:@@landing.proof.image.value:4.5 MB`,
       caption: $localize`:@@landing.proof.image.caption:for the published image, compressed: one static binary, no database`,
       source: $localize`:@@landing.proof.image.source:Why it is built this way`,
-      href: localizePath('/docs/why', this.locale),
+      href: '/docs/why',
     },
     {
       key: 'compression',
       value: $localize`:@@landing.proof.compression.value:71%`,
       caption: $localize`:@@landing.proof.compression.caption:smaller on disk with zstd, measured on two real Unity projects`,
       source: $localize`:@@landing.proof.compression.source:What compression costs`,
-      href: localizePath('/docs/compression', this.locale),
+      href: '/docs/compression',
     },
     {
       key: 'call',
       value: $localize`:@@landing.proof.call.value:1 call`,
       caption: $localize`:@@landing.proof.call.caption:to the forge API for a push of two hundred objects`,
       source: $localize`:@@landing.proof.call.source:How answers are cached`,
-      href: localizePath('/docs/authentication', this.locale),
+      href: '/docs/authentication',
     },
   ];
 
