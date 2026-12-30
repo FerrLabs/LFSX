@@ -4,6 +4,54 @@ All notable changes to `site` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [2026.12.31] - 2026-12-30
+
+### Bug Fixes
+
+- fix(deps): update dependency @ferrlabs/ui-ng to ^2.7.1 (#1032)
+
+## [2026.12.30] - 2026-12-30
+
+### Bug Fixes
+
+- fix(deps): update dependency @ferrlabs/ui-ng to ^2.6.1 (#1031)
+
+## [2026.12.29] - 2026-12-30
+
+### Bug Fixes
+
+- fix(deps): update dependency @ferrlabs/ui-foundation to ^5.20.1 (#1030)
+
+## [2026.12.28] - 2026-12-29
+
+### Bug Fixes
+
+- fix(deps): update dependency @ferrlabs/ui-ng to ^2.6.0 (#1029)
+
+## [2026.12.27] - 2026-12-28
+
+### Bug Fixes
+
+- fix(deps): update dependency @fontsource/archivo to v6 (#1024)
+
+## [2026.12.26] - 2026-12-28
+
+### Bug Fixes
+
+- fix(deps): update dependency @ferrlabs/ui-ng to ^2.5.0 (#1023)
+
+## [2026.12.25] - 2026-12-26
+
+### Bug Fixes
+
+- fix(deps): update ferrlabs npm packages (#1004)
+
+## [2026.12.24] - 2026-12-26
+
+### Features
+
+- feat(site): show the language switch and the GitHub link as icons (#1016)
+
 ## [2026.12.23] - 2026-12-12
 
 ### Bug Fixes

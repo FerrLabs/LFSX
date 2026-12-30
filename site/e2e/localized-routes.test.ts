@@ -64,9 +64,14 @@ const sawNotFound = () =>
 
 async function internalLinks(): Promise<URL[]> {
   const hrefs = await page
-    .locator('a[href]:not([href^="#"]):not(.header__lang-link)')
+    .locator('a[href]:not([href^="#"]):not(.header__lang-option)')
     .evaluateAll((anchors) => anchors.map((anchor) => (anchor as HTMLAnchorElement).href));
   return hrefs.map((href) => new URL(href)).filter((url) => SITE_ORIGINS.includes(url.origin));
+}
+
+async function switchLanguage(path: string): Promise<void> {
+  await page.click('.header__lang button');
+  await follow('.header__lang-option:not([aria-current])', path);
 }
 
 async function assertLinksStayFrench(): Promise<void> {
@@ -108,15 +113,19 @@ test('navigating from a French docs page stays French', async () => {
 
 test('the language switch goes to English and back', async () => {
   await visit('/fr/');
-  await follow('.header__lang-link', '/');
+  await switchLanguage('/');
   assert.equal(await heading(), ENGLISH_H1);
-  await follow('.header__lang-link', '/fr');
+  await switchLanguage('/fr');
   assert.equal(await heading(), french['landing.h1']);
 });
 
 test('an /en page switches to the French route of the same page', async () => {
   await visit('/en/docs/why/');
-  assert.equal(await page.getAttribute('.header__lang-link', 'href'), '/fr/docs/why');
+  await page.click('.header__lang button');
+  assert.equal(
+    await page.getAttribute('.header__lang-option:not([aria-current])', 'href'),
+    '/fr/docs/why',
+  );
   assert.equal(
     await page.getAttribute('link[rel="canonical"]', 'href'),
     'https://lfsx.dev/docs/why',

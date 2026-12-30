@@ -1,7 +1,7 @@
 {
   "name": "@lfsx/site",
   "private": true,
-  "version": "2026.12.23",
+  "version": "2026.12.31",
   "type": "module",
   "engines": {
     "node": ">=22.0.0",
@@ -30,9 +30,9 @@
     "@angular/platform-server": "^22.0.0",
     "@angular/router": "^22.0.0",
     "@ferrlabs/telemetry": "^0.6.5",
-    "@ferrlabs/ui-foundation": "^5.18.0",
-    "@ferrlabs/ui-ng": "^2.1.2",
-    "@fontsource/archivo": "^5.3.0",
+    "@ferrlabs/ui-foundation": "^5.20.1",
+    "@ferrlabs/ui-ng": "^2.7.1",
+    "@fontsource/archivo": "^6.0.0",
     "front-matter": "^4.0.2",
     "marked": "^18.0.0",
     "marked-gfm-heading-id": "^4.1.1",
