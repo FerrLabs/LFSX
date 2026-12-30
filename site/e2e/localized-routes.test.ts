@@ -141,11 +141,17 @@ test('the dashboard doc shows its screenshot without overflowing a 320px screen'
     const shown = await image.evaluate((img: HTMLImageElement) => ({
       loaded: img.complete && img.naturalWidth > 0,
       alt: img.alt,
+      lazy: img.loading === 'lazy',
+      decoding: img.decoding,
+      candidates: img.srcset.split(',').length,
       right: img.getBoundingClientRect().right,
       ratio: img.clientWidth / img.clientHeight,
       natural: img.naturalWidth / img.naturalHeight,
     }));
     assert.ok(shown.loaded, 'the screenshot did not load');
+    assert.equal(shown.lazy, false);
+    assert.equal(shown.decoding, 'async');
+    assert.equal(shown.candidates, 2);
     assert.ok(shown.alt.length > 20);
     assert.ok(shown.right <= 320, `the screenshot ends at ${shown.right}px`);
     assert.ok(Math.abs(shown.ratio - shown.natural) < 0.02, 'the screenshot is distorted');

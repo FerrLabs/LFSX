@@ -114,11 +114,35 @@ function attribute(value) {
   return value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 }
 
-export function images(markdown, size) {
+const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+const IMAGE_SIZES = '(min-width: 1024px) 760px, 100vw';
+
+export function pngSize(bytes, name) {
+  if (bytes.length < 24 || !bytes.subarray(0, 8).equals(PNG_SIGNATURE)) {
+    throw new Error(`${name} is not a PNG, so its dimensions cannot be read`);
+  }
+  return { width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) };
+}
+
+function doubleWidth(src) {
+  const sized = src.match(/^(.*-)(\d+)w\.png$/);
+  return sized ? `${sized[1]}${Number(sized[2]) * 2}w.png` : null;
+}
+
+function srcset(src, width, read) {
+  const double = doubleWidth(src);
+  const bytes = double && read(double);
+  if (!bytes) return '';
+  return ` srcset="${src} ${width}w, ${double} ${pngSize(bytes, double).width}w" sizes="${IMAGE_SIZES}"`;
+}
+
+export function images(markdown, read) {
   return outsideFences(markdown, (part) =>
     part.replace(/^!\[([^\]]*)\]\((\/[^)\s]+)\)$/gm, (_, alt, src) => {
-      const { width, height } = size(src);
-      return `<img src="${src}" alt="${attribute(alt)}" width="${width}" height="${height}">`;
+      const bytes = read(src);
+      if (!bytes) throw new Error(`${src} is not a file the site serves`);
+      const { width, height } = pngSize(bytes, src);
+      return `<img src="${src}"${srcset(src, width, read)} alt="${attribute(alt)}" width="${width}" height="${height}" decoding="async">`;
     }),
   );
 }
