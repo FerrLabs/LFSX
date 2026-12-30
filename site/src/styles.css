@@ -133,6 +133,14 @@ img.grayscale {
   outline-offset: 2px;
 }
 
+analog-markdown img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 0 24px;
+  border: 2px solid var(--color-rule);
+}
+
 /* A link in prose has to be findable without relying on the underline alone. */
 analog-markdown a[href] {
   color: var(--color-accent-600);

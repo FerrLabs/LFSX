@@ -5,11 +5,16 @@
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { description, links, prose, title } from './docs-transform.mjs';
+import { description, images, links, prose, title } from './docs-transform.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const from = join(here, '../../docs');
 const to = join(here, '../src/content/docs-en');
+
+function pngSize(src) {
+  const header = readFileSync(join(here, '../public', src));
+  return { width: header.readUInt32BE(16), height: header.readUInt32BE(20) };
+}
 
 function quote(value) {
   return `'${value.replace(/'/g, "''")}'`;
@@ -22,7 +27,7 @@ const pages = readdirSync(from).filter((name) => name.endsWith('.md'));
 for (const name of pages) {
   const source = readFileSync(join(from, name), 'utf8');
 
-  const body = links(prose(source)).replace(/^#\s+.+$/m, '').trim();
+  const body = images(links(prose(source)), pngSize).replace(/^#\s+.+$/m, '').trim();
 
   writeFileSync(
     join(to, name),

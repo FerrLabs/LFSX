@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { description, links, prose } from '../scripts/docs-transform.mjs';
+import { description, images, links, prose } from '../scripts/docs-transform.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const docsDir = join(here, '../../docs');
@@ -129,4 +129,56 @@ test('a link out of docs goes to GitHub and other targets are left alone', () =>
   );
   const untouched = '[here](#below) [there](https://example.com/page.md#a)';
   assert.equal(links(untouched), untouched);
+});
+
+test('a file under site/public is served from the site root', () => {
+  assert.equal(
+    links('![Overview](../site/public/screenshots/a.png) [raw](../site/public/favicon.svg)'),
+    '![Overview](/screenshots/a.png) [raw](/favicon.svg)',
+  );
+});
+
+test('an image on its own line becomes an img that reserves its box', () => {
+  const size = (src: string) => {
+    assert.equal(src, '/screenshots/a.png');
+    return { width: 1280, height: 800 };
+  };
+  assert.equal(
+    images('Intro.\n\n![The "overview" <page>](/screenshots/a.png)\n\nOutro.\n', size),
+    'Intro.\n\n<img src="/screenshots/a.png" alt="The &quot;overview&quot; &lt;page>" width="1280" height="800">\n\nOutro.\n',
+  );
+});
+
+test('image syntax in a code fence or pointing off the site is left alone', () => {
+  const never = () => assert.fail('no size should be read');
+  const page = '```md\n![a](/b.png)\n```\n\n![c](https://example.com/d.png)\n';
+  assert.equal(images(page, never), page);
+});
+
+test('an image is not taken for the intro paragraph', () => {
+  assert.equal(description('# Page\n\n![alt text](/a.png)\n\nThe real intro sentence.\n'), 'The real intro sentence.');
+});
+
+test('every image in the docs is a file the site serves, with a descriptive alt', () => {
+  const found: string[] = [];
+  for (const name of readdirSync(docsDir).filter((file) => file.endsWith('.md'))) {
+    const source = readFileSync(join(docsDir, name), 'utf8').replace(/^```[\s\S]*?^```$/gm, '');
+    for (const [, alt, target] of source.matchAll(/!\[([^\]]*)\]\(([^)]+)\)/g)) {
+      found.push(`${name}: ${target}`);
+      assert.match(target, /^\.\.\/site\/public\/.+\.png$/, `${name}: ${target}`);
+      assert.ok(existsSync(join(docsDir, target)), `${name}: ${target} does not exist`);
+      assert.ok(alt.trim().split(/\s+/).length >= 5, `${name}: alt "${alt}" says too little`);
+    }
+  }
+  assert.ok(found.some((entry) => entry.startsWith('dashboard.md')), 'dashboard.md shows no screenshot');
+});
+
+test('the dashboard page reaches the site with its screenshot sized from the file', () => {
+  const size = (src: string) => {
+    const header = readFileSync(join(here, '../public', src));
+    return { width: header.readUInt32BE(16), height: header.readUInt32BE(20) };
+  };
+  const page = images(links(prose(readFileSync(join(docsDir, 'dashboard.md'), 'utf8'))), size);
+  assert.match(page, /^<img src="\/screenshots\/dashboard-overview-1280w\.png" alt="[^"]+" width="1280" height="\d+">$/m);
+  assert.doesNotMatch(page, /site\/public/);
 });

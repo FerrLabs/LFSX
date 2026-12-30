@@ -26,7 +26,7 @@ function blocks(markdown) {
 }
 
 function isProse(block) {
-  return !/^(#|\||```|>|<|[-*+]\s|\d+\.\s)/.test(block);
+  return !/^(#|\||```|>|<|!\[|[-*+]\s|\d+\.\s)/.test(block);
 }
 
 function wholeSentences(text) {
@@ -99,15 +99,33 @@ function scrollableTables(markdown) {
   );
 }
 
-export function prose(markdown) {
+function outsideFences(markdown, transform) {
   return markdown
     .split(/(^```[\s\S]*?^```$)/m)
-    .map((part) => (part.startsWith('```') ? part : scrollableTables(alerts(part))))
+    .map((part) => (part.startsWith('```') ? part : transform(part)))
     .join('');
+}
+
+export function prose(markdown) {
+  return outsideFences(markdown, (part) => scrollableTables(alerts(part)));
+}
+
+function attribute(value) {
+  return value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+}
+
+export function images(markdown, size) {
+  return outsideFences(markdown, (part) =>
+    part.replace(/^!\[([^\]]*)\]\((\/[^)\s]+)\)$/gm, (_, alt, src) => {
+      const { width, height } = size(src);
+      return `<img src="${src}" alt="${attribute(alt)}" width="${width}" height="${height}">`;
+    }),
+  );
 }
 
 export function links(markdown) {
   return markdown
+    .replace(/\]\(\.\.\/site\/public\/([^)]+)\)/g, '](/$1)')
     // `reclaiming-space.md` reads as a sibling file on GitHub and as a route here.
     .replace(
       /\]\(([a-z0-9-]+)\.md(#[^)]*)?\)/g,

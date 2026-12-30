@@ -132,6 +132,30 @@ test('a docs page offers no language switch and names the English URL as canonic
   assert.equal(await languageSwitches(), 1);
 });
 
+test('the dashboard doc shows its screenshot without overflowing a 320px screen', async () => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  try {
+    await visit('/docs/dashboard/');
+    const image = page.locator('analog-markdown img');
+    assert.equal(await image.count(), 1);
+    const shown = await image.evaluate((img: HTMLImageElement) => ({
+      loaded: img.complete && img.naturalWidth > 0,
+      alt: img.alt,
+      right: img.getBoundingClientRect().right,
+      ratio: img.clientWidth / img.clientHeight,
+      natural: img.naturalWidth / img.naturalHeight,
+    }));
+    assert.ok(shown.loaded, 'the screenshot did not load');
+    assert.ok(shown.alt.length > 20);
+    assert.ok(shown.right <= 320, `the screenshot ends at ${shown.right}px`);
+    assert.ok(Math.abs(shown.ratio - shown.natural) < 0.02, 'the screenshot is distorted');
+    const pageWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+    assert.ok(pageWidth <= 320, `the page is ${pageWidth}px wide`);
+  } finally {
+    await page.setViewportSize({ width: 1280, height: 720 });
+  }
+});
+
 test('every French docs page links to French routes and to no markdown file', async () => {
   for (const slug of docSlugs) {
     await visit(`/fr/docs/${slug}/`);
