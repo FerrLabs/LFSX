@@ -4,6 +4,36 @@ All notable changes to `site` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [2026.12.31] - 2026-12-30
+
+### Bug Fixes
+
+- fix(deps): update dependency @ferrlabs/ui-ng to ^2.7.1 (#1032)
+
+## [2026.12.30] - 2026-12-30
+
+### Bug Fixes
+
+- fix(deps): update dependency @ferrlabs/ui-ng to ^2.6.1 (#1031)
+
+## [2026.12.29] - 2026-12-30
+
+### Bug Fixes
+
+- fix(deps): update dependency @ferrlabs/ui-foundation to ^5.20.1 (#1030)
+
+## [2026.12.28] - 2026-12-29
+
+### Bug Fixes
+
+- fix(deps): update dependency @ferrlabs/ui-ng to ^2.6.0 (#1029)
+
+## [2026.12.27] - 2026-12-28
+
+### Bug Fixes
+
+- fix(deps): update dependency @fontsource/archivo to v6 (#1024)
+
 ## [2026.12.26] - 2026-12-28
 
 ### Bug Fixes

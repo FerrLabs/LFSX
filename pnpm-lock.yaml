@@ -215,14 +215,14 @@ importers:
         specifier: ^0.6.5
         version: 0.6.5(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))
       '@ferrlabs/ui-foundation':
-        specifier: ^5.20.0
-        version: 5.20.0(tailwindcss@4.3.5)
+        specifier: ^5.20.1
+        version: 5.20.1(tailwindcss@4.3.5)
       '@ferrlabs/ui-ng':
-        specifier: ^2.5.0
-        version: 2.5.0(942e2dc314b770d93897c9e80a271447)
+        specifier: ^2.7.1
+        version: 2.7.1(83281fd3a1f8451bfca497bd07cc7fc8)
       '@fontsource/archivo':
-        specifier: ^5.3.0
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.1
       rxjs:
         specifier: ^7.8.0
         version: 7.8.2
@@ -282,14 +282,14 @@ importers:
         specifier: ^0.6.5
         version: 0.6.5(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))
       '@ferrlabs/ui-foundation':
-        specifier: ^5.20.0
-        version: 5.20.0(tailwindcss@4.3.5)
+        specifier: ^5.20.1
+        version: 5.20.1(tailwindcss@4.3.5)
       '@ferrlabs/ui-ng':
-        specifier: ^2.5.0
-        version: 2.5.0(942e2dc314b770d93897c9e80a271447)
+        specifier: ^2.7.1
+        version: 2.7.1(83281fd3a1f8451bfca497bd07cc7fc8)
       '@fontsource/archivo':
-        specifier: ^5.3.0
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.1
       front-matter:
         specifier: ^4.0.2
         version: 4.0.2
@@ -875,20 +875,20 @@ packages:
       '@angular/core':
         optional: true
 
-  '@ferrlabs/ui-foundation@5.20.0':
-    resolution: {integrity: sha512-p6UPLoTZbPkVpOx19qwWFgBDa8HSrgcfltu9noGUAdOSPUMvVOlHDnQmh3d1QM/PiTj3y/TdnoW7QexRThdGmA==}
+  '@ferrlabs/ui-foundation@5.20.1':
+    resolution: {integrity: sha512-95+cr6DvTLaZkqoqhSwnEPbQkWOF7PZd8z7xl/53Lxjmwi8QM0Mw7gGLcKh+WztokxVD1vgqPGLXB4UUXuW5MA==}
     peerDependencies:
       tailwindcss: ^4.0.0
 
-  '@ferrlabs/ui-ng@2.5.0':
-    resolution: {integrity: sha512-814uuu7WO4Wj1al6nzM3XW2zf4d7axaaQzlHXsOJykLzUO97z2vaTla0NnUNbgnco20IsRtZUQZkAAKOxsMDZA==}
+  '@ferrlabs/ui-ng@2.7.1':
+    resolution: {integrity: sha512-CLDh/ne1sREKi+ixsyb2RxfB3h+yh2l1vndXakaSLNoMphsSifTjnUczg1ENx4RiX+9w2NlpkMtFP7NpPJygxA==}
     peerDependencies:
       '@angular/cdk': ^22.0.0
       '@angular/common': ^22.0.0
       '@angular/core': ^22.0.0
       '@angular/forms': ^22.0.0
       '@angular/platform-browser': ^22.0.0
-      '@ferrlabs/ui-foundation': ^5.20.0
+      '@ferrlabs/ui-foundation': ^5.20.1
       marked: ^18.0.0
       marked-highlight: ^2.2.0
       prismjs: ^1.29.0
@@ -902,17 +902,17 @@ packages:
       prismjs:
         optional: true
 
-  '@fontsource/archivo@5.3.1':
-    resolution: {integrity: sha512-SLs+3vQMMo7NFsXwt+gP+ufJnpuCQHRetBGzPqMyIalxUIkb9s2R6KZXIv8SwON8ujPYT4qBAPh3SO8wKm0ffw==}
+  '@fontsource/archivo@6.0.1':
+    resolution: {integrity: sha512-M9Qwyxxm6uIOa6KEyoBc//WXbjFCpbagTEfuR0693RCtyUji16eS1s7Pe/BDQW+lo9glTUIjtP97hUbQlrd0KA==}
 
-  '@fontsource/dm-mono@5.3.0':
-    resolution: {integrity: sha512-OINjI8C1S/wpchhQxl7njZdMn4+hnDCpQ4YtvvOpKNARo+0J8O1x1IcrChxNjHOhfVv1by8C/FQoy3hXK+C1Ug==}
+  '@fontsource/dm-mono@6.0.0':
+    resolution: {integrity: sha512-knmW0cowFabJA93RJrzMz5rxobl29d4GfeU96w6DgW8zLBSgFMhj+qe/+BXs7lhRq2GrVwQXBwp7LncI6LGOkg==}
 
-  '@fontsource/fraunces@5.3.0':
-    resolution: {integrity: sha512-LEHTOBiZufQzAvnAe2rZ8ZknbDS28Q9kzwb0L+gZJEmjLGr8hhZ/5NuHXwDuHBWhVXYoiGGXmrb0H6Ko/RrHTg==}
+  '@fontsource/fraunces@6.0.2':
+    resolution: {integrity: sha512-Ro1UvTAsRLiZ5hOYs1b0qoszJiZWMJ1uHW3XUBr/qJlR9euVvAbJSeMV3H/CwbHS2mleZmb4XUxdwWSlA6Awcw==}
 
-  '@fontsource/geist-sans@5.3.0':
-    resolution: {integrity: sha512-AmG7cE1AvE4NHROPaOl1sN+a02cB5xy6pA/ZV76HXqWTCsJTV2SCBc9DTFHfJqnVOODm7HhXIYtUIb75NP5QXQ==}
+  '@fontsource/geist-sans@6.0.1':
+    resolution: {integrity: sha512-YkQHpLBwA9ZMkLikY2Hjr6EZtdeXD2flkac911w2PPRc0Ht/qXdHGvQN1TPfQBaw0oIPwF8VbpNP+G0EuIZQ7Q==}
 
   '@grafana/faro-core@2.16.0':
     resolution: {integrity: sha512-uXYi+R3sgO1pwy738Pi7rLBs8cDUw9NNvUKd5vF5E5KpqcBe3gXxdacbElYD7un6ufOJx8wE0Dn9pRC9Byp66g==}
@@ -4085,14 +4085,14 @@ snapshots:
     optionalDependencies:
       '@angular/core': 22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)
 
-  '@ferrlabs/ui-foundation@5.20.0(tailwindcss@4.3.5)':
+  '@ferrlabs/ui-foundation@5.20.1(tailwindcss@4.3.5)':
     dependencies:
-      '@fontsource/dm-mono': 5.3.0
-      '@fontsource/fraunces': 5.3.0
-      '@fontsource/geist-sans': 5.3.0
+      '@fontsource/dm-mono': 6.0.0
+      '@fontsource/fraunces': 6.0.2
+      '@fontsource/geist-sans': 6.0.1
       tailwindcss: 4.3.5
 
-  '@ferrlabs/ui-ng@2.5.0(942e2dc314b770d93897c9e80a271447)':
+  '@ferrlabs/ui-ng@2.7.1(83281fd3a1f8451bfca497bd07cc7fc8)':
     dependencies:
       '@angular/cdk': 22.1.7(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/forms@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(rxjs@7.8.2)
       '@angular/common': 22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2)
@@ -4101,18 +4101,18 @@ snapshots:
       '@angular/platform-browser': 22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))
       tslib: 2.9.1
     optionalDependencies:
-      '@ferrlabs/ui-foundation': 5.20.0(tailwindcss@4.3.5)
+      '@ferrlabs/ui-foundation': 5.20.1(tailwindcss@4.3.5)
       marked: 18.4.4
       marked-highlight: 2.2.4(marked@18.4.4)
       prismjs: 1.30.0
 
-  '@fontsource/archivo@5.3.1': {}
+  '@fontsource/archivo@6.0.1': {}
 
-  '@fontsource/dm-mono@5.3.0': {}
+  '@fontsource/dm-mono@6.0.0': {}
 
-  '@fontsource/fraunces@5.3.0': {}
+  '@fontsource/fraunces@6.0.2': {}
 
-  '@fontsource/geist-sans@5.3.0': {}
+  '@fontsource/geist-sans@6.0.1': {}
 
   '@grafana/faro-core@2.16.0':
     dependencies:
