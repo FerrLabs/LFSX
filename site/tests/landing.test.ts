@@ -137,3 +137,10 @@ test('every font weight the site styles ask for is a weight that is loaded', () 
   const missing = asked.filter(({ weight }) => !loaded.has(weight));
   assert.deepEqual(missing, []);
 });
+
+test('no link into the docs is localized, since the docs are English only', () => {
+  const offenders = files
+    .filter((file) => !file.includes(`${join('pages', 'docs')}`))
+    .filter((file) => /localizePath\(\s*(DOCS_PATH|['"`]\/docs)/.test(text(file)));
+  assert.deepEqual(offenders, []);
+});
