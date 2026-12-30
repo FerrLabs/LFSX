@@ -1,9 +1,24 @@
-import { ChangeDetectionStrategy, Component, LOCALE_ID, computed, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  LOCALE_ID,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { localizePath, stripLocale } from '../i18n/localize-path';
 import { docsLinkCurrent } from './docs-link-current';
+
+interface LanguageLink {
+  readonly code: string;
+  readonly name: string;
+  readonly href: string;
+  readonly current: boolean;
+}
 
 interface SectionLink {
   readonly key: string;
@@ -18,9 +33,11 @@ const DOCS_PATH = '/docs/quickstart';
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './site-header.component.html',
   styleUrl: './site-header.component.css',
+  host: { '(document:click)': 'onDocumentClick($event)' },
 })
 export class SiteHeaderComponent {
   private readonly router = inject(Router);
+  private readonly host: ElementRef<HTMLElement> = inject(ElementRef);
 
   private readonly locale = inject(LOCALE_ID);
   protected readonly isFrench = this.locale.startsWith('fr');
@@ -62,6 +79,37 @@ export class SiteHeaderComponent {
 
   protected readonly docsCurrent = computed(() => docsLinkCurrent(this.stripped(), DOCS_PATH));
 
-  protected readonly enHref = computed(() => this.stripped());
-  protected readonly frHref = computed(() => localizePath(this.stripped(), 'fr'));
+  protected readonly languages = computed<readonly LanguageLink[]>(() => [
+    { code: 'en', name: 'English', href: this.stripped(), current: !this.isFrench },
+    {
+      code: 'fr',
+      name: 'Français',
+      href: localizePath(this.stripped(), 'fr'),
+      current: this.isFrench,
+    },
+  ]);
+
+  protected readonly languageLabel = $localize`:@@nav.language:Language: English`;
+
+  protected readonly languagesOpen = signal(false);
+
+  protected closeLanguages(trigger: HTMLElement): void {
+    if (!this.languagesOpen()) return;
+    this.languagesOpen.set(false);
+    trigger.focus();
+  }
+
+  protected onFocusOut(event: FocusEvent): void {
+    const next = event.relatedTarget;
+    const picker = event.currentTarget as HTMLElement;
+    if (next instanceof Node && !picker.contains(next)) this.languagesOpen.set(false);
+  }
+
+  protected onDocumentClick(event: Event): void {
+    if (!this.languagesOpen()) return;
+    const picker = this.host.nativeElement.querySelector('.header__lang');
+    if (event.target instanceof Node && !picker?.contains(event.target)) {
+      this.languagesOpen.set(false);
+    }
+  }
 }
