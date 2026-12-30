@@ -89,6 +89,8 @@ The Settings page edits the three access settings:
 - the repositories whose objects take write access to read, [`LFSX_RESTRICTED`](restricted-namespaces.md)
 - [anonymous reads](anonymous-read.md), `LFSX_ANONYMOUS_READ`
 
+![The dashboard settings page: the Access form with a switch to serve only listed repositories, the allowed and restricted repository lists, a switch for anonymous reads, and the Save changes and Discard buttons](../site/public/screenshots/dashboard-settings-1280w.png)
+
 A change applies at once on the replica that saved it. It is written to the store as
 `.lfsx/access.json`, on the volume or in the bucket, and every replica reads it back within 30
 seconds. With [several forges](forges.md), a selector picks the forge the settings apply to, and
