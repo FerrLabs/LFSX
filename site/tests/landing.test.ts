@@ -18,6 +18,12 @@ function sources(dir: string): string[] {
   });
 }
 
+function stylesheets(dir: string): string[] {
+  return readdirSync(dir, { recursive: true, encoding: 'utf8' })
+    .filter((name) => name.endsWith('.css'))
+    .map((name) => join(dir, name));
+}
+
 const files = sources(appDir);
 const text = (path: string) => readFileSync(path, 'utf8');
 const french: Record<string, string> = JSON.parse(
@@ -117,4 +123,17 @@ test('the docs link is current on its own page and marks the section elsewhere i
   assert.equal(docsLinkCurrent('/docs/configuration/', target), 'true');
   assert.equal(docsLinkCurrent('/', target), null);
   assert.equal(docsLinkCurrent('/docsearch', target), null);
+});
+
+test('every font weight the site styles ask for is a weight that is loaded', () => {
+  const styles = text(join(root, 'src/styles.css'));
+  const loaded = new Set([...styles.matchAll(/@fontsource\/archivo\/(\d+)\.css/g)].map((m) => m[1]));
+  const sheets = [join(root, 'src/styles.css'), ...stylesheets(appDir)];
+  const asked = sheets.flatMap((file) =>
+    [...text(file).matchAll(/font-weight:\s*(\d+)/g)].map((m) => ({ file, weight: m[1] })),
+  );
+
+  assert.ok(asked.length > 0);
+  const missing = asked.filter(({ weight }) => !loaded.has(weight));
+  assert.deepEqual(missing, []);
 });
