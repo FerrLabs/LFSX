@@ -4,6 +4,12 @@ All notable changes to `site` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [2026.12.35] - 2026-12-31
+
+### Features
+
+- feat(site): rebuild the homepage around the dashboard and setup steps (#1026)
+
 ## [2026.12.34] - 2026-12-30
 
 ### Bug Fixes
