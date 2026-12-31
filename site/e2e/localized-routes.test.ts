@@ -132,13 +132,13 @@ test('a docs page offers no language switch and names the English URL as canonic
   assert.equal(await languageSwitches(), 1);
 });
 
-test('the dashboard doc shows its screenshot without overflowing a 320px screen', async () => {
+test('the dashboard doc shows its screenshots without overflowing a 320px screen', async () => {
   await page.setViewportSize({ width: 320, height: 640 });
   try {
     await visit('/docs/dashboard/');
-    const image = page.locator('analog-markdown img');
-    assert.equal(await image.count(), 1);
-    const shown = await image.evaluate((img: HTMLImageElement) => ({
+    const images = page.locator('analog-markdown img');
+    assert.equal(await images.count(), 2);
+    const shown = await images.first().evaluate((img: HTMLImageElement) => ({
       loaded: img.complete && img.naturalWidth > 0,
       alt: img.alt,
       lazy: img.loading === 'lazy',
