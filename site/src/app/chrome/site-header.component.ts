@@ -3,8 +3,10 @@ import {
   Component,
   ElementRef,
   LOCALE_ID,
+  booleanAttribute,
   computed,
   inject,
+  input,
   signal,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -36,6 +38,8 @@ const DOCS_PATH = '/docs/quickstart';
   host: { '(document:click)': 'onDocumentClick($event)' },
 })
 export class SiteHeaderComponent {
+  readonly languageSwitch = input(true, { transform: booleanAttribute });
+
   private readonly router = inject(Router);
   private readonly host: ElementRef<HTMLElement> = inject(ElementRef);
 
@@ -62,7 +66,7 @@ export class SiteHeaderComponent {
   ];
 
   protected readonly homeHref = localizePath('/', this.locale);
-  protected readonly docsHref = localizePath(DOCS_PATH, this.locale);
+  protected readonly docsHref = DOCS_PATH;
 
   // The path with no locale prefix and no fragment, which is the identity the
   // two language links agree on: each points at the same page under its own

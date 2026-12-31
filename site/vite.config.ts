@@ -35,7 +35,7 @@ export default defineConfig({
     ],
   },
   optimizeDeps: {
-    include: ['@ferrlabs/ui-ng', '@ferrlabs/ui-ng/docs'],
+    include: ['@ferrlabs/ui-ng', '@ferrlabs/ui-ng/docs', '@ferrlabs/ui-ng/markdown'],
   },
   ssr: {
     noExternal: ['@ferrlabs/ui-ng'],
