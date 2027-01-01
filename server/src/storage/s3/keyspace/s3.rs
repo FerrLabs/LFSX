@@ -385,12 +385,8 @@ impl S3Keys {
                     )))
                 })?;
                 out.push(Entry {
-                    modified: object.last_modified.as_deref().and_then(|stamp| {
-                        time::OffsetDateTime::parse(
-                            stamp,
-                            &time::format_description::well_known::Rfc3339,
-                        )
-                        .ok()
+                    modified: object.last_modified.and_then(|stamp| {
+                        time::OffsetDateTime::from_unix_timestamp_nanos(stamp.as_nanosecond()).ok()
                     }),
                     key: object.key,
                     size,
