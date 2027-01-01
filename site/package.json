@@ -21,6 +21,7 @@
   "dependencies": {
     "@analogjs/content": "^3.0.0",
     "@analogjs/router": "^3.0.0",
+    "@angular/cdk": "^22.0.0",
     "@angular/common": "^22.0.0",
     "@angular/compiler": "^22.0.0",
     "@angular/core": "^22.0.0",
