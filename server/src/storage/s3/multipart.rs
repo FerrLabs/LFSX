@@ -173,7 +173,11 @@ async fn finish(keys: &S3Keys, key: &str, upload: &str, etags: Vec<String>) -> R
         etags.iter().map(String::as_str),
     );
     let url = action.sign(keys.lifetime());
-    let body = action.body();
+    let body = action.body().map_err(|error| {
+        Error::Storage(std::io::Error::other(format!(
+            "could not build the multipart completion body: {error}"
+        )))
+    })?;
 
     let response = keys
         .client()
