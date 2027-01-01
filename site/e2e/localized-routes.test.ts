@@ -64,14 +64,14 @@ const sawNotFound = () =>
 
 async function internalLinks(scope = 'body'): Promise<URL[]> {
   const hrefs = await page
-    .locator(`${scope} a[href]:not([href^="#"]):not(.header__lang-option)`)
+    .locator(`${scope} a[href]:not([href^="#"]):not(.flr-locale-picker__option)`)
     .evaluateAll((anchors) => anchors.map((anchor) => (anchor as HTMLAnchorElement).href));
   return hrefs.map((href) => new URL(href)).filter((url) => SITE_ORIGINS.includes(url.origin));
 }
 
 async function switchLanguage(path: string): Promise<void> {
   await page.click('.header__lang button');
-  await follow('.header__lang-option:not([aria-current])', path);
+  await follow('.flr-locale-picker__option:not([aria-current])', path);
 }
 
 const isFrench = (url: URL) => /^\/fr(\/|$)/.test(url.pathname);

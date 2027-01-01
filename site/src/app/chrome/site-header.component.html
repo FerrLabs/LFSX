@@ -26,54 +26,12 @@
       >
       <div class="header__icons">
         @if (languageSwitch()) {
-          <div class="header__lang" (keydown.escape)="closeLanguages(trigger)" (focusout)="onFocusOut($event)">
-            <button
-              #trigger
-              type="button"
-              class="header__icon"
-              [attr.aria-expanded]="languagesOpen()"
-              [attr.aria-controls]="languagesOpen() ? 'header-lang-menu' : null"
-              [attr.aria-label]="languageLabel"
-              [attr.title]="languageLabel"
-              (click)="languagesOpen.set(!languagesOpen())"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                width="20"
-                height="20"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="m5 8 6 6" />
-                <path d="m4 14 6-6 2-3" />
-                <path d="M2 5h12" />
-                <path d="M7 2h1" />
-                <path d="m22 22-5-10-5 10" />
-                <path d="M14 18h6" />
-              </svg>
-            </button>
-            @if (languagesOpen()) {
-              <ul id="header-lang-menu" class="header__lang-menu">
-                @for (language of languages(); track language.code) {
-                  <li>
-                    <a
-                      class="header__lang-option"
-                      [href]="language.href"
-                      [attr.lang]="language.code"
-                      [attr.hreflang]="language.code"
-                      [attr.aria-current]="language.current ? 'true' : null"
-                      translate="no"
-                      >{{ language.name }}</a
-                    >
-                  </li>
-                }
-              </ul>
-            }
-          </div>
+          <flr-site-locale-picker
+            class="header__lang"
+            [options]="languages()"
+            [current]="currentLocale"
+            [label]="languageLabel"
+          />
         }
         <a
           class="header__icon"

@@ -38,7 +38,7 @@ export default defineConfig({
     include: ['@ferrlabs/ui-ng', '@ferrlabs/ui-ng/docs', '@ferrlabs/ui-ng/markdown'],
   },
   ssr: {
-    noExternal: ['@ferrlabs/ui-ng'],
+    noExternal: ['@ferrlabs/ui-ng', '@angular/cdk'],
   },
   plugins: [
     analog({

@@ -101,6 +101,13 @@ flr-segmented {
   --color-accent: var(--accent);
 }
 
+.flr-locale-picker__panel {
+  --color-card: var(--color-paper);
+  --color-card-rule: var(--color-ink);
+  --color-ink-3: var(--color-ink-2);
+  --shadow-overlay: none;
+}
+
 /* Photography prints in pure black and white. */
 .grayscale img,
 img.grayscale {
