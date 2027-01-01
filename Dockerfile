@@ -59,7 +59,7 @@ RUN set -eux; \
 # sits next to ZIG_VERSION so the two are updated together.
 ARG ZIG_VERSION=0.14.1
 ARG ZIG_SHA256=24aeeec8af16c381934a6cd7d95c807a8cb2cf7df9fa40d359aa884195c4716c
-ARG ZIGBUILD_VERSION=0.23.4
+ARG ZIGBUILD_VERSION=0.25.1
 RUN set -eux; \
     url="https://ziglang.org/download/${ZIG_VERSION}/zig-x86_64-linux-${ZIG_VERSION}.tar.xz"; \
     curl -fsSL "$url" -o /tmp/zig.tar.xz; \
