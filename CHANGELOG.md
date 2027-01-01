@@ -4,6 +4,12 @@ All notable changes to `lfsx-server` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [1.26.154] - 2027-01-01
+
+### Bug Fixes
+
+- fix(build): bump cargo-zigbuild so arm64 links with Rust 1.101 (#1046)
+
 ## [1.26.153] - 2026-12-07
 
 ### Bug Fixes
