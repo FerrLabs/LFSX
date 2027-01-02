@@ -4,6 +4,12 @@ All notable changes to `site` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [2027.1.9] - 2027-01-02
+
+### Bug Fixes
+
+- fix(site): end docs canonical URLs with a slash (#1059)
+
 ## [2027.1.8] - 2027-01-02
 
 ### Bug Fixes
