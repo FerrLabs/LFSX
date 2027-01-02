@@ -1,16 +1,12 @@
 <section class="hero">
   <div class="wrap">
-    <h1 class="hero__title" i18n="@@landing.h1">Git LFS on a disk you own.</h1>
+    <h1 class="hero__title">{{ hero.title }}</h1>
 
     <div class="hero__row">
-      <p class="hero__sub" i18n="@@landing.sub">
-        LFSX is a self-hosted Git LFS server. Your repository stays on GitHub, GitLab or Gitea, and
-        one committed file sends its large files to your server, so they never touch your host's
-        LFS quota.
-      </p>
+      <p class="hero__sub">{{ hero.sub }}</p>
       <div class="hero__actions">
-        <flr-button size="lg" [href]="startHref" i18n="@@landing.cta">Start in four steps</flr-button>
-        <a class="link" [href]="quickstartHref" i18n="@@landing.docs">Read the docs</a>
+        <flr-button size="lg" [href]="startHref">{{ hero.start }}</flr-button>
+        <a class="link" [href]="quickstartHref">{{ hero.docs }}</a>
       </div>
     </div>
 
@@ -38,14 +34,10 @@
           height="1600"
           fetchpriority="high"
           decoding="async"
-          i18n-alt="@@landing.shot.alt"
-          alt="The LFSX dashboard overview: 363.4 MiB stored on local disk in 39 objects, a chart of uploads by object size, and counters for uploads, downloads, requests and server errors."
+          [alt]="hero.shotAlt"
         />
       </picture>
-      <figcaption class="shot__caption" i18n="@@landing.shot.caption">
-        The built-in dashboard of a local test server, after pushing 39 demo files through it. The
-        dashboard is optional and off by default.
-      </figcaption>
+      <figcaption class="shot__caption">{{ hero.shotCaption }}</figcaption>
     </figure>
   </div>
 </section>
@@ -53,46 +45,30 @@
 <section class="how" id="how">
   <div class="wrap">
     <header class="head" id="why">
-      <h2 class="title" i18n="@@landing.how.title">Your repository stays where it is</h2>
-      <p class="lead" i18n="@@landing.how.lead">
-        GitHub bills LFS storage and bandwidth separately from your plan, and a Unity or Unreal
-        project burns through the free tier in a single push. LFSX redirects only the LFS transfer,
-        so the cost becomes a disk you already own.
-      </p>
+      <h2 class="title">{{ how.title }}</h2>
+      <p class="lead">{{ how.lead }}</p>
     </header>
 
     <div class="facts">
       <article class="fact">
-        <h3 class="fact__title" i18n="@@landing.how.file.title">One committed file</h3>
-        <p class="fact__body" i18n="@@landing.how.file.body">
-          A <code translate="no">.lfsconfig</code> at the root of the repository points every clone
-          at your server. Nothing else changes for the people who push and pull, and no client needs
-          a plugin.
+        <h3 class="fact__title">{{ how.fileTitle }}</h3>
+        <p class="fact__body">
+          {{ how.fileBody.before }}<code translate="no">{{ how.fileBody.code }}</code
+          >{{ how.fileBody.after }}
         </p>
-        <a class="link" [href]="clientsHref" i18n="@@landing.how.file.link">Clients that are tested</a>
+        <a class="link" [href]="clientsHref">{{ how.fileLink }}</a>
       </article>
 
       <article class="fact" id="auth">
-        <h3 class="fact__title" i18n="@@landing.how.access.title">The forge still decides access</h3>
-        <p class="fact__body" i18n="@@landing.how.access.body">
-          A client presents the token it would use to clone over HTTPS, and LFSX asks GitHub,
-          GitLab, Gitea or Forgejo what that token may do. There are no accounts to manage, and
-          revoking someone on the forge revokes them here. Answers are cached, so a push of two
-          hundred objects costs one call to the forge API.
-        </p>
-        <a class="link" [href]="authenticationHref" i18n="@@landing.how.access.link"
-          >How access is decided</a
-        >
+        <h3 class="fact__title">{{ how.accessTitle }}</h3>
+        <p class="fact__body">{{ how.accessBody }}</p>
+        <a class="link" [href]="authenticationHref">{{ how.accessLink }}</a>
       </article>
 
       <article class="fact" id="storage">
-        <h3 class="fact__title" i18n="@@landing.how.store.title">Each object is written once</h3>
-        <p class="fact__body" i18n="@@landing.how.store.body">
-          Objects are stored by digest on your filesystem, or in an S3-compatible bucket, Azure Blob
-          Storage or Google Cloud Storage. Every upload is checked against its SHA-256 before it is
-          accepted.
-        </p>
-        <a class="link" [href]="storageHref" i18n="@@landing.how.store.link">Where the bytes live</a>
+        <h3 class="fact__title">{{ how.storeTitle }}</h3>
+        <p class="fact__body">{{ how.storeBody }}</p>
+        <a class="link" [href]="storageHref">{{ how.storeLink }}</a>
       </article>
     </div>
   </div>
@@ -101,22 +77,17 @@
 <section class="measures" aria-labelledby="measures-title">
   <div class="wrap measures__inner">
     <div class="measures__intro">
-      <h2 class="title" id="measures-title" i18n="@@landing.measures.title">
-        What the server costs to run
-      </h2>
-      <p class="measures__lead" i18n="@@landing.measures.lead">
-        Memory comes from the benchmark script in the repository, run on a GitHub-hosted runner with
-        4 cores. Compression was measured on two real Unity projects. Each row links to its method.
-      </p>
+      <h2 class="title" id="measures-title">{{ measuresCopy.title }}</h2>
+      <p class="measures__lead">{{ measuresCopy.lead }}</p>
     </div>
 
     <div class="measures__data">
       <table class="measures__table" role="table">
         <thead role="rowgroup">
           <tr role="row">
-            <th scope="col" role="columnheader" i18n="@@landing.measures.col.measure">Measure</th>
-            <th scope="col" role="columnheader" i18n="@@landing.measures.col.result">Result</th>
-            <th scope="col" role="columnheader" i18n="@@landing.measures.col.method">Method</th>
+            <th scope="col" role="columnheader">{{ measuresCopy.measureColumn }}</th>
+            <th scope="col" role="columnheader">{{ measuresCopy.resultColumn }}</th>
+            <th scope="col" role="columnheader">{{ measuresCopy.methodColumn }}</th>
           </tr>
         </thead>
         <tbody role="rowgroup">
@@ -138,25 +109,21 @@
 <section class="start" id="quickstart">
   <div class="wrap">
     <header class="head">
-      <h2 class="title" i18n="@@landing.quickstart.heading">Running in four steps</h2>
+      <h2 class="title">{{ quickStart.heading }}</h2>
     </header>
 
     <flr-quick-start />
 
     <p class="start__more">
-      <span i18n="@@landing.quickstart.more"
-        >Other ways to install, and moving an existing repository off GitHub or GitLab LFS:</span
-      >
-      <a class="link" [href]="quickstartHref" i18n="@@landing.quickstart.more.link"
-        >Read the full quick start</a
-      >
+      <span>{{ quickStart.more }}</span>
+      <a class="link" [href]="quickstartHref">{{ quickStart.moreLink }}</a>
     </p>
   </div>
 </section>
 
 <section class="faq" id="faq">
   <div class="wrap faq__inner">
-    <h2 class="title" i18n="@@landing.faq.title">Questions before you switch</h2>
+    <h2 class="title">{{ faqTitle }}</h2>
     <div class="faq__list">
       @for (question of questions; track question.key) {
         <details class="faq__entry">
@@ -187,22 +154,16 @@
 
 <section class="cta">
   <div class="wrap cta__inner">
-    <h2 class="cta__title" i18n="@@landing.cta.title">Self-hosting removes the meter</h2>
+    <h2 class="cta__title">{{ closing.title }}</h2>
     <div class="cta__actions">
       <flr-button
         size="lg"
         accent="var(--color-paper)"
-        [href]="quickstartHref"
-        i18n="@@landing.quickstart.more.link"
-        >Read the full quick start</flr-button
-      >
+        [href]="quickstartHref">{{ quickStart.moreLink }}</flr-button>
       <a
         class="link link--paper"
         href="https://github.com/FerrLabs/LFSX"
-        rel="noreferrer noopener"
-        i18n="@@landing.cta.source"
-        >View the source on GitHub</a
-      >
+        rel="noreferrer noopener">{{ closing.source }}</a>
     </div>
   </div>
 </section>

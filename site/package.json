@@ -1,7 +1,7 @@
 {
   "name": "@lfsx/site",
   "private": true,
-  "version": "2027.1.5",
+  "version": "2027.1.6",
   "type": "module",
   "engines": {
     "node": ">=22.0.0",
@@ -33,7 +33,7 @@
     "@angular/router": "^22.0.0",
     "@ferrlabs/telemetry": "^0.6.5",
     "@ferrlabs/ui-foundation": "^5.20.1",
-    "@ferrlabs/ui-ng": "^2.10.1",
+    "@ferrlabs/ui-ng": "^2.11.0",
     "@fontsource/archivo": "^6.0.0",
     "front-matter": "^4.0.2",
     "marked": "^18.0.0",

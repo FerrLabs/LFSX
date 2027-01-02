@@ -8,11 +8,9 @@ import { SiteFrameComponent } from '../chrome/site-frame.component';
   template: `
     <flr-site-frame [title]="title" [description]="description" docFooter>
       <section class="not-found">
-        <h1 i18n="@@notfound.title">That page is not here</h1>
-        <p i18n="@@notfound.body">
-          It may have moved with a release. The documentation index is the fastest way back.
-        </p>
-        <a [href]="docsHref" i18n="@@notfound.link">Go to the docs</a>
+        <h1>{{ heading }}</h1>
+        <p>{{ body }}</p>
+        <a [href]="docsHref">{{ link }}</a>
       </section>
     </flr-site-frame>
   `,
@@ -27,6 +25,9 @@ import { SiteFrameComponent } from '../chrome/site-frame.component';
 })
 export default class NotFoundPage {
   protected readonly docsHref = '/docs/quickstart';
+  protected readonly heading = $localize`:@@notfound.title:That page is not here`;
+  protected readonly body = $localize`:@@notfound.body:It may have moved with a release. The documentation index is the fastest way back.`;
+  protected readonly link = $localize`:@@notfound.link:Go to the docs`;
   protected readonly title = $localize`:@@notfound.meta.title:Not found: LFSX`;
   protected readonly description = $localize`:@@notfound.meta.description:That page is not here.`;
 }
