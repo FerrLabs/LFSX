@@ -236,3 +236,16 @@ async fn a_leftover_staging_link_does_not_count_as_a_holder() {
 
     assert_eq!(status, PurgeStatus::Purged);
 }
+
+#[tokio::test]
+async fn a_stray_file_beside_the_repositories_is_not_a_holder() {
+    let root = tempfile::tempdir().unwrap();
+    let (local, store) = stores(&root);
+    push(&local, "Arena").await;
+    std::fs::write(root.path().join("ferrlabs/.DS_Store"), b"finder").unwrap();
+
+    let outcome = purge(&store, "Arena", false).await;
+
+    assert_eq!(outcome, (PurgeStatus::Purged, PAYLOAD.len() as u64));
+    assert!(!local.content_path(&oid()).exists());
+}

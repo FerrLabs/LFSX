@@ -228,3 +228,21 @@ async fn a_marker_that_reappears_mid_purge_keeps_its_claim_and_the_bytes() {
     assert_eq!(status, PurgeStatus::Purged);
     assert!(keys(&objects).is_empty(), "{:?}", keys(&objects));
 }
+
+#[tokio::test]
+async fn a_marker_that_appears_before_the_bytes_go_keeps_them() {
+    let (endpoint, objects) = bucket_where_a_claim_arrives_mid_sweep(&key("ferrlabs/arena")).await;
+    objects.lock().unwrap().extend([
+        (
+            format!("ferrlabs/arena/.sizes/{}.{}", oid(), PAYLOAD.len()),
+            Vec::new(),
+        ),
+        (content(), PAYLOAD.to_vec()),
+    ]);
+
+    let outcome = purge(&endpoint, "Arena", false).await;
+
+    assert_eq!(outcome, (PurgeStatus::Failed, 0));
+    assert!(keys(&objects).contains(&claim("arena")));
+    assert!(keys(&objects).contains(&content()));
+}

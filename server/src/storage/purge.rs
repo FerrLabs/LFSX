@@ -105,7 +105,9 @@ async fn held_by_any(repositories: &[PathBuf], oid: &Oid) -> Result<bool, Error>
 async fn size_at(path: &Path) -> Result<Option<u64>, Error> {
     match fs::metadata(path).await {
         Ok(metadata) => Ok(Some(metadata.len())),
-        Err(error) if error.kind() == ErrorKind::NotFound => Ok(None),
+        Err(error) if matches!(error.kind(), ErrorKind::NotFound | ErrorKind::NotADirectory) => {
+            Ok(None)
+        }
         Err(error) => Err(error.into()),
     }
 }

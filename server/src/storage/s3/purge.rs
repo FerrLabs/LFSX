@@ -69,12 +69,7 @@ impl S3Store {
             }
             self.keys.delete(&claim).await?;
 
-            if self.size_at(&marker).await?.is_some() {
-                refs::write(&self.keys, ns, oid).await?;
-                return Err(Error::Storage(std::io::Error::other(
-                    "the object was pushed again while it was being purged",
-                )));
-            }
+            self.refuse_if_pushed_again(ns, oid).await?;
         }
 
         if !dry_run {
@@ -91,6 +86,7 @@ impl S3Store {
             && let Some(size) = self.size_at(&content).await?
         {
             if !dry_run {
+                self.refuse_if_pushed_again(ns, oid).await?;
                 self.keys.delete(&content).await?;
             }
             found.stored = true;
@@ -98,6 +94,18 @@ impl S3Store {
         }
 
         Ok(found)
+    }
+
+    async fn refuse_if_pushed_again(&self, ns: &Namespace, oid: &Oid) -> Result<(), Error> {
+        if self.size_at(&Self::marker_key(ns, oid)).await?.is_none() {
+            return Ok(());
+        }
+
+        refs::write(&self.keys, ns, oid).await?;
+
+        Err(Error::Storage(std::io::Error::other(
+            "the object was pushed again while it was being purged",
+        )))
     }
 
     async fn size_at(&self, key: &str) -> Result<Option<u64>, Error> {

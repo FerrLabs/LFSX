@@ -140,10 +140,10 @@ What `purge` does not do:
   object, so `purged` bytes can stay on disk until `LFSX_STAGING_MAX_AGE` reclaims it.
 - A `compress` or `dedupe` running on the same repository skips objects purged under it, but not
   in the instant between that check and its rename: run `purge` again afterwards to check.
-- On a bucket, another repository pushing the same object in the instant it is being deleted can
-  be left holding a claim on nothing, the same narrow window [collection](buckets.md) has. That
-  repository answers that it already holds the object, so purge the id there before pushing it
-  again.
+- On a bucket, any push of the same object, to the same repository or another one, in the instant
+  it is being deleted can be left holding a claim on nothing, the same narrow window
+  [collection](buckets.md) has. That repository answers that it already holds the object, so purge
+  the id there before pushing it again.
 
 ## On a schedule
 
