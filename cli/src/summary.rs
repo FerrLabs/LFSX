@@ -68,6 +68,33 @@ pub fn compress(report: &Value, dry_run: bool) -> String {
     )
 }
 
+pub fn purge(report: &Value) -> Audit {
+    let dry_run = report["dry_run"].as_bool().unwrap_or_default();
+    let objects = report["objects"].as_array().cloned().unwrap_or_default();
+    let mut text = String::new();
+    let mut clean = true;
+
+    for object in &objects {
+        let oid = object["oid"].as_str().unwrap_or_default();
+        let outcome = match (object["status"].as_str(), dry_run) {
+            (Some("purged"), false) => "purged",
+            (Some("purged"), true) => "would be purged",
+            (Some("unlinked"), false) => "unlinked, the bytes stay: another repository holds them",
+            (Some("unlinked"), true) => {
+                "would be unlinked, the bytes would stay: another repository holds them"
+            }
+            (Some("absent"), _) => "not in this repository",
+            _ => {
+                clean = false;
+                "failed, see the server log and run it again"
+            }
+        };
+        let _ = writeln!(text, "{oid}: {outcome}");
+    }
+
+    Audit { text, clean }
+}
+
 pub struct Audit {
     pub text: String,
     pub clean: bool,

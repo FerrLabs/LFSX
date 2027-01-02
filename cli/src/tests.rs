@@ -16,6 +16,7 @@ fn whole_repository_commands_are_not_cut_off() {
         &["dedupe", "--repo", "o/r"],
         &["compress", "--repo", "o/r"],
         &["verify", "--repo", "o/r"],
+        &["purge", "--repo", "o/r", "abc"],
     ] {
         assert_eq!(parse(args).request_timeout(), None, "{args:?}");
     }

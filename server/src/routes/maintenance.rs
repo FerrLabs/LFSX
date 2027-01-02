@@ -1,3 +1,5 @@
+use std::collections::HashSet;
+
 use axum::extract::{Request, State};
 use axum::http::HeaderMap;
 use axum::middleware::Next;
@@ -7,16 +9,17 @@ use axum::{Extension, Json};
 use crate::audit::audit_log;
 use crate::auth::{Actor, Permission};
 use crate::error::Error;
-use crate::model::{CompressRequest, DedupeRequest, RetainRequest};
+use crate::model::{CompressRequest, DedupeRequest, PurgeRequest, RetainRequest};
 use crate::namespace::Namespace;
 use crate::state::Shared;
-use crate::storage::{CompressReport, DedupeReport, SweepReport, VerifyReport};
+use crate::storage::{CompressReport, DedupeReport, PurgeReport, SweepReport, VerifyReport};
 
 // Operations an operator runs against a repository rather than a client: they
 // rewrite or measure what is already stored, and each one asks for rights a
 // pushing client is not assumed to have.
 
 pub(super) const KEEP_LIST_LIMIT: usize = 64 * 1024 * 1024;
+const PURGE_CEILING: usize = 1_000;
 
 pub(super) async fn transfer_slot(
     State(state): State<Shared>,
@@ -82,6 +85,51 @@ pub(super) async fn retain(
             "a retain sweep unlinked what the keep list did not name"
         );
     }
+
+    Ok(Json(report))
+}
+
+pub(super) async fn purge(
+    State(state): State<Shared>,
+    Extension(ns): Extension<Namespace>,
+    Extension(permission): Extension<Permission>,
+    headers: HeaderMap,
+    Json(request): Json<PurgeRequest>,
+) -> Result<Json<PurgeReport>, Error> {
+    permission.require_admin()?;
+    if request.oids.len() > PURGE_CEILING {
+        return Err(Error::BatchTooLarge {
+            asked: request.oids.len(),
+            limit: PURGE_CEILING,
+        });
+    }
+    let actor = attributed(&state, &ns, &headers, request.dry_run).await?;
+
+    let mut seen = HashSet::new();
+    let mut oids = request.oids;
+    oids.retain(|oid| seen.insert(oid.clone()));
+
+    let purge = tokio::spawn(async move {
+        state
+            .store
+            .purge(&ns, &oids, request.dry_run, |object| {
+                if let Some(Actor { login: actor, .. }) = &actor {
+                    audit_log!(
+                        actor,
+                        namespace = %ns,
+                        oid = %object.oid,
+                        status = ?object.status,
+                        bytes = object.bytes,
+                        "an object purge was carried out"
+                    );
+                }
+            })
+            .await
+    });
+
+    let report = purge
+        .await
+        .map_err(|error| Error::Storage(std::io::Error::other(error)))??;
 
     Ok(Json(report))
 }

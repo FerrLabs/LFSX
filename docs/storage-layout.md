@@ -40,8 +40,7 @@ lfsx dedupe --repo FerrLabs/Blastlands --dry-run
 lfsx dedupe --repo FerrLabs/Blastlands
 ```
 
-It moves each object into the shared store and links it back, or links to what is already there and
-frees the copy. Bytes are only freed by the *second* repository to hold them, so run it everywhere
+It links each object into the shared store, or links to what is already there and frees the copy. Bytes are only freed by the *second* repository to hold them, so run it everywhere
 before judging the result. Running it again does nothing: an object already sharing its inode is
 recognised and skipped.
 

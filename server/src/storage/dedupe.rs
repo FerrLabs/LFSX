@@ -5,7 +5,7 @@ use sha2::{Digest, Sha256};
 use tokio::fs;
 use tokio::io::AsyncReadExt;
 
-use super::LocalStore;
+use super::{LocalStore, still_there, vanished};
 use crate::error::Error;
 use crate::namespace::Namespace;
 use crate::oid::Oid;
@@ -44,15 +44,20 @@ impl LocalStore {
                 continue;
             }
 
-            match fs::metadata(&content).await {
+            let folded = match fs::metadata(&content).await {
                 Ok(shared) => {
                     self.adopt(&found.path, &content, &found.oid, shared.len(), &mut report)
-                        .await?
+                        .await
                 }
                 Err(_) => {
                     self.promote(&found.path, &content, &found.oid, &mut report)
-                        .await?
+                        .await
                 }
+            };
+
+            match folded {
+                Err(_) if vanished(&found.path).await => {}
+                outcome => outcome?,
             }
         }
 
@@ -97,6 +102,7 @@ impl LocalStore {
         // Rename over the original rather than removing it first: a crash here
         // leaves either the old file or the new link, never a gap where the
         // repository has no object at all.
+        still_there(path, &staged).await?;
         fs::rename(&staged, path).await?;
 
         report.linked += 1;
@@ -132,13 +138,7 @@ impl LocalStore {
         let parent = content.parent().expect("content paths have a parent");
         fs::create_dir_all(parent).await?;
 
-        fs::rename(path, content).await?;
-        if let Err(error) = self.link(content, path).await {
-            // Put it back where the repository expects it rather than leave the
-            // object reachable only from the shared store.
-            fs::rename(content, path).await?;
-            return Err(error.into());
-        }
+        self.link(path, content).await?;
 
         report.adopted += 1;
 

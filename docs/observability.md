@@ -75,6 +75,7 @@ auth disabled) and the namespace. Dashboard events name the viewer instead, as `
 | Event | Also carries |
 |---|---|
 | a retain sweep unlinked objects | `swept`, `bytes`, `within_grace` |
+| an object purge was carried out (one per object) | `oid`, `status`, `bytes` |
 | a repository was folded into the shared store (dedupe) | `adopted`, `linked`, `reclaimed`, `refused` |
 | stored objects were rewritten compressed | `compressed`, `before`, `after` |
 | a lock was force-opened over its owner | `path`, `owner` |

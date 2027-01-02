@@ -1,4 +1,6 @@
-use std::collections::HashSet;
+use std::collections::hash_map::Entry;
+use std::collections::{HashMap, HashSet};
+use std::io::ErrorKind;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
@@ -29,7 +31,7 @@ pub struct Cache {
     // Filling happens off the request path, so two clients racing for a cold
     // object must not both fetch it. Whoever arrives second finds the oid here
     // and leaves it to the first.
-    filling: Mutex<HashSet<String>>,
+    filling: Mutex<HashMap<String, bool>>,
     // A cached file is checked against its digest the first time this process
     // serves it. Bit rot does not appear between two reads a second apart, and
     // hashing gigabytes on every hit would spend the disk this exists to save.
@@ -77,7 +79,7 @@ impl Cache {
         Ok(Self {
             dir,
             ceiling,
-            filling: Mutex::new(HashSet::new()),
+            filling: Mutex::new(HashMap::new()),
             verified: Mutex::new(HashSet::new()),
             verifying: Mutex::new(HashSet::new()),
             bytes: AtomicU64::new(held),
@@ -267,7 +269,13 @@ impl Cache {
     // True when this caller took responsibility for filling the object, false
     // when somebody else already has it in hand.
     pub fn claim(&self, oid: &Oid) -> bool {
-        self.filling.lock().unwrap().insert(oid.to_string())
+        match self.filling.lock().unwrap().entry(oid.to_string()) {
+            Entry::Occupied(_) => false,
+            Entry::Vacant(slot) => {
+                slot.insert(false);
+                true
+            }
+        }
     }
 
     pub fn fill_slot(&self) -> Option<OwnedSemaphorePermit> {
@@ -275,7 +283,42 @@ impl Cache {
     }
 
     pub fn release(&self, oid: &Oid) {
-        self.filling.lock().unwrap().remove(&oid.to_string());
+        let removed = self.filling.lock().unwrap().remove(&oid.to_string());
+
+        if removed == Some(true)
+            && let Err(error) = self.delete(oid)
+        {
+            tracing::error!(%error, %oid, "a purged object could not be removed from the cache");
+        }
+    }
+
+    pub async fn holds(&self, oid: &Oid) -> bool {
+        tokio::fs::metadata(self.object(oid)).await.is_ok()
+    }
+
+    pub fn remove(&self, oid: &Oid) -> Result<bool, Error> {
+        if let Some(removed) = self.filling.lock().unwrap().get_mut(&oid.to_string()) {
+            *removed = true;
+        }
+
+        self.delete(oid)
+    }
+
+    fn delete(&self, oid: &Oid) -> Result<bool, Error> {
+        self.verified.lock().unwrap().remove(&oid.to_string());
+
+        let path = self.object(oid);
+        let size = std::fs::metadata(&path).map(|metadata| metadata.len());
+        let held = delete_if_present(&path)?;
+        if held && let Ok(size) = size {
+            self.bytes.fetch_sub(
+                size.min(self.bytes.load(Ordering::Relaxed)),
+                Ordering::Relaxed,
+            );
+        }
+        delete_if_present(&self.digest(oid))?;
+
+        Ok(held)
     }
 
     // Oldest use first, until the ceiling is met. Recency is the digest file
@@ -332,6 +375,14 @@ impl Cache {
             misses: self.misses.load(Ordering::Relaxed),
             bytes: self.bytes.load(Ordering::Relaxed),
         }
+    }
+}
+
+fn delete_if_present(path: &Path) -> Result<bool, Error> {
+    match std::fs::remove_file(path) {
+        Ok(()) => Ok(true),
+        Err(error) if error.kind() == ErrorKind::NotFound => Ok(false),
+        Err(error) => Err(error.into()),
     }
 }
 

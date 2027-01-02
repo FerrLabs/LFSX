@@ -66,6 +66,7 @@ fn repositories(state: &Shared) -> Router<Shared> {
                 ))
                 .layer(middleware::from_fn(maintenance::writers_only)),
         )
+        .route("/{org}/{repo}/objects/purge", post(maintenance::purge))
         .route("/{org}/{repo}/objects/dedupe", post(maintenance::dedupe))
         .route(
             "/{org}/{repo}/objects/compress",

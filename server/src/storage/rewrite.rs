@@ -5,7 +5,7 @@ use sha2::{Digest, Sha256};
 use tokio::fs;
 use tokio::io::AsyncReadExt;
 
-use super::{LocalStore, shares_bytes_with};
+use super::{LocalStore, shares_bytes_with, still_there, vanished};
 use super::{codec, crypt};
 use crate::error::Error;
 use crate::namespace::Namespace;
@@ -38,19 +38,13 @@ impl LocalStore {
         };
 
         for found in walk.objects {
-            report.inspected += 1;
-            let on_disk = fs::metadata(&found.path).await?.len();
-            report.before += on_disk;
-
-            if self.is_framed(&found.path, &found.oid, on_disk).await? {
-                report.already += 1;
-                report.after += on_disk;
-                continue;
+            match self
+                .compress_found(&found.path, &found.oid, level, &mut report)
+                .await
+            {
+                Err(_) if vanished(&found.path).await => {}
+                outcome => outcome?,
             }
-
-            report.after += self
-                .compress_object(&found.path, &found.oid, on_disk, level, &mut report)
-                .await?;
         }
 
         if !dry_run && report.compressed > 0 {
@@ -58,6 +52,30 @@ impl LocalStore {
         }
 
         Ok(report)
+    }
+
+    async fn compress_found(
+        &self,
+        path: &Path,
+        oid: &Oid,
+        level: i32,
+        report: &mut CompressReport,
+    ) -> Result<(), Error> {
+        let on_disk = fs::metadata(path).await?.len();
+
+        let after = if self.is_framed(path, oid, on_disk).await? {
+            report.already += 1;
+            on_disk
+        } else {
+            self.compress_object(path, oid, on_disk, level, report)
+                .await?
+        };
+
+        report.inspected += 1;
+        report.before += on_disk;
+        report.after += after;
+
+        Ok(())
     }
 
     async fn is_framed(&self, path: &Path, oid: &Oid, on_disk: u64) -> Result<bool, Error> {
@@ -129,6 +147,8 @@ impl LocalStore {
     async fn swap_in(&self, path: &Path, staged: &Path, oid: &Oid) -> Result<(), Error> {
         let content = self.content_path(oid);
 
+        still_there(path, staged).await?;
+
         if !shares_bytes_with(path, &content).await {
             return Ok(fs::rename(staged, path).await?);
         }
@@ -138,6 +158,11 @@ impl LocalStore {
         let parent = path.parent().expect("objects live in a fanout directory");
         let relink = self.staging_path(parent, oid);
         self.link(&content, &relink).await?;
+
+        if let Err(error) = still_there(path, &relink).await {
+            fs::remove_file(&content).await?;
+            return Err(error);
+        }
 
         Ok(fs::rename(&relink, path).await?)
     }

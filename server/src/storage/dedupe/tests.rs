@@ -176,3 +176,26 @@ async fn a_dry_run_reports_without_touching_anything() {
     assert!(!content_path(root.path(), &oid_of(payload)).exists());
     assert_eq!(std::fs::read(&path).unwrap(), payload);
 }
+
+#[tokio::test]
+async fn adopting_does_not_bring_back_an_object_removed_meanwhile() {
+    let root = tempfile::tempdir().unwrap();
+    let payload = b"removed while it was being folded".repeat(4);
+    let oid = Oid::parse(&oid_of(&payload)).unwrap();
+    let path = store_the_old_way(root.path(), "Blastlands", &payload);
+    let content = content_path(root.path(), oid.as_str());
+    std::fs::create_dir_all(content.parent().unwrap()).unwrap();
+    std::fs::copy(&path, &content).unwrap();
+    std::fs::remove_file(&path).unwrap();
+    let store = LocalStore::new(root.path());
+
+    let outcome = store
+        .adopt(&path, &content, &oid, 1, &mut DedupeReport::default())
+        .await;
+
+    assert!(matches!(outcome, Err(Error::NotFound)));
+    assert_eq!(
+        std::fs::read_dir(path.parent().unwrap()).unwrap().count(),
+        0
+    );
+}

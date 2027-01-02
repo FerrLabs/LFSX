@@ -154,7 +154,7 @@ and keep `.lfsx/` in the copy, since the table above applies to it unchanged.
 What protects a bucket is configured on the bucket, not in this server. Two settings matter:
 
 - **Versioning** (S3 and GCS object versioning, Azure blob versioning or soft delete) is the answer
-  to a deletion. Collection and `retain` remove content objects and markers for real, and a
+  to a deletion. Collection, `retain` and `purge` remove content objects and markers for real, and a
   versioned bucket turns that into a delete marker you can undo. Objects are never rewritten, so
   versioning adds nothing for them beyond that. It does keep every superseded `access.json` and
   `dashboard-tokens.json`, which is useful, and every lock that was ever taken and released, which

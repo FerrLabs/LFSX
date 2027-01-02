@@ -80,3 +80,33 @@ fn an_audit_lists_each_bad_object_under_its_kind() {
         audit.text
     );
 }
+
+#[test]
+fn a_purge_with_a_failed_object_is_not_clean() {
+    let report = purge(&serde_json::json!({
+        "objects": [
+            { "oid": "aa", "status": "purged", "bytes": 1 },
+            { "oid": "bb", "status": "failed", "bytes": 0 },
+        ],
+        "dry_run": false,
+    }));
+
+    assert!(!report.clean);
+    assert!(report.text.contains("aa: purged"), "{}", report.text);
+    assert!(report.text.contains("bb: failed"), "{}", report.text);
+}
+
+#[test]
+fn a_purge_dry_run_does_not_claim_anything_happened() {
+    let report = purge(&serde_json::json!({
+        "objects": [{ "oid": "aa", "status": "unlinked", "bytes": 0 }],
+        "dry_run": true,
+    }));
+
+    assert!(report.clean);
+    assert!(
+        report.text.contains("aa: would be unlinked"),
+        "{}",
+        report.text
+    );
+}

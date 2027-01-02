@@ -23,4 +23,14 @@ fetches every branch, tag and pull or merge request ref first (`--no-review-refs
 reads `--url` and `--repo` from `git config lfs.url` when not given, and refuses a shallow or
 `--single-branch` clone, or a `--url` or `--repo` that does not match `lfs.url`.
 
+`purge` removes the named objects from one repository at once, ignoring the grace period, for a
+leaked secret or a takedown. It needs an admin token, and `--repo` is never read from the clone:
+
+```bash
+lfsx --url https://lfs.example.com purge --repo my-org/my-project --dry-run <oid>...
+```
+
+It does not stop the same object from being pushed again. See
+[Removing specific objects now](https://github.com/FerrLabs/LFSX/blob/main/docs/reclaiming-space.md#removing-specific-objects-now).
+
 The server itself is [`lfsx-server`](https://crates.io/crates/lfsx-server).
