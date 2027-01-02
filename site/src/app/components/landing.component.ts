@@ -4,10 +4,10 @@ import { CODE_CLOSE, CODE_OPEN, codeTerm } from '../i18n/code-term';
 import { localizePath } from '../i18n/localize-path';
 import { QuickStartComponent } from './quick-start.component';
 
-interface Figure {
+interface Measure {
   readonly key: string;
-  readonly value: string;
-  readonly caption: string;
+  readonly name: string;
+  readonly result: string;
   readonly source: string;
   readonly href: string;
 }
@@ -52,14 +52,20 @@ export class LandingComponent {
     ),
     fileLink: $localize`:@@landing.how.file.link:Clients that are tested`,
     accessTitle: $localize`:@@landing.how.access.title:The forge still decides access`,
-    accessBody: $localize`:@@landing.how.access.body:A client presents the token it would use to clone over HTTPS, and LFSX asks GitHub, GitLab, Gitea or Forgejo what that token may do. There are no accounts to manage, and revoking someone on the forge revokes them here.`,
+    accessBody: $localize`:@@landing.how.access.body:A client presents the token it would use to clone over HTTPS, and LFSX asks GitHub, GitLab, Gitea or Forgejo what that token may do. There are no accounts to manage, and revoking someone on the forge revokes them here. Answers are cached, so a push of two hundred objects costs one call to the forge API.`,
     accessLink: $localize`:@@landing.how.access.link:How access is decided`,
     storeTitle: $localize`:@@landing.how.store.title:Each object is written once`,
     storeBody: $localize`:@@landing.how.store.body:Objects are stored by digest on your filesystem, or in an S3-compatible bucket, Azure Blob Storage or Google Cloud Storage. Every upload is checked against its SHA-256 before it is accepted.`,
     storeLink: $localize`:@@landing.how.store.link:Where the bytes live`,
   };
 
-  protected readonly proofTitle = $localize`:@@landing.proof.title:Measured, not asserted`;
+  protected readonly measuresCopy = {
+    title: $localize`:@@landing.measures.title:What the server costs to run`,
+    lead: $localize`:@@landing.measures.lead:Memory comes from the benchmark script in the repository, run on a GitHub-hosted runner with 4 cores. Compression was measured on two real Unity projects. Each row links to its method.`,
+    measureColumn: $localize`:@@landing.measures.col.measure:Measure`,
+    resultColumn: $localize`:@@landing.measures.col.result:Result`,
+    methodColumn: $localize`:@@landing.measures.col.method:Method`,
+  };
 
   protected readonly quickStart = {
     heading: $localize`:@@landing.quickstart.heading:Running in four steps`,
@@ -74,34 +80,27 @@ export class LandingComponent {
     source: $localize`:@@landing.cta.source:View the source on GitHub`,
   };
 
-  protected readonly figures: readonly Figure[] = [
+  protected readonly measures: readonly Measure[] = [
     {
       key: 'memory',
-      value: $localize`:@@landing.proof.memory.value:7 MiB`,
-      caption: $localize`:@@landing.proof.memory.caption:of resident memory at rest, and at most 1 MiB more while a 1 GiB object moves through`,
-      source: $localize`:@@landing.proof.memory.source:How it was measured`,
+      name: $localize`:@@landing.measures.memory.name:Resident memory, at rest then while a 1 GiB object moves through`,
+      result: $localize`:@@landing.measures.memory.result:7 MiB, then 8 MiB at most`,
+      source: $localize`:@@landing.measures.memory.source:How it was measured`,
       href: '/docs/performance',
     },
     {
       key: 'image',
-      value: $localize`:@@landing.proof.image.value:4.5 MB`,
-      caption: $localize`:@@landing.proof.image.caption:for the published image, compressed: one static binary, no database`,
-      source: $localize`:@@landing.proof.image.source:Why it is built this way`,
+      name: $localize`:@@landing.measures.image.name:Published image, compressed: one static binary, no database`,
+      result: $localize`:@@landing.measures.image.result:4.5 MB`,
+      source: $localize`:@@landing.measures.image.source:Why it is built this way`,
       href: '/docs/why',
     },
     {
       key: 'compression',
-      value: $localize`:@@landing.proof.compression.value:71%`,
-      caption: $localize`:@@landing.proof.compression.caption:smaller on disk with zstd, measured on two real Unity projects`,
-      source: $localize`:@@landing.proof.compression.source:What compression costs`,
+      name: $localize`:@@landing.measures.compression.name:Disk space with zstd on, against the same objects stored as they are`,
+      result: $localize`:@@landing.measures.compression.result:71% smaller`,
+      source: $localize`:@@landing.measures.compression.source:What compression costs`,
       href: '/docs/compression',
-    },
-    {
-      key: 'call',
-      value: $localize`:@@landing.proof.call.value:1 call`,
-      caption: $localize`:@@landing.proof.call.caption:to the forge API for a push of two hundred objects`,
-      source: $localize`:@@landing.proof.call.source:How answers are cached`,
-      href: '/docs/authentication',
     },
   ];
 

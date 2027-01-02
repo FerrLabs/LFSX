@@ -74,21 +74,35 @@
   </div>
 </section>
 
-<section class="proof">
-  <div class="wrap">
-    <h2 class="title">{{ proofTitle }}</h2>
+<section class="measures" aria-labelledby="measures-title">
+  <div class="wrap measures__inner">
+    <div class="measures__intro">
+      <h2 class="title" id="measures-title">{{ measuresCopy.title }}</h2>
+      <p class="measures__lead">{{ measuresCopy.lead }}</p>
+    </div>
 
-    <dl class="figures">
-      @for (figure of figures; track figure.key) {
-        <div class="figure">
-          <dt class="figure__value">{{ figure.value }}</dt>
-          <dd class="figure__body">
-            <span>{{ figure.caption }}</span>
-            <a class="link link--paper" [href]="figure.href">{{ figure.source }}</a>
-          </dd>
-        </div>
-      }
-    </dl>
+    <div class="measures__data">
+      <table class="measures__table" role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader">{{ measuresCopy.measureColumn }}</th>
+            <th scope="col" role="columnheader">{{ measuresCopy.resultColumn }}</th>
+            <th scope="col" role="columnheader">{{ measuresCopy.methodColumn }}</th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          @for (measure of measures; track measure.key) {
+            <tr role="row">
+              <th scope="row" role="rowheader" class="measures__name">{{ measure.name }}</th>
+              <td class="measures__result">{{ measure.result }}</td>
+              <td class="measures__method">
+                <a class="link link--paper" [href]="measure.href">{{ measure.source }}</a>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
   </div>
 </section>
 
