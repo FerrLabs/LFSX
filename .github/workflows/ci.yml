@@ -141,7 +141,7 @@ jobs:
 
   kani:
     name: Kani
-    uses: FerrLabs/.github/.github/workflows/reusable-kani.yml@a224b12c0a5390e1cb998af248c8fa3db6058db9 # main
+    uses: FerrLabs/.github/.github/workflows/reusable-kani.yml@26abbaa1e77ff29f4cc9c642fa49fbec67f91c15 # main
 
   bucket:
     # The stub the unit tests drive agrees with whatever it is sent, so it
@@ -679,7 +679,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
-    uses: FerrLabs/.github/.github/workflows/reusable-sonarqube-scan.yml@a224b12c0a5390e1cb998af248c8fa3db6058db9 # main
+    uses: FerrLabs/.github/.github/workflows/reusable-sonarqube-scan.yml@26abbaa1e77ff29f4cc9c642fa49fbec67f91c15 # main
     with:
       runner: ubuntu-latest
       project-key: lfsx
@@ -725,21 +725,21 @@ jobs:
     if: github.event_name == 'pull_request'
     permissions:
       pull-requests: read
-    uses: FerrLabs/.github/.github/workflows/reusable-pr-title.yml@a224b12c0a5390e1cb998af248c8fa3db6058db9 # main
+    uses: FerrLabs/.github/.github/workflows/reusable-pr-title.yml@26abbaa1e77ff29f4cc9c642fa49fbec67f91c15 # main
 
   security:
     name: Secrets + CVE
     permissions:
       contents: read
       security-events: write
-    uses: FerrLabs/.github/.github/workflows/reusable-security-scan.yml@a224b12c0a5390e1cb998af248c8fa3db6058db9 # main
+    uses: FerrLabs/.github/.github/workflows/reusable-security-scan.yml@26abbaa1e77ff29f4cc9c642fa49fbec67f91c15 # main
 
   all-passed:
     name: All passed
     if: always()
     needs: [site, dashboard, rust, kani, bucket, bucket-garage, bucket-azure, bucket-gcs, e2e, helm, title, security, version, coverage, sonarqube]
     permissions: {}
-    uses: FerrLabs/.github/.github/workflows/reusable-all-passed.yml@a224b12c0a5390e1cb998af248c8fa3db6058db9 # main
+    uses: FerrLabs/.github/.github/workflows/reusable-all-passed.yml@26abbaa1e77ff29f4cc9c642fa49fbec67f91c15 # main
     with:
       needs: ${{ toJSON(needs) }}
       allow-skipped: ${{ format('sonarqube {0}', github.event_name != 'pull_request' && 'title' || '') }}
