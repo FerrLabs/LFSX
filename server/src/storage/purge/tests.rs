@@ -249,3 +249,98 @@ async fn a_stray_file_beside_the_repositories_is_not_a_holder() {
     assert_eq!(outcome, (PurgeStatus::Purged, PAYLOAD.len() as u64));
     assert!(!local.content_path(&oid()).exists());
 }
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+enum Holding {
+    None,
+    Linked,
+    Own,
+}
+
+fn place(local: &LocalStore, name: &str, copy: Holding) {
+    let path = local.object_path(&repo(name), &oid());
+    match copy {
+        Holding::None => {}
+        Holding::Linked => {
+            std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+            std::fs::hard_link(local.content_path(&oid()), path).unwrap();
+        }
+        Holding::Own => copy_of_its_own(local, name),
+    }
+}
+
+fn snapshot(root: &std::path::Path) -> Vec<(std::path::PathBuf, Vec<u8>)> {
+    let mut out = Vec::new();
+    let mut pending = vec![root.to_path_buf()];
+    while let Some(dir) = pending.pop() {
+        for entry in std::fs::read_dir(dir).unwrap() {
+            let path = entry.unwrap().path();
+            if path.is_dir() {
+                pending.push(path);
+            } else {
+                out.push((path.clone(), std::fs::read(&path).unwrap()));
+            }
+        }
+    }
+    out.sort();
+    out
+}
+
+#[tokio::test]
+async fn a_local_purge_never_takes_bytes_another_repository_holds_across_every_layout() {
+    let copies = [Holding::None, Holding::Linked, Holding::Own];
+    for content in [false, true] {
+        for ours in copies {
+            for theirs in copies {
+                if !content && (ours == Holding::Linked || theirs == Holding::Linked) {
+                    continue;
+                }
+                for dry_run in [false, true] {
+                    let case = format!("{content} {ours:?} {theirs:?} {dry_run}");
+                    let root = tempfile::tempdir().unwrap();
+                    let (local, store) = stores(&root);
+                    if content {
+                        let shared = local.content_path(&oid());
+                        std::fs::create_dir_all(shared.parent().unwrap()).unwrap();
+                        std::fs::write(shared, PAYLOAD).unwrap();
+                    }
+                    place(&local, "Arena", ours);
+                    place(&local, "Blastlands", theirs);
+                    let before = snapshot(root.path());
+
+                    let (status, bytes) = purge(&store, "Arena", dry_run).await;
+
+                    let held_elsewhere = theirs != Holding::None;
+                    let held_here = ours != Holding::None;
+                    assert_ne!(status, PurgeStatus::Failed, "{case}");
+                    if held_elsewhere {
+                        assert_ne!(status, PurgeStatus::Purged, "{case}");
+                        let path = local.object_path(&repo("Blastlands"), &oid());
+                        assert_eq!(std::fs::read(path).unwrap(), PAYLOAD, "{case}");
+                    }
+                    match status {
+                        PurgeStatus::Purged => assert_eq!(bytes, PAYLOAD.len() as u64, "{case}"),
+                        _ => assert_eq!(bytes, 0, "{case}"),
+                    }
+                    if !held_here && !content {
+                        assert_eq!(status, PurgeStatus::Absent, "{case}");
+                    }
+                    if held_here {
+                        assert_ne!(status, PurgeStatus::Absent, "{case}");
+                    }
+                    if dry_run {
+                        assert_eq!(snapshot(root.path()), before, "{case}");
+                    } else {
+                        assert!(
+                            !local.object_path(&repo("Arena"), &oid()).exists(),
+                            "{case}"
+                        );
+                        if !held_elsewhere {
+                            assert!(!local.content_path(&oid()).exists(), "{case}");
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
