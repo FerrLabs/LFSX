@@ -24,6 +24,14 @@ pub(crate) async fn bucket() -> (String, Objects) {
     (endpoint, objects)
 }
 
+pub(crate) type Refused = Arc<Mutex<Option<String>>>;
+
+pub(crate) async fn bucket_refusing_deletes() -> (String, Objects, Refused) {
+    let refused = Refused::default();
+    let (endpoint, objects, _) = stub_refusing(true, true, true, None, refused.clone(), None).await;
+    (endpoint, objects, refused)
+}
+
 // The same store, with an eye on how many times a key's body is read. What it
 // exists to catch is a caller that fetches every object under a prefix when a
 // listing would have answered: the counter moves on GET, hit or miss, and
@@ -70,11 +78,50 @@ pub(crate) async fn bucket_ignoring_conditional_deletes() -> (String, Objects) {
     (endpoint, objects)
 }
 
+#[derive(Default)]
+pub(crate) struct Gate {
+    pub(crate) arrived: tokio::sync::Notify,
+    pub(crate) released: tokio::sync::Notify,
+}
+
+pub(crate) async fn bucket_holding_content_writes() -> (String, Objects, Arc<Gate>) {
+    let gate = Arc::new(Gate::default());
+    let (endpoint, objects, _) = stub_refusing(
+        true,
+        true,
+        true,
+        None,
+        Refused::default(),
+        Some(gate.clone()),
+    )
+    .await;
+    (endpoint, objects, gate)
+}
+
 async fn stub(
     enforces_checksums: bool,
     enforces_conditions: bool,
     enforces_conditional_deletes: bool,
     arriving: Option<String>,
+) -> (String, Objects, Arc<std::sync::atomic::AtomicUsize>) {
+    stub_refusing(
+        enforces_checksums,
+        enforces_conditions,
+        enforces_conditional_deletes,
+        arriving,
+        Refused::default(),
+        None,
+    )
+    .await
+}
+
+async fn stub_refusing(
+    enforces_checksums: bool,
+    enforces_conditions: bool,
+    enforces_conditional_deletes: bool,
+    arriving: Option<String>,
+    refused: Refused,
+    gate: Option<Arc<Gate>>,
 ) -> (String, Objects, Arc<std::sync::atomic::AtomicUsize>) {
     let objects: Objects = Arc::new(Mutex::new(HashMap::new()));
     let arriving = Arc::new(Mutex::new(arriving));
@@ -93,6 +140,8 @@ async fn stub(
                       body: axum::body::Body| {
                     let arriving = arriving.clone();
                     let counted = counted.clone();
+                    let refused = refused.clone();
+                    let gate = gate.clone();
                     async move {
                         let query = query.unwrap_or_default();
 
@@ -104,8 +153,25 @@ async fn stub(
                             return list(&objects, &query);
                         }
 
+                        if method == axum::http::Method::DELETE
+                            && refused
+                                .lock()
+                                .unwrap()
+                                .as_deref()
+                                .is_some_and(|prefix| key.starts_with(prefix))
+                        {
+                            return StatusCode::INTERNAL_SERVER_ERROR.into_response();
+                        }
+
                         match method {
                             axum::http::Method::PUT => {
+                                if let Some(gate) = gate
+                                    && key.starts_with(".content/")
+                                {
+                                    gate.arrived.notify_one();
+                                    gate.released.notified().await;
+                                }
+
                                 let bytes = axum::body::to_bytes(body, usize::MAX)
                                     .await
                                     .unwrap_or_default();
@@ -273,11 +339,15 @@ fn list(objects: &Objects, query: &str) -> Response {
         .unwrap_or_default();
 
     let held = objects.lock().unwrap();
-    let matching: Vec<_> = held.keys().filter(|key| key.starts_with(&prefix)).collect();
+    let matching: Vec<_> = held
+        .iter()
+        .filter(|(key, _)| key.starts_with(&prefix))
+        .collect();
     let keys: String = matching
         .iter()
-        .map(|key| format!(
-            "<Contents><Key>{key}</Key><Size>0</Size><ETag>\"d41d8\"</ETag><LastModified>2026-08-15T00:00:00.000Z</LastModified><StorageClass>STANDARD</StorageClass></Contents>"
+        .map(|(key, object)| format!(
+            "<Contents><Key>{key}</Key><Size>{}</Size><ETag>\"d41d8\"</ETag><LastModified>2026-08-15T00:00:00.000Z</LastModified><StorageClass>STANDARD</StorageClass></Contents>",
+            object.len()
         ))
         .collect();
 

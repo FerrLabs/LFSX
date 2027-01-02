@@ -11,6 +11,7 @@ The Git LFS protocol is small: four routes, plus a health check:
 | `GET` | `/{org}/{repo}` | a page showing what the repository holds |
 | `GET` | `/{org}/{repo}/objects/stats` | the same numbers as JSON |
 | `POST` | `/{org}/{repo}/objects/retain` | reclaim space, see [Reclaiming space](reclaiming-space.md) |
+| `POST` | `/{org}/{repo}/objects/purge` | remove named objects now, admin only, see [Removing specific objects now](reclaiming-space.md#removing-specific-objects-now) |
 | `POST` | `/{org}/{repo}/objects/dedupe` | fold objects stored before the shared store into it |
 | `POST` | `/{org}/{repo}/objects/compress` | fold objects stored before compression into it |
 | `POST` | `/{org}/{repo}/objects/audit` | read every object back and check it against its own digest |

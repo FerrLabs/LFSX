@@ -262,18 +262,18 @@ impl S3Store {
 }
 
 #[derive(Default)]
-struct Survey {
+pub(super) struct Survey {
     markers: Vec<String>,
     sized: HashMap<Oid, String>,
     mine: Vec<(keyspace::Entry, Oid)>,
-    claimed_elsewhere: HashSet<Oid>,
+    pub(super) claimed_elsewhere: HashSet<Oid>,
     content_sizes: HashMap<String, u64>,
 }
 
 const NOT_MARKERS: [&str; 4] = [".incoming/", ".locks/", ".refs/", ".probe/"];
 
 impl Survey {
-    fn of(entries: Vec<keyspace::Entry>, ours: &str) -> Self {
+    pub(super) fn of(entries: Vec<keyspace::Entry>, ours: &str) -> Self {
         let mut survey = Self::default();
         for entry in entries {
             survey.file(entry, ours);

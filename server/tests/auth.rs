@@ -778,3 +778,51 @@ async fn a_listed_repository_keeps_the_permissions_the_forge_gives_it() {
         "being listed lets a repository in, it does not lend anybody rights the forge withheld"
     );
 }
+
+#[tokio::test]
+async fn only_an_administrator_purges_even_as_a_dry_run() {
+    let root = tempfile::tempdir().unwrap();
+    let (api_url, _forge) = forge().await;
+    let oid = hex::encode(Sha256::digest(b"asset"));
+    put(
+        app(&root, &api_url, Duration::from_secs(60)),
+        Some("writer"),
+        b"asset",
+    )
+    .await;
+
+    for (token, dry_run) in [("writer", false), ("writer", true), ("reader", false)] {
+        let response = common::post(
+            app(&root, &api_url, Duration::from_secs(60)),
+            token,
+            "/FerrLabs/LFSX/objects/purge",
+            json!({ "oids": [oid], "dry_run": dry_run }),
+        )
+        .await;
+
+        assert_eq!(
+            response.status(),
+            StatusCode::FORBIDDEN,
+            "{token} {dry_run}"
+        );
+    }
+
+    let (response, log) = common::logged(common::post(
+        app(&root, &api_url, Duration::from_secs(60)),
+        "admin",
+        "/FerrLabs/LFSX/objects/purge",
+        json!({ "oids": [oid] }),
+    ))
+    .await;
+
+    assert_eq!(response.status(), StatusCode::OK);
+    assert_eq!(
+        common::read_json(response).await["objects"][0]["status"],
+        "purged"
+    );
+    let trail = log
+        .lines()
+        .find(|line| line.contains("lfsx::audit"))
+        .unwrap_or_else(|| panic!("no audit event in {log}"));
+    assert!(trail.contains("admin") && trail.contains(&oid), "{trail}");
+}

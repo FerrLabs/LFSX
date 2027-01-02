@@ -2,6 +2,7 @@ mod client;
 mod dedupe;
 mod doctor;
 mod gc;
+mod purge;
 mod summary;
 
 use std::path::Path;
@@ -45,6 +46,16 @@ enum Command {
         #[arg(long)]
         no_review_refs: bool,
     },
+    Purge {
+        #[arg(long)]
+        repo: String,
+
+        #[arg(long)]
+        dry_run: bool,
+
+        #[arg(required = true)]
+        oids: Vec<String>,
+    },
     Dedupe {
         #[arg(long)]
         repo: String,
@@ -71,9 +82,11 @@ impl Command {
     fn request_timeout(&self) -> Option<Duration> {
         match self {
             Self::Doctor { .. } => Some(DOCTOR_TIMEOUT),
-            Self::Gc { .. } | Self::Dedupe { .. } | Self::Compress { .. } | Self::Verify { .. } => {
-                None
-            }
+            Self::Gc { .. }
+            | Self::Purge { .. }
+            | Self::Dedupe { .. }
+            | Self::Compress { .. }
+            | Self::Verify { .. } => None,
         }
     }
 }
@@ -102,6 +115,18 @@ fn main() -> Result<()> {
         } => {
             let report = gc::run(&server, repo.as_deref(), dry_run, !no_review_refs)?;
             println!("{}", summary::gc(&report, dry_run));
+        }
+        Command::Purge {
+            repo,
+            dry_run,
+            oids,
+        } => {
+            let purged = summary::purge(&purge::run(&server, &repo, &oids, dry_run)?);
+            print!("{}", purged.text);
+
+            if !purged.clean {
+                std::process::exit(1);
+            }
         }
         Command::Dedupe { repo, dry_run } => {
             let report = dedupe::run(&server, &repo, dry_run)?;

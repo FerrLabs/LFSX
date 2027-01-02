@@ -176,3 +176,111 @@ async fn a_dry_run_reports_without_touching_anything() {
     assert!(!content_path(root.path(), &oid_of(payload)).exists());
     assert_eq!(std::fs::read(&path).unwrap(), payload);
 }
+
+#[tokio::test]
+async fn adopting_does_not_bring_back_an_object_removed_meanwhile() {
+    let root = tempfile::tempdir().unwrap();
+    let payload = b"removed while it was being folded".repeat(4);
+    let oid = Oid::parse(&oid_of(&payload)).unwrap();
+    let path = store_the_old_way(root.path(), "Blastlands", &payload);
+    let content = content_path(root.path(), oid.as_str());
+    std::fs::create_dir_all(content.parent().unwrap()).unwrap();
+    std::fs::copy(&path, &content).unwrap();
+    std::fs::remove_file(&path).unwrap();
+    let store = LocalStore::new(root.path());
+
+    let outcome = store
+        .adopt(&path, &content, &oid, 1, &mut DedupeReport::default())
+        .await;
+
+    assert!(matches!(outcome, Err(Error::NotFound)));
+    assert_eq!(
+        std::fs::read_dir(path.parent().unwrap()).unwrap().count(),
+        0
+    );
+}
+
+fn every_file(root: &Path) -> Vec<(PathBuf, Vec<u8>)> {
+    let mut out = Vec::new();
+    let mut pending = vec![root.to_path_buf()];
+    while let Some(dir) = pending.pop() {
+        for entry in std::fs::read_dir(dir).unwrap() {
+            let path = entry.unwrap().path();
+            if path.is_dir() {
+                pending.push(path);
+            } else {
+                out.push((path.clone(), std::fs::read(&path).unwrap()));
+            }
+        }
+    }
+    out.sort();
+    out
+}
+
+#[tokio::test]
+async fn folding_in_any_order_leaves_one_shared_copy_every_repository_reads_and_no_staging_file() {
+    let names = ["Arena", "Blastlands", "Citadel"];
+    let orders: [&[usize]; 10] = [
+        &[0],
+        &[0, 1],
+        &[1, 0],
+        &[0, 1, 2],
+        &[0, 2, 1],
+        &[1, 0, 2],
+        &[1, 2, 0],
+        &[2, 0, 1],
+        &[2, 1, 0],
+        &[2],
+    ];
+    for size in [1usize, 33, 4096] {
+        for order in orders {
+            let case = format!("{size} {order:?}");
+            let payload: Vec<u8> = (0..size).map(|i| (i * 31 % 251) as u8).collect();
+            let oid = oid_of(&payload);
+            let root = tempfile::tempdir().unwrap();
+            let paths: Vec<PathBuf> = order
+                .iter()
+                .map(|&i| store_the_old_way(root.path(), names[i], &payload))
+                .collect();
+            let store = LocalStore::new(root.path());
+
+            let before = every_file(root.path());
+            for &i in order {
+                store.dedupe(&namespace(names[i]), true).await.unwrap();
+            }
+            assert_eq!(every_file(root.path()), before, "{case}");
+
+            let mut adopted = 0;
+            let mut linked = 0;
+            for &i in order {
+                let report = store.dedupe(&namespace(names[i]), false).await.unwrap();
+                assert_eq!(report.refused, 0, "{case}");
+                adopted += report.adopted;
+                linked += report.linked;
+            }
+            assert_eq!((adopted, linked), (1, order.len() as u64 - 1), "{case}");
+
+            let content = content_path(root.path(), &oid);
+            assert_eq!(std::fs::read(&content).unwrap(), payload, "{case}");
+            for path in &paths {
+                assert_eq!(std::fs::read(path).unwrap(), payload, "{case}");
+                assert!(shares_bytes_with(path, &content).await, "{case}");
+            }
+            for (path, _) in every_file(root.path()) {
+                assert!(
+                    !path.to_string_lossy().ends_with(".part"),
+                    "{case} {path:?}"
+                );
+            }
+
+            for &i in order {
+                let again = store.dedupe(&namespace(names[i]), false).await.unwrap();
+                assert_eq!(
+                    (again.adopted, again.linked, again.already_shared),
+                    (0, 0, 1),
+                    "{case}"
+                );
+            }
+        }
+    }
+}

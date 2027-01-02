@@ -268,3 +268,30 @@ async fn fills_never_exceed_the_bound() {
     drop(held);
     assert!(cache.fill_slot().is_some());
 }
+
+#[tokio::test]
+async fn a_removed_object_leaves_the_directory_and_the_byte_count() {
+    let root = tempfile::tempdir().unwrap();
+    let cache = cache(&root, 1 << 20);
+    fill(&cache, &oid(3), b"gone on request").await;
+
+    assert!(cache.remove(&oid(3)).unwrap());
+
+    assert!(cache.open(&oid(3)).await.is_none());
+    assert_eq!(cache.stats().bytes, 0);
+    assert!(!cache.remove(&oid(3)).unwrap());
+}
+
+#[tokio::test]
+async fn an_object_removed_while_it_is_being_filled_does_not_come_back() {
+    let root = tempfile::tempdir().unwrap();
+    let cache = cache(&root, 1 << 20);
+    assert!(cache.claim(&oid(4)));
+
+    cache.remove(&oid(4)).unwrap();
+    fill(&cache, &oid(4), b"arrived after the purge").await;
+    cache.release(&oid(4));
+
+    assert!(cache.open(&oid(4)).await.is_none());
+    assert_eq!(cache.stats().bytes, 0);
+}

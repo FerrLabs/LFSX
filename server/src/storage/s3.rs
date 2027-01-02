@@ -2,6 +2,7 @@ pub(crate) mod collect;
 pub(crate) mod keyspace;
 pub(crate) mod multipart;
 pub(crate) mod probe;
+pub(crate) mod purge;
 pub(crate) mod refs;
 pub(crate) mod sizes;
 pub(crate) mod usage;
@@ -214,6 +215,8 @@ impl S3Store {
             .put(&Self::marker_key(ns, oid), Vec::new())
             .await?;
 
+        refs::write(&self.keys, ns, oid).await?;
+
         sizes::write(&self.keys, ns, oid, size).await?;
 
         // Leaving it would pay for the object twice. A failure here is not worth
@@ -259,6 +262,8 @@ impl S3Store {
         self.keys
             .put(&Self::marker_key(ns, oid), Vec::new())
             .await?;
+
+        refs::write(&self.keys, ns, oid).await?;
 
         sizes::write(&self.keys, ns, oid, length).await
     }

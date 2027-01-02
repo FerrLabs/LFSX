@@ -503,3 +503,54 @@ async fn a_meta_file_is_created_once_and_the_second_creation_loses() {
     assert!(!store.create_meta("session.key", vec![2]).await.unwrap());
     assert_eq!(store.read_meta("session.key").await.unwrap(), Some(vec![1]));
 }
+
+#[tokio::test]
+async fn purging_the_last_claim_empties_the_read_cache() {
+    let root = tempfile::tempdir().unwrap();
+    let cache_dir = tempfile::tempdir().unwrap();
+    let (endpoint, _objects) = bucket().await;
+    let cache = crate::storage::cache::Cache::new(cache_dir.path().to_path_buf(), 1 << 20).unwrap();
+    let store = bucket_store(&root, &endpoint).with_cache(Some(cache));
+    let payload = b"a secret that a runner already pulled ".repeat(16);
+    let oid = crate::oid::Oid::parse(&hex::encode(sha2::Sha256::digest(&payload))).unwrap();
+    let other = Namespace::new("FerrLabs", "Arena").unwrap();
+    for ns in [&namespace(), &other] {
+        store
+            .write(
+                ns,
+                &oid,
+                None,
+                None,
+                futures_util::stream::iter([Ok::<_, std::io::Error>(axum::body::Bytes::from(
+                    payload.clone(),
+                ))]),
+            )
+            .await
+            .unwrap();
+    }
+    let copied = cache_dir.path().join(oid.as_str());
+    store.open(&namespace(), &oid).await.unwrap();
+    for _ in 0..200 {
+        if copied.exists() {
+            break;
+        }
+        tokio::time::sleep(std::time::Duration::from_millis(20)).await;
+    }
+    assert!(copied.exists());
+
+    store
+        .purge(&namespace(), std::slice::from_ref(&oid), false, |_| {})
+        .await
+        .unwrap();
+    assert!(
+        copied.exists(),
+        "another repository still serves this object"
+    );
+
+    store
+        .purge(&other, std::slice::from_ref(&oid), false, |_| {})
+        .await
+        .unwrap();
+    assert!(!copied.exists());
+    assert!(!cache_dir.path().join(format!("{oid}.b3")).exists());
+}

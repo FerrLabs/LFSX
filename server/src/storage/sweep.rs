@@ -141,7 +141,12 @@ impl LocalStore {
     // The filesystem already keeps this count, so on Unix it is one stat rather
     // than a walk of the store: the shared entry under .content, plus one link
     // per repository holding the object.
-    async fn referenced_elsewhere(&self, oid: &Oid, elsewhere: &[PathBuf], ours: u64) -> bool {
+    pub(super) async fn referenced_elsewhere(
+        &self,
+        oid: &Oid,
+        elsewhere: &[PathBuf],
+        ours: u64,
+    ) -> bool {
         if let Some(links) = links_to(&self.content_path(oid)).await {
             return links > 1 + ours;
         }
@@ -161,7 +166,7 @@ impl LocalStore {
     }
 
     // Every repository in the store except the one being swept, as directories.
-    async fn other_repositories(&self, sweeping: &Namespace) -> Vec<PathBuf> {
+    pub(super) async fn other_repositories(&self, sweeping: &Namespace) -> Vec<PathBuf> {
         let mut out = Vec::new();
         let Ok(mut orgs) = fs::read_dir(&self.root).await else {
             return out;

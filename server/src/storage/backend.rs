@@ -525,6 +525,7 @@ impl Store {
 }
 
 mod meta;
+mod purge;
 mod signed;
 
 #[cfg(test)]

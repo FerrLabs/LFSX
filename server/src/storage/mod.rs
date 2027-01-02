@@ -4,6 +4,7 @@ pub(crate) mod canonical;
 pub(crate) mod codec;
 pub mod crypt;
 mod dedupe;
+mod purge;
 mod rewrite;
 pub mod s3;
 mod staging;
@@ -102,6 +103,19 @@ impl Sink {
     }
 }
 
+async fn vanished(path: &Path) -> bool {
+    matches!(fs::try_exists(path).await, Ok(false))
+}
+
+async fn still_there(path: &Path, staged: &Path) -> Result<(), Error> {
+    if vanished(path).await {
+        fs::remove_file(staged).await?;
+        return Err(Error::NotFound);
+    }
+
+    Ok(())
+}
+
 // A transfer that has passed every check and is waiting to be put somewhere.
 pub struct Staged {
     pub path: PathBuf,
@@ -164,6 +178,7 @@ impl Object {
         }
     }
 }
+pub use purge::{PurgeReport, PurgeStatus, PurgedObject};
 pub use staging::{Reclaimed, reclaim};
 pub use sweep::SweepReport;
 

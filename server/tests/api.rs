@@ -842,3 +842,78 @@ async fn a_batch_answers_in_the_git_lfs_media_type() {
         "application/vnd.git-lfs+json"
     );
 }
+
+async fn purge(app: Router, body: serde_json::Value) -> (StatusCode, serde_json::Value) {
+    let request = Request::builder()
+        .method("POST")
+        .uri("/FerrLabs/Demo/objects/purge")
+        .header("content-type", "application/json")
+        .body(Body::from(body.to_string()))
+        .unwrap();
+
+    let response = app.oneshot(request).await.unwrap();
+    let status = response.status();
+    let bytes = axum::body::to_bytes(response.into_body(), usize::MAX)
+        .await
+        .unwrap();
+
+    (status, serde_json::from_slice(&bytes).unwrap_or_default())
+}
+
+#[tokio::test]
+async fn a_purge_ignores_the_grace_period_and_reports_each_object_once() {
+    let root = tempfile::tempdir().unwrap();
+    let payload = b"a leaked key".as_slice();
+    let oid = oid_of(payload);
+    let missing = oid_of(b"never pushed");
+    put(app(&root), &oid, payload).await;
+
+    let (status, report) = purge(
+        app(&root),
+        serde_json::json!({ "oids": [oid, missing, oid] }),
+    )
+    .await;
+
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(
+        report,
+        serde_json::json!({
+            "objects": [
+                { "oid": oid, "status": "purged", "bytes": payload.len() },
+                { "oid": missing, "status": "absent", "bytes": 0 },
+            ],
+            "dry_run": false,
+        })
+    );
+    assert!(!is_stored(app(&root), &oid).await);
+}
+
+#[tokio::test]
+async fn a_purge_naming_one_invalid_oid_removes_nothing() {
+    let root = tempfile::tempdir().unwrap();
+    let payload = b"kept".as_slice();
+    let oid = oid_of(payload);
+    put(app(&root), &oid, payload).await;
+
+    let (status, _) = purge(
+        app(&root),
+        serde_json::json!({ "oids": [oid, "../../etc/passwd"] }),
+    )
+    .await;
+
+    assert_eq!(status, StatusCode::UNPROCESSABLE_ENTITY);
+    assert!(is_stored(app(&root), &oid).await);
+}
+
+#[tokio::test]
+async fn a_purge_over_the_ceiling_is_refused_whole() {
+    let root = tempfile::tempdir().unwrap();
+    let payload = b"kept as well".as_slice();
+    let oid = oid_of(payload);
+    put(app(&root), &oid, payload).await;
+
+    let (status, _) = purge(app(&root), serde_json::json!({ "oids": vec![&oid; 1001] })).await;
+
+    assert_eq!(status, StatusCode::UNPROCESSABLE_ENTITY);
+    assert!(is_stored(app(&root), &oid).await);
+}

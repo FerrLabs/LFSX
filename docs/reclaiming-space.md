@@ -84,6 +84,69 @@ so it needs the level the forge treats as administrative, admin on GitHub and Gi
 Owner on GitLab, the same level that force-opens a lock. A `$GITHUB_TOKEN` from a routine CI job
 will preview collection and be refused the real thing.
 
+## Removing specific objects now
+
+For a leaked secret, a takedown notice or an erasure request, `retain` is the wrong tool: it needs
+the list of everything to keep, and the grace period protects exactly the object that has to go.
+`purge` takes the ids to remove and ignores the grace period:
+
+```bash
+lfsx --url https://lfs.example.com purge --repo my-org/my-project --dry-run <oid>...
+```
+
+```bash
+curl -sS -u "git:$GITHUB_TOKEN" -H 'content-type: application/json' \
+  --data '{ "oids": ["<oid>"], "dry_run": true }' \
+  https://lfs.example.com/my-org/my-project/objects/purge
+```
+
+```json
+{ "objects": [ { "oid": "...", "status": "purged", "bytes": 4096 } ], "dry_run": true }
+```
+
+It needs the administrative level, dry run included, takes at most 1000 ids per request, and
+refuses the whole request with `422` if one of them is not a lowercase hex sha256 digest. Every
+real purge is on the [audit trail](observability.md#audit-trail), one event per object. The id is
+on the `oid` line of the pointer file: `git show <commit>:<path>`.
+
+| `status` | Meaning |
+|---|---|
+| `purged` | the bytes are gone from the store (in a dry run, would be) |
+| `unlinked` | this repository no longer holds the object, but the bytes stay because another one does |
+| `absent` | this repository does not hold it and there was nothing to remove |
+| `failed` | something could not be deleted; the server log says what, and running it again finishes the job |
+
+The response is `200` even when an object `failed`, so read the statuses. `lfsx purge` exits
+non-zero on any failure.
+
+Only the named repository is touched. An `unlinked` object is still served to every other
+repository holding it: purge it from each one. On a bucket the server log names the claim keys
+(`.refs/<oid>/<org>/<repo>`) keeping the bytes. Purging a repository named there clears a leftover
+claim even if it no longer lists the object.
+
+What `purge` does not do:
+
+- **It does not block the object.** Anyone with push rights and a local copy can push the same id
+  again, including `git lfs push --all` from an old clone. Rewrite the Git history, clean the
+  clones and CI caches, and rotate a leaked credential whatever else you do.
+- A download already in flight finishes. A pre-signed download URL handed out earlier stays valid
+  until it expires (30 minutes): it fails once the bytes are deleted, and keeps working while they
+  are `unlinked`. A pre-signed upload URL still accepts its bytes, which amounts to a new push.
+- The [read cache](buckets.md#a-local-copy-of-what-the-bucket-serves) is cleared only on the
+  replica that answered. Other replicas no longer serve the object for this repository, but keep
+  the file, named after the id, in their cache directory until it is evicted: delete it there.
+- Bucket versioning, soft delete, replicas, snapshots and backups keep their own copies. A
+  versioned bucket only records a delete marker: remove the noncurrent versions of
+  `.content/<aa>/<bb>/<oid>` with the provider's tools.
+- A `.part` file left by an interrupted upload can be partial or a second name for the whole
+  object, so `purged` bytes can stay on disk until `LFSX_STAGING_MAX_AGE` reclaims it.
+- A `compress` or `dedupe` running on the same repository skips objects purged under it, but not
+  in the instant between that check and its rename: run `purge` again afterwards to check.
+- On a bucket, any push of the same object, to the same repository or another one, in the instant
+  it is being deleted can be left holding a claim on nothing, the same narrow window
+  [collection](buckets.md) has. That repository answers that it already holds the object, so purge
+  the id there before pushing it again.
+
 ## On a schedule
 
 A scheduled job in the repository's CI keeps the disk from growing without anyone running `gc` by

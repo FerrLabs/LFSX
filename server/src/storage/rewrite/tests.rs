@@ -213,3 +213,39 @@ async fn a_shared_object_stays_shared_and_both_repositories_read_it() {
     );
     let _ = (first, second, oid);
 }
+
+#[tokio::test]
+async fn a_rewrite_does_not_bring_back_an_object_removed_meanwhile() {
+    let root = tempfile::tempdir().unwrap();
+    let payload = mesh(4096);
+    let oid = Oid::parse(&hex::encode(Sha256::digest(&payload))).unwrap();
+    let store = LocalStore::new(root.path()).with_compression(Some(3));
+    let path = store_uncompressed(root.path(), "Blastlands", &payload);
+    let staged = path.with_extension("0.part");
+    std::fs::rename(&path, &staged).unwrap();
+
+    let outcome = store.swap_in(&path, &staged, &oid).await;
+
+    assert!(matches!(outcome, Err(Error::NotFound)));
+    assert!(!path.exists() && !staged.exists());
+    assert!(!store.content_path(&oid).exists());
+}
+
+#[cfg(unix)]
+#[tokio::test]
+async fn a_file_that_vanished_since_the_walk_does_not_stop_the_run() {
+    let root = tempfile::tempdir().unwrap();
+    let payload = mesh(4096);
+    let store = LocalStore::new(root.path()).with_compression(Some(3));
+    let gone = store_uncompressed(root.path(), "Blastlands", b"removed mid run");
+    std::fs::remove_file(&gone).unwrap();
+    std::os::unix::fs::symlink(root.path().join("nowhere"), &gone).unwrap();
+    store_uncompressed(root.path(), "Blastlands", &payload);
+
+    let report = store
+        .compress(&namespace("Blastlands"), false)
+        .await
+        .unwrap();
+
+    assert_eq!((report.inspected, report.compressed), (1, 1));
+}

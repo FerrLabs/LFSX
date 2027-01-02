@@ -1131,6 +1131,52 @@ async fn a_dry_run_reports_without_removing_anything() {
     );
 }
 
+#[tokio::test]
+async fn a_purge_frees_the_bytes_only_with_the_last_claim() {
+    let bucket = bucket_or_skip!();
+    let root = tempfile::tempdir().unwrap();
+    let shared = payload("a secret two projects hold");
+    let oid = oid_of(&shared);
+    let (first, second) = (repository("Purging"), repository("Purging2"));
+    let app = app(&root, &bucket, false);
+
+    for repo in [&first, &second] {
+        assert_eq!(push(app.clone(), repo, &oid, &shared).await, StatusCode::OK);
+    }
+
+    let unlinked = purge(app.clone(), &first, &oid).await;
+    assert_eq!(unlinked["status"], "unlinked", "{unlinked}");
+    assert_eq!(
+        download(app.clone(), &second, &oid).await.status(),
+        StatusCode::OK
+    );
+
+    let purged = purge(app.clone(), &second, &oid).await;
+    assert_eq!(purged["status"], "purged", "{purged}");
+    assert_eq!(purged["bytes"], shared.len(), "{purged}");
+    assert_eq!(
+        download(app, &second, &oid).await.status(),
+        StatusCode::NOT_FOUND
+    );
+}
+
+async fn purge(app: Router, repo: &str, oid: &str) -> serde_json::Value {
+    let request = Request::builder()
+        .method("POST")
+        .uri(format!("/FerrLabs/{repo}/objects/purge"))
+        .header("content-type", "application/json")
+        .body(Body::from(serde_json::json!({ "oids": [oid] }).to_string()))
+        .unwrap();
+
+    let response = app.oneshot(request).await.unwrap();
+    assert_eq!(response.status(), StatusCode::OK);
+    let body = axum::body::to_bytes(response.into_body(), usize::MAX)
+        .await
+        .unwrap();
+
+    serde_json::from_slice::<serde_json::Value>(&body).unwrap()["objects"][0].take()
+}
+
 async fn stats(app: Router, repo: &str) -> u64 {
     let request = Request::builder()
         .uri(format!("/FerrLabs/{repo}/objects/stats"))
