@@ -286,8 +286,8 @@ importers:
         specifier: ^5.20.1
         version: 5.20.1(tailwindcss@4.3.5)
       '@ferrlabs/ui-ng':
-        specifier: ^2.11.0
-        version: 2.11.0(4890dd96dd0804c02b11cdc96900d5c0)
+        specifier: ^2.12.1
+        version: 2.12.1(4890dd96dd0804c02b11cdc96900d5c0)
       '@fontsource/archivo':
         specifier: ^6.0.0
         version: 6.0.1
@@ -912,8 +912,8 @@ packages:
       prismjs:
         optional: true
 
-  '@ferrlabs/ui-ng@2.11.0':
-    resolution: {integrity: sha512-5lITeMC1mUOsUCEIeMGJmZq3arylKv/NuSWcmnKCcGlE+VIZa/SoLj7js2Mk5RJdMQnjwq3GTtTH1mI+mg2hsQ==}
+  '@ferrlabs/ui-ng@2.12.1':
+    resolution: {integrity: sha512-Aa3ME1mYWWrti7NesVz7tj56jN6GcdEHO29VBDEamdTt9XBryRbnvh5AQ+b/DsddptQNYSWZJmnoQuQ3AnesmQ==}
     peerDependencies:
       '@analogjs/router': ^3.0.0
       '@angular/cdk': ^22.0.0
@@ -4138,7 +4138,7 @@ snapshots:
       marked-highlight: 2.2.4(marked@18.4.5)
       prismjs: 1.30.0
 
-  '@ferrlabs/ui-ng@2.11.0(4890dd96dd0804c02b11cdc96900d5c0)':
+  '@ferrlabs/ui-ng@2.12.1(4890dd96dd0804c02b11cdc96900d5c0)':
     dependencies:
       '@angular/cdk': 22.3.5(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/forms@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(rxjs@7.8.2)
       '@angular/common': 22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2)
