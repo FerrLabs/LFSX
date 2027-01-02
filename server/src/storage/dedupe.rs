@@ -138,7 +138,8 @@ impl LocalStore {
         let parent = content.parent().expect("content paths have a parent");
         fs::create_dir_all(parent).await?;
 
-        let staged = self.staging_path(parent, oid);
+        let beside = path.parent().expect("objects live in a fanout directory");
+        let staged = self.staging_path(beside, oid);
         let published = match self.link(path, &staged).await {
             Ok(()) => {
                 still_there(path, &staged).await?;
