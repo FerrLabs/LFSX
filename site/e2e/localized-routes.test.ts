@@ -132,7 +132,7 @@ test('a docs page offers no language switch and names the English URL as canonic
     assert.equal(await headerDocsHref(), '/docs/quickstart', prefix);
     assert.equal(
       await page.getAttribute('link[rel="canonical"]', 'href'),
-      'https://lfsx.dev/docs/why',
+      'https://lfsx.dev/docs/why/',
       prefix,
     );
     assert.equal(await page.locator('link[rel="alternate"][hreflang]').count(), 0, prefix);

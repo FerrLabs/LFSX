@@ -60,7 +60,7 @@ export class SiteFrameComponent {
         this.setLink('alternate', 'fr', ORIGIN + withTrailingSlash(localizePath(bare, 'fr')));
         this.setLink('alternate', 'x-default', english);
       } else {
-        this.setLink('canonical', null, ORIGIN + bare);
+        this.setLink('canonical', null, ORIGIN + withTrailingSlash(bare));
       }
     });
   }
