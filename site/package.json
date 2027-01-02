@@ -15,6 +15,7 @@
     "build": "vite build",
     "typecheck": "tsc -p tsconfig.app.json --noEmit",
     "test": "node --test tests/*.test.ts",
+    "test:dev": "node --test dev/*.test.ts",
     "test:routes": "node --test e2e/*.test.ts",
     "preview": "vite preview"
   },
