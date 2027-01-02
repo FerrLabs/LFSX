@@ -4,6 +4,12 @@ All notable changes to `site` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [2027.1.4] - 2027-01-02
+
+### Features
+
+- feat: purge named objects now, ignoring the grace period (#1052)
+
 ## [2027.1.3] - 2027-01-02
 
 ### Bug Fixes

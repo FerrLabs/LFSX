@@ -4,6 +4,12 @@ All notable changes to `lfsx-server` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [1.27.0] - 2027-01-02
+
+### Features
+
+- feat: purge named objects now, ignoring the grace period (#1052)
+
 ## [1.26.154] - 2027-01-01
 
 ### Bug Fixes

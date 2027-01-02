@@ -1,6 +1,6 @@
 {
   "name": "@ferrlabs/lfsx-darwin-arm64",
-  "version": "1.26.154",
+  "version": "1.27.0",
   "description": "lfsx macOS arm64 binary",
   "license": "MPL-2.0",
   "os": [
