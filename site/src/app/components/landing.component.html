@@ -123,8 +123,8 @@
           @for (measure of measures; track measure.key) {
             <tr role="row">
               <th scope="row" role="rowheader" class="measures__name">{{ measure.name }}</th>
-              <td role="cell" class="measures__result">{{ measure.result }}</td>
-              <td role="cell" class="measures__method">
+              <td class="measures__result">{{ measure.result }}</td>
+              <td class="measures__method">
                 <a class="link link--paper" [href]="measure.href">{{ measure.source }}</a>
               </td>
             </tr>
