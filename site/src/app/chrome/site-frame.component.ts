@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
-import { localizePath, stripLocale } from '../i18n/localize-path';
+import { localizePath, stripLocale, withTrailingSlash } from '../i18n/localize-path';
 import { SiteHeaderComponent } from './site-header.component';
 
 const ORIGIN = 'https://lfsx.dev';
@@ -38,8 +38,9 @@ export class SiteFrameComponent {
   private readonly locale = inject(LOCALE_ID);
   private readonly router = inject(Router);
 
+  protected readonly skipLabel = $localize`:@@nav.skip:Skip to content`;
   protected readonly homeHref = localizePath('/', this.locale);
-  protected readonly skipHref = `${this.router.url.split('#')[0]}#main`;
+  protected readonly skipHref = `${withTrailingSlash(this.router.url.split('#')[0])}#main`;
 
   constructor() {
     effect(() => {
@@ -51,13 +52,13 @@ export class SiteFrameComponent {
 
       const path = this.router.url.split('#')[0].split('?')[0];
       const bare = stripLocale(path);
-      const french = localizePath(bare, 'fr');
 
       if (this.localizedContent()) {
-        this.setLink('canonical', null, ORIGIN + localizePath(bare, this.locale));
-        this.setLink('alternate', 'en', ORIGIN + bare);
-        this.setLink('alternate', 'fr', ORIGIN + french);
-        this.setLink('alternate', 'x-default', ORIGIN + bare);
+        const english = ORIGIN + withTrailingSlash(bare);
+        this.setLink('canonical', null, ORIGIN + withTrailingSlash(localizePath(bare, this.locale)));
+        this.setLink('alternate', 'en', english);
+        this.setLink('alternate', 'fr', ORIGIN + withTrailingSlash(localizePath(bare, 'fr')));
+        this.setLink('alternate', 'x-default', english);
       } else {
         this.setLink('canonical', null, ORIGIN + bare);
       }

@@ -1,6 +1,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { localizeDocLinks, localizePath, stripLocale } from '../src/app/i18n/localize-path.ts';
+import { CODE_CLOSE, CODE_OPEN, codeTerm } from '../src/app/i18n/code-term.ts';
+import {
+  localizeDocLinks,
+  localizePath,
+  stripLocale,
+  withTrailingSlash,
+} from '../src/app/i18n/localize-path.ts';
 
 test('an en or fr prefix is stripped, whatever follows it', () => {
   assert.equal(stripLocale('/en'), '/');
@@ -41,4 +47,26 @@ test('anchors, external links and escaped code in a doc body are left alone', ()
   const html =
     '<a href="#here">a</a> <a href="https://x.test/docs/y">b</a> <a data-href="/docs/w">c</a> <code>&lt;a href="/docs/z"&gt;</code>';
   assert.equal(localizeDocLinks(html, 'fr'), html);
+});
+
+test('a page address ends with one slash, the way it is prerendered', () => {
+  assert.equal(withTrailingSlash('/'), '/');
+  assert.equal(withTrailingSlash('/fr'), '/fr/');
+  assert.equal(withTrailingSlash('/fr/404/'), '/fr/404/');
+  assert.equal(withTrailingSlash('/fr?a=1'), '/fr/?a=1');
+  assert.equal(withTrailingSlash('/docs/why/?a=1'), '/docs/why/?a=1');
+});
+
+test('a message is split around its code term, wherever the translation puts it', () => {
+  assert.deepEqual(codeTerm(`Run ${CODE_OPEN}git lfs install${CODE_CLOSE} first.`), {
+    before: 'Run ',
+    code: 'git lfs install',
+    after: ' first.',
+  });
+  assert.deepEqual(codeTerm(`${CODE_OPEN}LFSX_PUBLIC_URL${CODE_CLOSE} est l'adresse.`), {
+    before: '',
+    code: 'LFSX_PUBLIC_URL',
+    after: " est l'adresse.",
+  });
+  assert.deepEqual(codeTerm('No code here'), { before: 'No code here', code: '', after: '' });
 });

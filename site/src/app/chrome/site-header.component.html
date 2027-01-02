@@ -10,20 +10,16 @@
       <span class="header__wordmark" translate="no">LFS<span class="header__x">X</span></span>
     </a>
 
-    <nav class="header__sections" i18n-aria-label="@@nav.sections" aria-label="Sections">
+    <nav class="header__sections" [attr.aria-label]="sectionsLabel">
       @for (section of sections; track section.key) {
         <a class="header__link" [href]="section.href">{{ section.label }}</a>
       }
     </nav>
 
     <div class="header__actions">
-      <a
-        class="header__link"
-        [href]="docsHref"
-        [attr.aria-current]="docsCurrent()"
-        i18n="@@nav.docs"
-        >Docs</a
-      >
+      <a class="header__link" [href]="docsHref" [attr.aria-current]="docsCurrent()">{{
+        docsLabel
+      }}</a>
       <div class="header__icons">
         @if (languageSwitch()) {
           <flr-site-locale-picker
