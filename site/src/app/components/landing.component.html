@@ -77,7 +77,8 @@
         <p class="fact__body" i18n="@@landing.how.access.body">
           A client presents the token it would use to clone over HTTPS, and LFSX asks GitHub,
           GitLab, Gitea or Forgejo what that token may do. There are no accounts to manage, and
-          revoking someone on the forge revokes them here.
+          revoking someone on the forge revokes them here. Answers are cached, so a push of two
+          hundred objects costs one call to the forge API.
         </p>
         <a class="link" [href]="authenticationHref" i18n="@@landing.how.access.link"
           >How access is decided</a
@@ -97,21 +98,40 @@
   </div>
 </section>
 
-<section class="proof">
-  <div class="wrap">
-    <h2 class="title" i18n="@@landing.proof.title">Measured, not asserted</h2>
+<section class="measures" aria-labelledby="measures-title">
+  <div class="wrap measures__inner">
+    <div class="measures__intro">
+      <h2 class="title" id="measures-title" i18n="@@landing.measures.title">
+        What the server costs to run
+      </h2>
+      <p class="measures__lead" i18n="@@landing.measures.lead">
+        Memory comes from the benchmark script in the repository, run on a GitHub-hosted runner with
+        4 cores. Compression was measured on two real Unity projects. Each row links to its method.
+      </p>
+    </div>
 
-    <dl class="figures">
-      @for (figure of figures; track figure.key) {
-        <div class="figure">
-          <dt class="figure__value">{{ figure.value }}</dt>
-          <dd class="figure__body">
-            <span>{{ figure.caption }}</span>
-            <a class="link link--paper" [href]="figure.href">{{ figure.source }}</a>
-          </dd>
-        </div>
-      }
-    </dl>
+    <div class="measures__data">
+      <table class="measures__table" role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader" i18n="@@landing.measures.col.measure">Measure</th>
+            <th scope="col" role="columnheader" i18n="@@landing.measures.col.result">Result</th>
+            <th scope="col" role="columnheader" i18n="@@landing.measures.col.method">Method</th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          @for (measure of measures; track measure.key) {
+            <tr role="row">
+              <th scope="row" role="rowheader" class="measures__name">{{ measure.name }}</th>
+              <td role="cell" class="measures__result">{{ measure.result }}</td>
+              <td role="cell" class="measures__method">
+                <a class="link link--paper" [href]="measure.href">{{ measure.source }}</a>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
   </div>
 </section>
 

@@ -3,10 +3,10 @@ import { ButtonComponent } from '@ferrlabs/ui-ng';
 import { localizePath } from '../i18n/localize-path';
 import { QuickStartComponent } from './quick-start.component';
 
-interface Figure {
+interface Measure {
   readonly key: string;
-  readonly value: string;
-  readonly caption: string;
+  readonly name: string;
+  readonly result: string;
   readonly source: string;
   readonly href: string;
 }
@@ -33,34 +33,27 @@ export class LandingComponent {
   protected readonly authenticationHref = '/docs/authentication';
   protected readonly storageHref = '/docs/storage-layout';
 
-  protected readonly figures: readonly Figure[] = [
+  protected readonly measures: readonly Measure[] = [
     {
       key: 'memory',
-      value: $localize`:@@landing.proof.memory.value:7 MiB`,
-      caption: $localize`:@@landing.proof.memory.caption:of resident memory at rest, and at most 1 MiB more while a 1 GiB object moves through`,
-      source: $localize`:@@landing.proof.memory.source:How it was measured`,
+      name: $localize`:@@landing.measures.memory.name:Resident memory, at rest then while a 1 GiB object moves through`,
+      result: $localize`:@@landing.measures.memory.result:7 MiB, then 8 MiB at most`,
+      source: $localize`:@@landing.measures.memory.source:How it was measured`,
       href: '/docs/performance',
     },
     {
       key: 'image',
-      value: $localize`:@@landing.proof.image.value:4.5 MB`,
-      caption: $localize`:@@landing.proof.image.caption:for the published image, compressed: one static binary, no database`,
-      source: $localize`:@@landing.proof.image.source:Why it is built this way`,
+      name: $localize`:@@landing.measures.image.name:Published image, compressed: one static binary, no database`,
+      result: $localize`:@@landing.measures.image.result:4.5 MB`,
+      source: $localize`:@@landing.measures.image.source:Why it is built this way`,
       href: '/docs/why',
     },
     {
       key: 'compression',
-      value: $localize`:@@landing.proof.compression.value:71%`,
-      caption: $localize`:@@landing.proof.compression.caption:smaller on disk with zstd, measured on two real Unity projects`,
-      source: $localize`:@@landing.proof.compression.source:What compression costs`,
+      name: $localize`:@@landing.measures.compression.name:Disk space with zstd on, against the same objects stored as they are`,
+      result: $localize`:@@landing.measures.compression.result:71% smaller`,
+      source: $localize`:@@landing.measures.compression.source:What compression costs`,
       href: '/docs/compression',
-    },
-    {
-      key: 'call',
-      value: $localize`:@@landing.proof.call.value:1 call`,
-      caption: $localize`:@@landing.proof.call.caption:to the forge API for a push of two hundred objects`,
-      source: $localize`:@@landing.proof.call.source:How answers are cached`,
-      href: '/docs/authentication',
     },
   ];
 
