@@ -47,8 +47,8 @@ pub(crate) async fn write(keys: &Keyspace, ns: &Namespace, oid: &Oid) -> Result<
 // and the cost of being wrong is not symmetric: a false yes leaves an object
 // nobody reads, a false no destroys one somebody does.
 pub(crate) async fn claimed_by_another(keys: &Keyspace, ns: &Namespace, oid: &Oid) -> bool {
-    match held_elsewhere(keys, ns, oid).await {
-        Ok(held) => held,
+    match other_holders(keys, ns, oid).await {
+        Ok(holders) => !holders.is_empty(),
         Err(error) => {
             tracing::warn!(
                 %error,
@@ -60,15 +60,16 @@ pub(crate) async fn claimed_by_another(keys: &Keyspace, ns: &Namespace, oid: &Oi
     }
 }
 
-pub(crate) async fn held_elsewhere(
+pub(crate) async fn other_holders(
     keys: &Keyspace,
     ns: &Namespace,
     oid: &Oid,
-) -> Result<bool, Error> {
+) -> Result<Vec<String>, Error> {
     let ours = key(ns, oid);
-    let holders = keys.keys(&prefix(oid)).await?;
+    let mut holders = keys.keys(&prefix(oid)).await?;
+    holders.retain(|holder| holder != &ours);
 
-    Ok(holders.iter().any(|holder| holder != &ours))
+    Ok(holders)
 }
 
 // A marker is `{org}/{repo}/{aa}/{bb}/{oid}`, and nothing else in the bucket has

@@ -120,7 +120,9 @@ The response is `200` even when an object `failed`, so read the statuses. `lfsx 
 non-zero on any failure.
 
 Only the named repository is touched. An `unlinked` object is still served to every other
-repository holding it: purge it from each one.
+repository holding it: purge it from each one. On a bucket the server log names the claim keys
+(`.refs/<oid>/<org>/<repo>`) keeping the bytes. Purging a repository named there clears a leftover
+claim even if it no longer lists the object.
 
 What `purge` does not do:
 

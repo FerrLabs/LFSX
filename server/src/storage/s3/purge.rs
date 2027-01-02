@@ -79,7 +79,8 @@ impl S3Store {
             }
         }
 
-        found.claimed = claimed_outside_index || refs::held_elsewhere(&self.keys, ns, oid).await?;
+        let holders = refs::other_holders(&self.keys, ns, oid).await?;
+        found.claimed = claimed_outside_index || !holders.is_empty();
 
         let content = Self::content_key(oid);
         if !found.claimed
@@ -91,6 +92,10 @@ impl S3Store {
             }
             found.stored = true;
             found.bytes += size;
+        }
+
+        if found.outcome().0 == PurgeStatus::Unlinked {
+            tracing::info!(%oid, ?holders, "the bytes of a purged object are still claimed");
         }
 
         Ok(found)

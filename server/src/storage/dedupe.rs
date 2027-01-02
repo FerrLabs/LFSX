@@ -112,8 +112,8 @@ impl LocalStore {
     }
 
     // Nothing shares these bytes yet, so this repository's copy becomes the
-    // shared one and gets a link back in its place. Nothing is freed today; the
-    // next repository to hold the same object is the one that stops paying.
+    // shared one. Nothing is freed today; the next repository to hold the same
+    // object is the one that stops paying.
     async fn promote(
         &self,
         path: &Path,
@@ -138,7 +138,21 @@ impl LocalStore {
         let parent = content.parent().expect("content paths have a parent");
         fs::create_dir_all(parent).await?;
 
-        self.link(path, content).await?;
+        let staged = self.staging_path(parent, oid);
+        let published = match self.link(path, &staged).await {
+            Ok(()) => {
+                still_there(path, &staged).await?;
+                fs::rename(&staged, content).await
+            }
+            failed => failed,
+        };
+
+        if let Err(error) = published {
+            if !vanished(&staged).await {
+                fs::remove_file(&staged).await?;
+            }
+            return Err(error.into());
+        }
 
         report.adopted += 1;
 
