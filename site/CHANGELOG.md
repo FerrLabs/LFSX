@@ -4,6 +4,12 @@ All notable changes to `site` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [2027.1.7] - 2027-01-02
+
+### Refactoring
+
+- refactor(site): turn the home figures band into a measurements table (#1054)
+
 ## [2027.1.6] - 2027-01-02
 
 ### Features
