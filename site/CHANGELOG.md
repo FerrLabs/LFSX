@@ -4,6 +4,12 @@ All notable changes to `site` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [2027.1.6] - 2027-01-02
+
+### Features
+
+- feat(site): switch language without a page load (#1055)
+
 ## [2027.1.4] - 2027-01-02
 
 ### Features
