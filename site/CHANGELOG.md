@@ -4,6 +4,12 @@ All notable changes to `site` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [2027.1.3] - 2027-01-02
+
+### Bug Fixes
+
+- fix(site): drop the redundant list role on the quick start steps (#1051)
+
 ## [2027.1.2] - 2027-01-02
 
 ### Bug Fixes
