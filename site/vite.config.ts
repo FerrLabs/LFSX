@@ -43,12 +43,9 @@ export default defineConfig({
   plugins: [
     analog({
       static: true,
-      // The full list, default first: the runtime treats the first entry as
-      // the source locale whose messages are baked into the templates, and
-      // only loads a catalog for the others. Filtering the default out hands
-      // the runtime a list whose first entry is the translated locale, which
-      // silently makes it the one that never loads. Same shape as the
-      // FerrFlow-Cloud site, which is the deployment this mirrors.
+      // Prerenders every route under each locale prefix and sets `lang` on
+      // the page. The copies under the default locale are skipped below: the
+      // English pages live at the root and nginx redirects `/en/...` there.
       i18n: {
         defaultLocale: DEFAULT_LOCALE,
         locales: [...LOCALES],
@@ -61,7 +58,11 @@ export default defineConfig({
       },
     }),
     angular(),
-    nitro(),
+    nitro({
+      prerender: {
+        ignore: [new RegExp(`^/${DEFAULT_LOCALE}(?:/|$)`)],
+      },
+    }),
     tailwindcss(),
   ],
 });

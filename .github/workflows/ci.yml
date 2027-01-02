@@ -74,6 +74,15 @@ jobs:
         working-directory: site
         run: pnpm test:routes
 
+  site-locale-parity:
+    name: Check site language switch
+    permissions:
+      contents: read
+    uses: FerrLabs/.github/.github/workflows/reusable-locale-parity.yml@26abbaa1e77ff29f4cc9c642fa49fbec67f91c15 # main
+    with:
+      package: '@lfsx/site'
+      output-directory: site/dist/analog/public
+
   dashboard:
     name: Check Dashboard
     runs-on: ubuntu-latest
@@ -737,7 +746,7 @@ jobs:
   all-passed:
     name: All passed
     if: always()
-    needs: [site, dashboard, rust, kani, bucket, bucket-garage, bucket-azure, bucket-gcs, e2e, helm, title, security, version, coverage, sonarqube]
+    needs: [site, site-locale-parity, dashboard, rust, kani, bucket, bucket-garage, bucket-azure, bucket-gcs, e2e, helm, title, security, version, coverage, sonarqube]
     permissions: {}
     uses: FerrLabs/.github/.github/workflows/reusable-all-passed.yml@a224b12c0a5390e1cb998af248c8fa3db6058db9 # main
     with:

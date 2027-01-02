@@ -3,6 +3,7 @@
    doubles in size. */
 @import '@ferrlabs/ui-foundation/styles/global.css';
 @import '@ferrlabs/ui-ng/docs/styles.css';
+@import '@angular/cdk/a11y-prebuilt.css';
 
 @import '@fontsource/archivo/400.css';
 @import '@fontsource/archivo/500.css';

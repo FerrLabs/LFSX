@@ -57,6 +57,8 @@ async function follow(selector: string, path: string): Promise<void> {
 }
 
 const heading = () => page.locator('main h1').first().innerText();
+const headingShows = (text: string) =>
+  page.locator('main h1').filter({ hasText: text }).first().waitFor();
 const quickStartLabel = () => page.locator('.header__sections a').nth(1).innerText();
 
 const sawNotFound = () =>
@@ -73,6 +75,13 @@ async function switchLanguage(path: string): Promise<void> {
   await page.click('.header__lang button');
   await follow('.flr-locale-picker__option:not([aria-current])', path);
 }
+
+const markDocument = () =>
+  page.evaluate(() => {
+    document.documentElement.dataset['sameDocument'] = 'true';
+  });
+const sameDocument = () =>
+  page.evaluate(() => document.documentElement.dataset['sameDocument'] === 'true');
 
 const isFrench = (url: URL) => /^\/fr(\/|$)/.test(url.pathname);
 const isEnglishDoc = (url: URL) => url.pathname.startsWith('/docs/');
@@ -117,7 +126,7 @@ test('the French header sends its Docs link to the English docs', async () => {
 });
 
 test('a docs page offers no language switch and names the English URL as canonical', async () => {
-  for (const prefix of ['', '/en', '/fr']) {
+  for (const prefix of ['', '/fr']) {
     await visit(`${prefix}/docs/why/`);
     assert.equal(await languageSwitches(), 0, prefix);
     assert.equal(await headerDocsHref(), '/docs/quickstart', prefix);
@@ -176,18 +185,36 @@ test('navigating from a French docs page stays French', async () => {
   await follow('.docs__link[href="/fr/docs/buckets/"]', '/fr/docs/buckets/');
   assert.equal(await quickStartLabel(), french['nav.quickstart']);
 
-  await follow('analog-markdown a[href="/fr/docs/azure"]', '/fr/docs/azure');
+  await follow('analog-markdown a[href="/fr/docs/azure"]', '/fr/docs/azure/');
   assert.equal(await quickStartLabel(), french['nav.quickstart']);
   await assertLinksStayFrench('main');
   assert.equal(await sawNotFound(), false);
 });
 
-test('the language switch goes to English and back', async () => {
+test('the language switch goes to English and back without loading a page', async () => {
   await visit('/fr/');
+  await markDocument();
   await switchLanguage('/');
-  assert.equal(await heading(), ENGLISH_H1);
-  await switchLanguage('/fr');
-  assert.equal(await heading(), french['landing.h1']);
+  await headingShows(ENGLISH_H1);
+  assert.equal(await quickStartLabel(), 'Quick start');
+  assert.equal(await page.getAttribute('html', 'lang'), 'en');
+  await switchLanguage('/fr/');
+  await headingShows(french['landing.h1']);
+  assert.equal(await quickStartLabel(), french['nav.quickstart']);
+  assert.equal(await page.getAttribute('html', 'lang'), 'fr');
+  assert.equal(await page.title(), french['meta.title']);
+  await page.goBack();
+  await page.waitForURL((url) => url.pathname === '/');
+  await headingShows(ENGLISH_H1);
+  assert.equal(await sameDocument(), true);
+});
+
+test('the 404 page switches language in place', async () => {
+  await visit('/fr/no-such-page');
+  await markDocument();
+  await switchLanguage('/no-such-page/');
+  await headingShows(ENGLISH_NOT_FOUND);
+  assert.equal(await sameDocument(), true);
 });
 
 test('an unknown French URL is a French 404', async () => {
@@ -215,6 +242,20 @@ test('a prefixed docs root redirects to the quick start of its language', async 
     '/fr/docs/': '/fr/docs/quickstart/',
     '/en/docs': '/docs/quickstart/',
     '/en/docs/': '/docs/quickstart/',
+  };
+  for (const [path, target] of Object.entries(redirects)) {
+    const response = await fetch(new URL(path, BASE_URL), { redirect: 'manual' });
+    assert.equal(response.status, 301, path);
+    assert.equal(response.headers.get('location'), target, path);
+  }
+});
+
+test('an address under /en redirects to the unprefixed page and keeps its query', async () => {
+  const redirects = {
+    '/en': '/',
+    '/en?a=1': '/?a=1',
+    '/en/': '/',
+    '/en/docs/why/?a=1': '/docs/why/?a=1',
   };
   for (const [path, target] of Object.entries(redirects)) {
     const response = await fetch(new URL(path, BASE_URL), { redirect: 'manual' });

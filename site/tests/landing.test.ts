@@ -42,6 +42,11 @@ test('the French catalog holds no message that no component uses', () => {
   assert.deepEqual(stale, []);
 });
 
+test('no template carries an i18n attribute, which a language switch would not translate again', () => {
+  const offenders = files.filter((file) => /\si18n(-[\w-]+)?(?=[\s=>])/.test(text(file)));
+  assert.deepEqual(offenders, []);
+});
+
 test('French messages carry no empty value and no em or en dash', () => {
   const offenders = Object.entries(french)
     .filter(([, value]) => value.trim() === '' || /[–—]/.test(value))

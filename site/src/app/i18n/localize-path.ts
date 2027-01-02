@@ -9,6 +9,11 @@ export function localizePath(path: string, locale: string): string {
   return bare === '/' ? '/fr' : `/fr${bare}`;
 }
 
+export function withTrailingSlash(url: string): string {
+  const [path, ...query] = url.split('?');
+  return [path.endsWith('/') ? path : `${path}/`, ...query].join('?');
+}
+
 export function localizeDocLinks(html: string, locale: string): string {
   return html.replace(
     /(<a\s(?:[^>]*?\s)?href=")(\/docs\/[^"]*)/g,

@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { CodeComponent } from '@ferrlabs/ui-ng/markdown';
+import { CODE_CLOSE, CODE_OPEN, codeTerm } from '../i18n/code-term';
 
 @Component({
   selector: 'flr-quick-start',
@@ -40,6 +41,24 @@ export class QuickStartComponent {
     'ok   negotiation succeeds for my-org/my-project',
     'ok   transfers are advertised at http://localhost:8480',
   ].join('\n');
+
+  protected readonly steps = {
+    runTitle: $localize`:@@landing.quickstart.run.title:Run the server`,
+    runBody: codeTerm(
+      $localize`:@@landing.quickstart.run.body:The volume holds every object. ${CODE_OPEN}:START_TAG_CODE:LFSX_PUBLIC_URL${CODE_CLOSE}:CLOSE_TAG_CODE: is the address clients reconnect to for each transfer, so it has to be the one they can reach.`,
+    ),
+    pointTitle: $localize`:@@landing.quickstart.point.title:Point a repository at it`,
+    pointBody: codeTerm(
+      $localize`:@@landing.quickstart.point.body:Commit this as ${CODE_OPEN}:START_TAG_CODE:.lfsconfig${CODE_CLOSE}:CLOSE_TAG_CODE: at the root of the repository. The last two path segments are the organisation and the project, and together they scope the storage.`,
+    ),
+    useTitle: $localize`:@@landing.quickstart.use.title:Use Git LFS as usual`,
+    useNote: codeTerm(
+      $localize`:@@landing.quickstart.use.note:Run ${CODE_OPEN}:START_TAG_CODE:git lfs install${CODE_CLOSE}:CLOSE_TAG_CODE: before cloning. Without it, files arrive as 130-byte pointer stubs, and the tools that read them, Unity, Unreal and image editors, fail in confusing ways.`,
+    ),
+    verifyTitle: $localize`:@@landing.quickstart.verify.title:Check that it works`,
+    verifyBody: $localize`:@@landing.quickstart.verify.body:The doctor checks that the server is up, that its storage is writable, that your token is accepted, and that the URL it advertises for transfers is the one you reached it on.`,
+    verifyCaption: $localize`:@@landing.quickstart.verify.caption:Real output, captured against a local test server, which is why the last line names localhost.`,
+  };
 
   protected readonly labels = {
     copy: $localize`:@@landing.code.copy:Copy`,

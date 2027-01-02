@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, LOCALE_ID, inject } from '@angular/core';
 import { ButtonComponent } from '@ferrlabs/ui-ng';
+import { CODE_CLOSE, CODE_OPEN, codeTerm } from '../i18n/code-term';
 import { localizePath } from '../i18n/localize-path';
 import { QuickStartComponent } from './quick-start.component';
 
@@ -32,6 +33,46 @@ export class LandingComponent {
   protected readonly clientsHref = '/docs/clients';
   protected readonly authenticationHref = '/docs/authentication';
   protected readonly storageHref = '/docs/storage-layout';
+
+  protected readonly hero = {
+    title: $localize`:@@landing.h1:Git LFS on a disk you own.`,
+    sub: $localize`:@@landing.sub:LFSX is a self-hosted Git LFS server. Your repository stays on GitHub, GitLab or Gitea, and one committed file sends its large files to your server, so they never touch your host's LFS quota.`,
+    start: $localize`:@@landing.cta:Start in four steps`,
+    docs: $localize`:@@landing.docs:Read the docs`,
+    shotAlt: $localize`:@@landing.shot.alt:The LFSX dashboard overview: 363.4 MiB stored on local disk in 39 objects, a chart of uploads by object size, and counters for uploads, downloads, requests and server errors.`,
+    shotCaption: $localize`:@@landing.shot.caption:The built-in dashboard of a local test server, after pushing 39 demo files through it. The dashboard is optional and off by default.`,
+  };
+
+  protected readonly how = {
+    title: $localize`:@@landing.how.title:Your repository stays where it is`,
+    lead: $localize`:@@landing.how.lead:GitHub bills LFS storage and bandwidth separately from your plan, and a Unity or Unreal project burns through the free tier in a single push. LFSX redirects only the LFS transfer, so the cost becomes a disk you already own.`,
+    fileTitle: $localize`:@@landing.how.file.title:One committed file`,
+    fileBody: codeTerm(
+      $localize`:@@landing.how.file.body:A ${CODE_OPEN}:START_TAG_CODE:.lfsconfig${CODE_CLOSE}:CLOSE_TAG_CODE: at the root of the repository points every clone at your server. Nothing else changes for the people who push and pull, and no client needs a plugin.`,
+    ),
+    fileLink: $localize`:@@landing.how.file.link:Clients that are tested`,
+    accessTitle: $localize`:@@landing.how.access.title:The forge still decides access`,
+    accessBody: $localize`:@@landing.how.access.body:A client presents the token it would use to clone over HTTPS, and LFSX asks GitHub, GitLab, Gitea or Forgejo what that token may do. There are no accounts to manage, and revoking someone on the forge revokes them here.`,
+    accessLink: $localize`:@@landing.how.access.link:How access is decided`,
+    storeTitle: $localize`:@@landing.how.store.title:Each object is written once`,
+    storeBody: $localize`:@@landing.how.store.body:Objects are stored by digest on your filesystem, or in an S3-compatible bucket, Azure Blob Storage or Google Cloud Storage. Every upload is checked against its SHA-256 before it is accepted.`,
+    storeLink: $localize`:@@landing.how.store.link:Where the bytes live`,
+  };
+
+  protected readonly proofTitle = $localize`:@@landing.proof.title:Measured, not asserted`;
+
+  protected readonly quickStart = {
+    heading: $localize`:@@landing.quickstart.heading:Running in four steps`,
+    more: $localize`:@@landing.quickstart.more:Other ways to install, and moving an existing repository off GitHub or GitLab LFS:`,
+    moreLink: $localize`:@@landing.quickstart.more.link:Read the full quick start`,
+  };
+
+  protected readonly faqTitle = $localize`:@@landing.faq.title:Questions before you switch`;
+
+  protected readonly closing = {
+    title: $localize`:@@landing.cta.title:Self-hosting removes the meter`,
+    source: $localize`:@@landing.cta.source:View the source on GitHub`,
+  };
 
   protected readonly figures: readonly Figure[] = [
     {

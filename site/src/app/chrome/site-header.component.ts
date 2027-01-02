@@ -62,6 +62,9 @@ export class SiteHeaderComponent {
     { key: 'faq', label: 'FAQ', href: localizePath('/#faq', this.locale) },
   ];
 
+  protected readonly sectionsLabel = $localize`:@@nav.sections:Sections`;
+  protected readonly docsLabel = $localize`:@@nav.docs:Docs`;
+
   protected readonly homeHref = localizePath('/', this.locale);
   protected readonly docsHref = DOCS_PATH;
 
