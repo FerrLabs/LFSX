@@ -44,6 +44,10 @@ jobs:
         working-directory: site
         run: pnpm test
 
+      - name: Check the dev server
+        working-directory: site
+        run: pnpm test:dev
+
       - name: Build
         working-directory: site
         env:
