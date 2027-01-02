@@ -110,3 +110,69 @@ fn a_purge_dry_run_does_not_claim_anything_happened() {
         report.text
     );
 }
+
+#[test]
+fn a_purge_summary_is_clean_exactly_when_no_object_failed_and_a_dry_run_never_claims_a_deletion() {
+    let statuses = [
+        Some("purged"),
+        Some("unlinked"),
+        Some("absent"),
+        Some("failed"),
+        Some("exploded"),
+        None,
+    ];
+    let mut cases = vec![vec![]];
+    for _ in 0..3 {
+        let longer: Vec<Vec<Option<&str>>> = cases
+            .iter()
+            .filter(|case| case.len() == cases.last().map_or(0, Vec::len))
+            .flat_map(|case| {
+                statuses.iter().map(move |status| {
+                    let mut next = case.clone();
+                    next.push(*status);
+                    next
+                })
+            })
+            .collect();
+        cases.extend(longer);
+    }
+    assert_eq!(cases.len(), 1 + 6 + 36 + 216);
+
+    for case in &cases {
+        for dry_run in [false, true] {
+            let objects: Vec<_> = case
+                .iter()
+                .enumerate()
+                .map(|(index, status)| match status {
+                    Some(status) => {
+                        json!({ "oid": format!("o{index}"), "status": status, "bytes": 1 })
+                    }
+                    None => json!({ "oid": format!("o{index}"), "bytes": 1 }),
+                })
+                .collect();
+            let report = purge(&json!({ "objects": objects, "dry_run": dry_run }));
+
+            let expected_clean = case
+                .iter()
+                .all(|status| matches!(status, Some("purged" | "unlinked" | "absent")));
+            assert_eq!(report.clean, expected_clean, "{case:?} {dry_run}");
+            assert_eq!(report.text.lines().count(), case.len(), "{case:?}");
+
+            for (index, (line, status)) in report.text.lines().zip(case).enumerate() {
+                assert!(line.starts_with(&format!("o{index}: ")), "{line}");
+                let failed = line.contains("failed");
+                assert_eq!(
+                    failed,
+                    !matches!(status, Some("purged" | "unlinked" | "absent")),
+                    "{line}"
+                );
+                if dry_run {
+                    assert!(
+                        !line.ends_with(": purged") && !line.contains(": unlinked"),
+                        "{line}"
+                    );
+                }
+            }
+        }
+    }
+}

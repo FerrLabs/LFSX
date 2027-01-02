@@ -20,6 +20,11 @@ pub mod storage;
 pub mod telemetry;
 pub mod tls;
 mod transfer;
+#[allow(unexpected_cfgs)]
+mod proofs {
+    #[cfg(kani)]
+    mod verification;
+}
 
 use std::sync::Arc;
 
