@@ -185,8 +185,6 @@ overrides:
   esbuild: '>=0.28.1'
   '@opentelemetry/api': ~1.10.0
 
-packageExtensionsChecksum: sha256-ZlyDtkYqjG5kuLox/9RSefZsQWjw0TNOo9RRHH7BTYM=
-
 importers:
 
   .: {}
